@@ -15,11 +15,24 @@ header {
     display: flex;
     flex-direction: row;
     justify-content: flex-start;
-    align-items: center;
+    align-items: stretch;
+
+    img {
+        padding: 5px 10px;
+    }
 
     a {
         font-family: "Poppins", sans-serif;
         font-weight: 600;
         color: white;
+        transition: 0.3s ease-out all;
+        padding: 5px 20px;
+
+        display: flex;
+        align-items: center;
+    }
+
+    a:hover {
+        background-color: rgba($color: #9b9b9b, $alpha: 0.3);
     }
 }
