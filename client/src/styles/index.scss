@@ -1,0 +1,40 @@
+@use "./colors" as colors;
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap");
+
+.homepage-container {
+  width: 100%;
+  padding: 1rem 3rem;
+
+  .items-container {
+    background-color: colors.$secondary-color;
+
+    tr {
+      background-color: colors.$text-color;
+
+      &:first-child() {
+        background-color: colors.$secondary-color;
+      }
+    }
+
+    th,
+    td {
+      padding: 10px 20px;
+    }
+
+    th {
+      font-family: "Montserrat", sans-serif;
+      font-size: 1.2rem;
+      text-align: center;
+    }
+
+    td {
+      font-family: "Open Sans", sans-serif;
+      font-size: 1.1rem;
+      text-align: center;
+
+      &:first-child() {
+        text-align: start;
+      }
+    }
+  }
+}
