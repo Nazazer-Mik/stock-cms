@@ -1,0 +1,23 @@
+@use "../../styles/colors" as colors;
+@import url("https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap");
+
+button {
+  background-color: colors.$contrast-light-color;
+  padding: 10px 20px;
+  font-family: "Inter", sans-serif;
+  font-weight: 600;
+  font-size: 1.2rem;
+
+  border-radius: 10px;
+  box-shadow: 2px 2px 0px rgba(0, 0, 0, 0.5);
+  transition: all 0.1s ease-out;
+
+  &:hover {
+    background-color: #e2ad00;
+  }
+
+  &:active {
+    background-color: colors.$contrast-dark-color;
+    opacity: 1;
+  }
+}

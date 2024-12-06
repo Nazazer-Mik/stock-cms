@@ -13,6 +13,7 @@
 import { Route as rootRoute } from './routes/__root'
 import { Route as OrdersImport } from './routes/orders'
 import { Route as IndexImport } from './routes/index'
+import { Route as IndexStockTakeIdImport } from './routes/index.$stockTakeId'
 
 // Create/Update Routes
 
@@ -25,6 +26,12 @@ const OrdersRoute = OrdersImport.update({
 const IndexRoute = IndexImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRoute,
+} as any)
+
+const IndexStockTakeIdRoute = IndexStockTakeIdImport.update({
+  id: '/index/$stockTakeId',
+  path: '/index/$stockTakeId',
   getParentRoute: () => rootRoute,
 } as any)
 
@@ -46,6 +53,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof OrdersImport
       parentRoute: typeof rootRoute
     }
+    '/index/$stockTakeId': {
+      id: '/index/$stockTakeId'
+      path: '/index/$stockTakeId'
+      fullPath: '/index/$stockTakeId'
+      preLoaderRoute: typeof IndexStockTakeIdImport
+      parentRoute: typeof rootRoute
+    }
   }
 }
 
@@ -54,36 +68,41 @@ declare module '@tanstack/react-router' {
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/orders': typeof OrdersRoute
+  '/index/$stockTakeId': typeof IndexStockTakeIdRoute
 }
 
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/orders': typeof OrdersRoute
+  '/index/$stockTakeId': typeof IndexStockTakeIdRoute
 }
 
 export interface FileRoutesById {
   __root__: typeof rootRoute
   '/': typeof IndexRoute
   '/orders': typeof OrdersRoute
+  '/index/$stockTakeId': typeof IndexStockTakeIdRoute
 }
 
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/orders'
+  fullPaths: '/' | '/orders' | '/index/$stockTakeId'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/orders'
-  id: '__root__' | '/' | '/orders'
+  to: '/' | '/orders' | '/index/$stockTakeId'
+  id: '__root__' | '/' | '/orders' | '/index/$stockTakeId'
   fileRoutesById: FileRoutesById
 }
 
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   OrdersRoute: typeof OrdersRoute
+  IndexStockTakeIdRoute: typeof IndexStockTakeIdRoute
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   OrdersRoute: OrdersRoute,
+  IndexStockTakeIdRoute: IndexStockTakeIdRoute,
 }
 
 export const routeTree = rootRoute
@@ -97,7 +116,8 @@ export const routeTree = rootRoute
       "filePath": "__root.tsx",
       "children": [
         "/",
-        "/orders"
+        "/orders",
+        "/index/$stockTakeId"
       ]
     },
     "/": {
@@ -105,6 +125,9 @@ export const routeTree = rootRoute
     },
     "/orders": {
       "filePath": "orders.tsx"
+    },
+    "/index/$stockTakeId": {
+      "filePath": "index.$stockTakeId.tsx"
     }
   }
 }

@@ -11,8 +11,16 @@
     tr {
       background-color: colors.$text-color;
 
-      &:first-child() {
+      &:first-child {
         background-color: colors.$secondary-color;
+      }
+
+      &:nth-child(2n) {
+        background-color: colors.$lighter-color;
+      }
+
+      &:hover {
+        opacity: 0.9;
       }
     }
 
@@ -31,10 +39,16 @@
       font-family: "Open Sans", sans-serif;
       font-size: 1.1rem;
       text-align: center;
-
-      &:first-child() {
-        text-align: start;
-      }
     }
+  }
+
+  .options-panel {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 3rem;
+
+    margin: 25px 0px;
   }
 }
