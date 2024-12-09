@@ -12,7 +12,9 @@ function HomeComponent() {
   return (
     <div className="homepage-container">
       <div className="options-panel">
-        <PanelButton type="button">New Stock Take Record</PanelButton>
+        <Link to="/newRecord">
+          <PanelButton type="button">New Stock Take Record</PanelButton>
+        </Link>
       </div>
       <table className="items-container">
         <tr className="item">
