@@ -2,6 +2,7 @@ import * as React from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import "../styles/index.scss";
 import PanelButton from "../components/PanelButton";
+import StockRecordRow from "../components/StockRecordRow";
 
 export const Route = createFileRoute("/")({
   component: HomeComponent,
@@ -11,7 +12,7 @@ function HomeComponent() {
   return (
     <div className="homepage-container">
       <div className="options-panel">
-        <PanelButton />
+        <PanelButton type="button">New Stock Take Record</PanelButton>
       </div>
       <table className="items-container">
         <tr className="item">
@@ -21,25 +22,9 @@ function HomeComponent() {
           <th>Items ordered</th>
         </tr>
 
-        <tr>
-          <td>{new Date().toUTCString()}</td>
-          <td>First Last Name</td>
-          <td>3</td>
-          <td>No</td>
-        </tr>
-
-        <tr>
-          <td>{new Date().toUTCString()}</td>
-          <td>User23492579234</td>
-          <td>5</td>
-          <td>No</td>
-        </tr>
-        <tr>
-          <td>{new Date().toUTCString()}</td>
-          <td>User28734293472</td>
-          <td>1</td>
-          <td>No</td>
-        </tr>
+        <StockRecordRow linkPath="123" />
+        <StockRecordRow linkPath="123" />
+        <StockRecordRow linkPath="123" />
       </table>
     </div>
   );

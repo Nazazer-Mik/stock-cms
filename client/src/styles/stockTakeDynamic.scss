@@ -1,0 +1,21 @@
+@use "./colors";
+
+.stock-dynamic-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  padding-top: 4%;
+  gap: 25px;
+
+  table {
+    background-color: colors.$secondary-color;
+
+    th {
+      font-family: "Montserrat", sans-serif;
+      font-size: 1.2rem;
+      text-align: center;
+      padding: 10px 20px;
+    }
+  }
+}

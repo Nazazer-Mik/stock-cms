@@ -8,37 +8,11 @@
   .items-container {
     background-color: colors.$secondary-color;
 
-    tr {
-      background-color: colors.$text-color;
-
-      &:first-child {
-        background-color: colors.$secondary-color;
-      }
-
-      &:nth-child(2n) {
-        background-color: colors.$lighter-color;
-      }
-
-      &:hover {
-        opacity: 0.9;
-      }
-    }
-
-    th,
-    td {
-      padding: 10px 20px;
-    }
-
     th {
       font-family: "Montserrat", sans-serif;
       font-size: 1.2rem;
       text-align: center;
-    }
-
-    td {
-      font-family: "Open Sans", sans-serif;
-      font-size: 1.1rem;
-      text-align: center;
+      padding: 10px 20px;
     }
   }
 

@@ -1,0 +1,24 @@
+@use "../../styles/colors" as colors;
+
+.stock-record-line {
+  background-color: colors.$text-color;
+
+  &:first-child {
+    background-color: colors.$secondary-color;
+  }
+
+  &:nth-child(2n) {
+    background-color: colors.$lighter-color;
+  }
+
+  &:hover {
+    opacity: 0.9;
+  }
+
+  td {
+    font-family: "Open Sans", sans-serif;
+    font-size: 1.1rem;
+    text-align: center;
+    padding: 10px 20px;
+  }
+}

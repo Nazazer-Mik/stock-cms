@@ -1,0 +1,15 @@
+@use "./colors";
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap");
+
+body {
+  background-color: colors.$light-color;
+  overflow-x: hidden;
+}
+
+h2 {
+  font-family: "Montserrat", serif;
+  font-weight: 600;
+  font-size: 1.5rem;
+  text-decoration: 2px underline colors.$contrast-light-color;
+  margin: 0 20px;
+}
