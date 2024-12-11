@@ -30,6 +30,7 @@ app.use(
 
 app.get("/itemsList", async (c) => {
   const itemsData = await getAllItems(client);
+  console.log(itemsData);
   return c.json(JSON.stringify(itemsData), 200);
 });
 
