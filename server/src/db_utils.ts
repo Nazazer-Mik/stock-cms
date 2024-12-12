@@ -15,7 +15,7 @@ export async function connectToDatabase(client: MongoClient) {
 export async function getAllItems(client: MongoClient) {
   {
     const collection = client.db(db_name).collection("itemsList");
-    return await collection.find({});
+    return await collection.find({}).toArray();
   }
 }
 

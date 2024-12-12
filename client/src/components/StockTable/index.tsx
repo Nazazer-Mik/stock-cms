@@ -1,6 +1,33 @@
+import { useState } from "react";
 import "./styles.scss";
 
-export default function StockTable() {
+interface MinStockRecord {
+  _id: string;
+  item: string;
+  minQuantity: number;
+  quantity?: number;
+}
+
+interface StockTableProps {
+  minTable: MinStockRecord[];
+  lockTable?: boolean;
+}
+
+interface Records<V> {
+  [key: string]: V;
+}
+
+export default function StockTable({
+  minTable,
+  lockTable = true,
+}: StockTableProps) {
+  const dataTableTemp: Records<MinStockRecord & { quantity: number }> = {};
+
+  minTable.forEach((e) => {
+    dataTableTemp[e._id.toString()] = { ...e, quantity: 0 };
+  });
+  const [quantities, setQuantities] = useState(dataTableTemp);
+
   return (
     <table className="items-container">
       <tr className="item">
@@ -10,18 +37,23 @@ export default function StockTable() {
         <th>Enough Stock</th>
       </tr>
 
-      <tr className="stock-record-line">
-        <td>AA Battery</td>
-        <td>56</td>
-        <td>10</td>
-        <td>Yes</td>
-      </tr>
-      <tr className="stock-record-line">
-        <td>AAA Battery</td>
-        <td>67</td>
-        <td>20</td>
-        <td>No</td>
-      </tr>
+      {minTable.map((elem, index) => (
+        <tr className="stock-record-line" key={elem._id}>
+          <td>{elem.item}</td>
+          <td>
+            <input
+              type="number"
+              className="quantity"
+              readOnly={lockTable}
+              min={0}
+              value={quantities[elem._id].quantity}
+              onChange={(e) => setQuantities({...quantities, `${elem._id}`: 5})} // ?
+            />
+          </td>
+          <td>{elem.minQuantity}</td>
+          <td>Yes</td>
+        </tr>
+      ))}
     </table>
   );
 }

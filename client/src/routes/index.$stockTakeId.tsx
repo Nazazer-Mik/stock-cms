@@ -7,8 +7,7 @@ import { ENDPOINT_ADDRESS } from "../utils";
 
 async function fetchTable() {
   const response = await axios.get((ENDPOINT_ADDRESS as string) + "/itemsList");
-  console.log(response.data);
-  return JSON.parse(response.data);
+  return { minData: JSON.parse(response.data) };
 }
 
 export const Route = createFileRoute("/index/$stockTakeId")({
@@ -18,10 +17,11 @@ export const Route = createFileRoute("/index/$stockTakeId")({
 
 function RouteComponent() {
   const tableData = Route.useLoaderData();
+
   return (
     <form className="stock-dynamic-container">
-      <h2>Fill in the New Stock Record</h2>
-      <StockTable />
+      <h2>Review of Stock Record</h2>
+      <StockTable minTable={tableData.minData} />
       <PanelButton type="submit">Edit Record</PanelButton>
     </form>
   );
