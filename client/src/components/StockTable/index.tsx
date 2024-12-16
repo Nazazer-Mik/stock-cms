@@ -1,33 +1,20 @@
 import { useState } from "react";
 import "./styles.scss";
-
-interface MinStockRecord {
-  _id: string;
-  item: string;
-  minQuantity: number;
-  quantity?: number;
-}
+import { MinStockRecord, StockRecords } from "../../routes/newRecord";
 
 interface StockTableProps {
   minTable: MinStockRecord[];
+  quantities: StockRecords;
+  setQuantities: React.Dispatch<React.SetStateAction<StockRecords>>;
   lockTable?: boolean;
-}
-
-interface Records<V> {
-  [key: string]: V;
 }
 
 export default function StockTable({
   minTable,
+  quantities,
+  setQuantities,
   lockTable = true,
 }: StockTableProps) {
-  const dataTableTemp: Records<MinStockRecord & { quantity: number }> = {};
-
-  minTable.forEach((e) => {
-    dataTableTemp[e._id.toString()] = { ...e, quantity: 0 };
-  });
-  const [quantities, setQuantities] = useState(dataTableTemp);
-
   return (
     <table className="items-container">
       <tr className="item">
@@ -46,12 +33,23 @@ export default function StockTable({
               className="quantity"
               readOnly={lockTable}
               min={0}
-              value={quantities[elem._id].quantity}
-              onChange={(e) => setQuantities({...quantities, `${elem._id}`: 5})} // ?
+              value={quantities[elem._id].quantity.toString()}
+              onChange={(e) =>
+                setQuantities({
+                  ...quantities,
+                  [elem._id]: {
+                    ...quantities[elem._id],
+                    quantity: Number(e.target.value),
+                  },
+                })
+              }
+              required
             />
           </td>
           <td>{elem.minQuantity}</td>
-          <td>Yes</td>
+          <td>
+            {quantities[elem._id].quantity >= elem.minQuantity ? "✅" : "❌"}
+          </td>
         </tr>
       ))}
     </table>

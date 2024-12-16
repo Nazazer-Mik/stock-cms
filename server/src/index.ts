@@ -6,14 +6,12 @@ import {
   DATABASE_URI,
   getAllItems,
   insertNewItem,
+  insertNewStockRecord,
 } from "./db_utils.js";
 import { cors } from "hono/cors";
+import type { StockRecord } from "./types.js";
 
 const app = new Hono();
-
-app.get("/", (c) => {
-  return c.text("Hello Hono!");
-});
 
 const port = 3000;
 console.log(`Server is running on http://localhost:${port}`);
@@ -30,8 +28,16 @@ app.use(
 
 app.get("/itemsList", async (c) => {
   const itemsData = await getAllItems(client);
-  console.log(itemsData);
   return c.json(JSON.stringify(itemsData), 200);
+});
+
+app.post("/newRecord", async (c) => {
+  const recordInfo = (await c.req.json()) as StockRecord;
+  insertNewStockRecord(client, recordInfo);
+  console.log(
+    `Agent ${recordInfo.agent} submitted New Stock Record on ${recordInfo.timeSubmitted}!`
+  );
+  return c.text("ok", 200);
 });
 
 serve({
