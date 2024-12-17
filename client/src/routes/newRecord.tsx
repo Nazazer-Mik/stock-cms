@@ -44,6 +44,8 @@ function RouteComponent() {
       stock: Object.values(quantities),
       timeSubmitted: new Date().toUTCString(),
       agent: "Nazar Mikhailychenko",
+      missingItems: 3,
+      itemsOrdered: "No",
     };
 
     try {
