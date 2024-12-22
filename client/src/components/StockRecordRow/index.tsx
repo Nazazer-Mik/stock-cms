@@ -13,7 +13,7 @@ export default function StockRecordRow({
     <tr className="stock-record-line">
       <td>
         <Link
-          to="/index/$stockTakeId"
+          to="/records/$stockTakeId"
           params={{ stockTakeId: recordMinInfo._id }}
         >
           {recordMinInfo.timeSubmitted}
@@ -21,7 +21,7 @@ export default function StockRecordRow({
       </td>
       <td>
         <Link
-          to="/index/$stockTakeId"
+          to="/records/$stockTakeId"
           params={{ stockTakeId: recordMinInfo._id }}
         >
           {recordMinInfo.agent}
@@ -29,7 +29,7 @@ export default function StockRecordRow({
       </td>
       <td>
         <Link
-          to="/index/$stockTakeId"
+          to="/records/$stockTakeId"
           params={{ stockTakeId: recordMinInfo._id }}
         >
           {recordMinInfo.itemsMissing}
@@ -37,7 +37,7 @@ export default function StockRecordRow({
       </td>
       <td>
         <Link
-          to="/index/$stockTakeId"
+          to="/records/$stockTakeId"
           params={{ stockTakeId: recordMinInfo._id }}
         >
           {recordMinInfo.itemsOrdered ? "Yes" : "No"}

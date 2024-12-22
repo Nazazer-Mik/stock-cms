@@ -2,25 +2,18 @@ import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import StockTable from "../components/StockTable";
 import PanelButton from "../components/PanelButton";
 import axios from "axios";
-import { ENDPOINT_ADDRESS } from "../utils";
+import { ENDPOINT_ADDRESS, MinItemRecord } from "../utils";
 import { SyntheticEvent, useState } from "react";
-
-export interface MinStockRecord {
-  _id: string;
-  item: string;
-  minQuantity: number;
-  quantity?: number;
-}
 
 export interface Records<V> {
   [key: string]: V;
 }
 
-export type StockRecords = Records<MinStockRecord & { quantity: number }>;
+export type StockRecords = Records<MinItemRecord & { quantity: number }>;
 
 async function fetchTable() {
   const response = await axios.get((ENDPOINT_ADDRESS as string) + "/items");
-  return { minData: JSON.parse(response.data) };
+  return { minData: response.data };
 }
 
 export const Route = createFileRoute("/newRecord")({
@@ -32,9 +25,9 @@ function RouteComponent() {
   const tableData = Route.useLoaderData();
   const navigate = useNavigate({ from: "/newRecord" });
 
-  const dataTableTemp: Records<MinStockRecord & { quantity: number }> = {};
+  const dataTableTemp: Records<MinItemRecord & { quantity: number }> = {};
 
-  (tableData.minData as MinStockRecord[]).forEach((e) => {
+  (tableData.minData as MinItemRecord[]).forEach((e) => {
     dataTableTemp[e._id.toString()] = { ...e, quantity: 0 };
   });
   const [quantities, setQuantities] = useState<StockRecords>(dataTableTemp);

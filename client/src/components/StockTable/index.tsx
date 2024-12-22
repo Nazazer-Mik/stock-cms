@@ -1,9 +1,10 @@
 import { useState } from "react";
 import "./styles.scss";
-import { MinStockRecord, StockRecords } from "../../routes/newRecord";
+import { StockRecords } from "../../routes/newRecord";
+import { MinItemRecord } from "../../utils";
 
 interface StockTableProps {
-  minTable: MinStockRecord[];
+  minTable: MinItemRecord[];
   quantities: StockRecords;
   setQuantities: React.Dispatch<React.SetStateAction<StockRecords>>;
   lockTable?: boolean;

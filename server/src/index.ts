@@ -6,6 +6,7 @@ import {
   DATABASE_URI,
   getAllItems,
   getAllRecords,
+  getRecordById,
   insertNewItem,
   insertNewStockRecord,
 } from "./db_utils.js";
@@ -29,7 +30,7 @@ app.use(
 
 app.get("/items", async (c) => {
   const itemsData = await getAllItems(client);
-  return c.json(JSON.stringify(itemsData), 200);
+  return c.json(itemsData, 200);
 });
 
 app.get("/records", async (c) => {
@@ -50,7 +51,14 @@ app.get("/records", async (c) => {
     };
   });
 
-  return c.json(JSON.stringify(reducedRecords), 200);
+  return c.json(reducedRecords, 200);
+});
+
+app.get("/records/:id", async (c) => {
+  const recordId = c.req.param("id");
+  const record = await getRecordById(client, recordId);
+  console.log(record);
+  return c.json(record, 200);
 });
 
 app.post("/newRecord", async (c) => {

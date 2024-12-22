@@ -10,7 +10,7 @@ async function fetchRecords() {
   const responseItemsList = await axios.get(
     (ENDPOINT_ADDRESS as string) + "/records"
   );
-  return JSON.parse(responseItemsList.data);
+  return responseItemsList.data;
 }
 
 export const Route = createFileRoute("/")({

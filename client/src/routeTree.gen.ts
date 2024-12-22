@@ -14,7 +14,7 @@ import { Route as rootRoute } from './routes/__root'
 import { Route as OrdersImport } from './routes/orders'
 import { Route as NewRecordImport } from './routes/newRecord'
 import { Route as IndexImport } from './routes/index'
-import { Route as IndexStockTakeIdImport } from './routes/index.$stockTakeId'
+import { Route as RecordsStockTakeIdImport } from './routes/records.$stockTakeId'
 
 // Create/Update Routes
 
@@ -36,9 +36,9 @@ const IndexRoute = IndexImport.update({
   getParentRoute: () => rootRoute,
 } as any)
 
-const IndexStockTakeIdRoute = IndexStockTakeIdImport.update({
-  id: '/index/$stockTakeId',
-  path: '/index/$stockTakeId',
+const RecordsStockTakeIdRoute = RecordsStockTakeIdImport.update({
+  id: '/records/$stockTakeId',
+  path: '/records/$stockTakeId',
   getParentRoute: () => rootRoute,
 } as any)
 
@@ -67,11 +67,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof OrdersImport
       parentRoute: typeof rootRoute
     }
-    '/index/$stockTakeId': {
-      id: '/index/$stockTakeId'
-      path: '/index/$stockTakeId'
-      fullPath: '/index/$stockTakeId'
-      preLoaderRoute: typeof IndexStockTakeIdImport
+    '/records/$stockTakeId': {
+      id: '/records/$stockTakeId'
+      path: '/records/$stockTakeId'
+      fullPath: '/records/$stockTakeId'
+      preLoaderRoute: typeof RecordsStockTakeIdImport
       parentRoute: typeof rootRoute
     }
   }
@@ -83,14 +83,14 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/newRecord': typeof NewRecordRoute
   '/orders': typeof OrdersRoute
-  '/index/$stockTakeId': typeof IndexStockTakeIdRoute
+  '/records/$stockTakeId': typeof RecordsStockTakeIdRoute
 }
 
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/newRecord': typeof NewRecordRoute
   '/orders': typeof OrdersRoute
-  '/index/$stockTakeId': typeof IndexStockTakeIdRoute
+  '/records/$stockTakeId': typeof RecordsStockTakeIdRoute
 }
 
 export interface FileRoutesById {
@@ -98,15 +98,15 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/newRecord': typeof NewRecordRoute
   '/orders': typeof OrdersRoute
-  '/index/$stockTakeId': typeof IndexStockTakeIdRoute
+  '/records/$stockTakeId': typeof RecordsStockTakeIdRoute
 }
 
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/newRecord' | '/orders' | '/index/$stockTakeId'
+  fullPaths: '/' | '/newRecord' | '/orders' | '/records/$stockTakeId'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/newRecord' | '/orders' | '/index/$stockTakeId'
-  id: '__root__' | '/' | '/newRecord' | '/orders' | '/index/$stockTakeId'
+  to: '/' | '/newRecord' | '/orders' | '/records/$stockTakeId'
+  id: '__root__' | '/' | '/newRecord' | '/orders' | '/records/$stockTakeId'
   fileRoutesById: FileRoutesById
 }
 
@@ -114,14 +114,14 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   NewRecordRoute: typeof NewRecordRoute
   OrdersRoute: typeof OrdersRoute
-  IndexStockTakeIdRoute: typeof IndexStockTakeIdRoute
+  RecordsStockTakeIdRoute: typeof RecordsStockTakeIdRoute
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   NewRecordRoute: NewRecordRoute,
   OrdersRoute: OrdersRoute,
-  IndexStockTakeIdRoute: IndexStockTakeIdRoute,
+  RecordsStockTakeIdRoute: RecordsStockTakeIdRoute,
 }
 
 export const routeTree = rootRoute
@@ -137,7 +137,7 @@ export const routeTree = rootRoute
         "/",
         "/newRecord",
         "/orders",
-        "/index/$stockTakeId"
+        "/records/$stockTakeId"
       ]
     },
     "/": {
@@ -149,8 +149,8 @@ export const routeTree = rootRoute
     "/orders": {
       "filePath": "orders.tsx"
     },
-    "/index/$stockTakeId": {
-      "filePath": "index.$stockTakeId.tsx"
+    "/records/$stockTakeId": {
+      "filePath": "records.$stockTakeId.tsx"
     }
   }
 }
