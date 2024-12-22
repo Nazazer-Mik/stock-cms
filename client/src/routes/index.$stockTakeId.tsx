@@ -6,8 +6,11 @@ import axios from "axios";
 import { ENDPOINT_ADDRESS } from "../utils";
 
 async function fetchTable() {
-  const response = await axios.get((ENDPOINT_ADDRESS as string) + "/itemsList");
-  return { minData: JSON.parse(response.data) };
+  const responseItemsList = await axios.get(
+    (ENDPOINT_ADDRESS as string) + "/itemsList"
+  );
+  //const responseRecordList = await axios.get((ENDPOINT_ADDRESS as string) + "/453");
+  return { minData: JSON.parse(responseItemsList.data) };
 }
 
 export const Route = createFileRoute("/index/$stockTakeId")({
