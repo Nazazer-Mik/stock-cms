@@ -1,31 +1,46 @@
 import { Link } from "@tanstack/react-router";
 import "./styles.scss";
+import { StockMinRecord } from "../../utils";
 
 interface StockRecordRowParams {
-  linkPath: string;
+  recordMinInfo: StockMinRecord;
 }
 
-export default function StockRecordRow({ linkPath }: StockRecordRowParams) {
+export default function StockRecordRow({
+  recordMinInfo,
+}: StockRecordRowParams) {
   return (
     <tr className="stock-record-line">
       <td>
-        <Link to="/index/$stockTakeId" params={{ stockTakeId: linkPath }}>
-          {new Date().toUTCString()}
+        <Link
+          to="/index/$stockTakeId"
+          params={{ stockTakeId: recordMinInfo._id }}
+        >
+          {recordMinInfo.timeSubmitted}
         </Link>
       </td>
       <td>
-        <Link to="/index/$stockTakeId" params={{ stockTakeId: linkPath }}>
-          First Last Name
+        <Link
+          to="/index/$stockTakeId"
+          params={{ stockTakeId: recordMinInfo._id }}
+        >
+          {recordMinInfo.agent}
         </Link>
       </td>
       <td>
-        <Link to="/index/$stockTakeId" params={{ stockTakeId: linkPath }}>
-          3
+        <Link
+          to="/index/$stockTakeId"
+          params={{ stockTakeId: recordMinInfo._id }}
+        >
+          {recordMinInfo.itemsMissing}
         </Link>
       </td>
       <td>
-        <Link to="/index/$stockTakeId" params={{ stockTakeId: linkPath }}>
-          No
+        <Link
+          to="/index/$stockTakeId"
+          params={{ stockTakeId: recordMinInfo._id }}
+        >
+          {recordMinInfo.itemsOrdered ? "Yes" : "No"}
         </Link>
       </td>
     </tr>

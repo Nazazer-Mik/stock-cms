@@ -7,7 +7,7 @@ import { ENDPOINT_ADDRESS } from "../utils";
 
 async function fetchTable() {
   const responseItemsList = await axios.get(
-    (ENDPOINT_ADDRESS as string) + "/itemsList"
+    (ENDPOINT_ADDRESS as string) + "/items"
   );
   //const responseRecordList = await axios.get((ENDPOINT_ADDRESS as string) + "/453");
   return { minData: JSON.parse(responseItemsList.data) };

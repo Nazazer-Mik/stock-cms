@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import StockTable from "../components/StockTable";
 import PanelButton from "../components/PanelButton";
 import axios from "axios";
@@ -19,7 +19,7 @@ export interface Records<V> {
 export type StockRecords = Records<MinStockRecord & { quantity: number }>;
 
 async function fetchTable() {
-  const response = await axios.get((ENDPOINT_ADDRESS as string) + "/itemsList");
+  const response = await axios.get((ENDPOINT_ADDRESS as string) + "/items");
   return { minData: JSON.parse(response.data) };
 }
 
@@ -30,6 +30,7 @@ export const Route = createFileRoute("/newRecord")({
 
 function RouteComponent() {
   const tableData = Route.useLoaderData();
+  const navigate = useNavigate({ from: "/newRecord" });
 
   const dataTableTemp: Records<MinStockRecord & { quantity: number }> = {};
 
@@ -44,8 +45,7 @@ function RouteComponent() {
       stock: Object.values(quantities),
       timeSubmitted: new Date().toUTCString(),
       agent: "Nazar Mikhailychenko",
-      missingItems: 3,
-      itemsOrdered: "No",
+      itemsOrdered: false,
     };
 
     try {
@@ -53,6 +53,8 @@ function RouteComponent() {
         (ENDPOINT_ADDRESS as string) + "/newRecord",
         JSON.stringify(completeData)
       );
+
+      navigate({ to: "/" });
     } catch (e) {
       console.log(e);
     }

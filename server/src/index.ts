@@ -5,11 +5,12 @@ import {
   connectToDatabase,
   DATABASE_URI,
   getAllItems,
+  getAllRecords,
   insertNewItem,
   insertNewStockRecord,
 } from "./db_utils.js";
 import { cors } from "hono/cors";
-import type { StockRecord } from "./types.js";
+import type { MinStockRecord, StockRecord } from "./types.js";
 
 const app = new Hono();
 
@@ -26,9 +27,30 @@ app.use(
   })
 );
 
-app.get("/itemsList", async (c) => {
+app.get("/items", async (c) => {
   const itemsData = await getAllItems(client);
   return c.json(JSON.stringify(itemsData), 200);
+});
+
+app.get("/records", async (c) => {
+  const records = await getAllRecords(client);
+
+  // Not returning items array
+  const reducedRecords = records.map((r, i) => {
+    const missingItems = r.stock.filter(
+      (item: MinStockRecord) => item.quantity < item.minQuantity
+    ).length;
+
+    return {
+      _id: r._id,
+      timeSubmitted: r.timeSubmitted,
+      agent: r.agent,
+      itemsMissing: missingItems,
+      itemsOrdered: r.itemsOrdered,
+    };
+  });
+
+  return c.json(JSON.stringify(reducedRecords), 200);
 });
 
 app.post("/newRecord", async (c) => {

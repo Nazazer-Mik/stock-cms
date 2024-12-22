@@ -2,7 +2,7 @@ export interface MinStockRecord {
   _id: string;
   item: string;
   minQuantity: number;
-  quantity?: number;
+  quantity: number;
 }
 
 export interface StockRecord {

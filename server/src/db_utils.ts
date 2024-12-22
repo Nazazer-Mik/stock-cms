@@ -20,6 +20,11 @@ export async function getAllItems(client: MongoClient) {
   }
 }
 
+export async function getAllRecords(client: MongoClient) {
+  const collection = client.db(db_name).collection("stockHistory");
+  return await collection.find({}).toArray();
+}
+
 export async function insertNewStockRecord(
   client: MongoClient,
   body: StockRecord
