@@ -1,0 +1,26 @@
+@use "../../styles/colors" as colors;
+
+.item-block {
+  padding: 10px 20px;
+  background-color: #df7100;
+  border-radius: 10px;
+
+  text-shadow: 0 0 5px rgba(0, 0, 0, 0.8);
+  color: white;
+  font-family: "Inter", serif;
+  font-size: 1.1rem;
+
+  transition: all ease-out 0.15s;
+  cursor: pointer;
+  box-shadow: 2px 2px 3px rgba(0, 0, 0, 0.3);
+
+  &:hover {
+    background-color: #be5f00;
+  }
+
+  &.disabled {
+    filter: grayscale(100%);
+    box-shadow: none;
+    color: colors.$lighter-color;
+  }
+}

@@ -71,6 +71,7 @@
         padding: 3px 10px;
         margin-left: 10px;
         border-bottom: 3px solid #020202;
+        transition: all ease-out 0.15s;
 
         &:focus {
           outline: none;
