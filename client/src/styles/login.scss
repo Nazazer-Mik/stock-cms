@@ -1,4 +1,5 @@
 @use "./colors";
+@import url("https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Noto+Sans:ital,wght@0,100..900;1,100..900&display=swap");
 
 .login-container {
   position: absolute;
@@ -6,6 +7,115 @@
   left: 0;
   right: 0;
   bottom: 0;
-
   background-color: colors.$lighter-color;
+  overflow: hidden;
+
+  .image-side,
+  .login-side {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    right: 0;
+  }
+
+  .image-side {
+    z-index: 1;
+    right: 40%;
+    background-color: white;
+
+    .image-block {
+      width: 100%;
+      height: 100%;
+
+      background: url("cables.jpg");
+      background-position: center;
+      background-size: cover;
+    }
+  }
+
+  .login-side {
+    background-color: #020202;
+    left: 60%;
+    padding: 50px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+
+    h2 {
+      font-size: 2rem;
+    }
+
+    form {
+      padding: 25px 0;
+      font-size: 1.3rem;
+
+      svg {
+        display: inline-block;
+        height: 1.5em;
+        width: 1.5em;
+        color: colors.$contrast-light-color;
+      }
+
+      label {
+        font-family: "Noto Sans", serif;
+        font-size: 1.2rem;
+        display: block;
+        margin-top: 25px;
+      }
+
+      input {
+        font-family: "Inter", serif;
+        padding: 3px 10px;
+        margin-left: 10px;
+        border-bottom: 3px solid #020202;
+
+        &:focus {
+          outline: none;
+          border-bottom: 3px solid colors.$contrast-light-color;
+        }
+      }
+
+      hr {
+        width: 100%;
+        height: 3px;
+        background-color: colors.$contrast-light-color;
+        margin-top: 25px;
+      }
+
+      button {
+        margin-top: 25px;
+      }
+    }
+
+    a,
+    button {
+      padding: 10px 15px;
+      border: 2px solid white;
+      border-radius: 10px;
+      font-size: 1.4rem;
+      font-weight: 600;
+      transition: all ease-out 0.15s;
+
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: fit-content;
+      gap: 10px;
+      margin: 0 auto;
+
+      img {
+        display: inline-block;
+        vertical-align: middle;
+        max-width: 1.3em;
+      }
+
+      &:hover {
+        background-color: white;
+        color: #020202;
+      }
+    }
+  }
 }

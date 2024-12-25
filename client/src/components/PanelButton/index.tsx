@@ -7,5 +7,9 @@ interface PanelButtonProps {
 }
 
 export default function PanelButton({ type, children }: PanelButtonProps) {
-  return <button type={type}>{children}</button>;
+  return (
+    <button type={type} className="form-button">
+      {children}
+    </button>
+  );
 }
