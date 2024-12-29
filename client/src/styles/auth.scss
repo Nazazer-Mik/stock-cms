@@ -103,9 +103,19 @@
         font-weight: 600;
         color: colors.$error-color;
       }
+
+      .other-auth {
+        font-size: 1rem;
+        text-align: center;
+        margin-top: 25px;
+
+        a {
+          text-decoration: underline;
+        }
+      }
     }
 
-    a,
+    & > a,
     button {
       padding: 10px 15px;
       border: 2px solid white;

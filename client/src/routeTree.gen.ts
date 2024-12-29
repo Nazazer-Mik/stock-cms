@@ -16,6 +16,7 @@ import { Route as NewRecordImport } from './routes/newRecord'
 import { Route as AuthorizationImport } from './routes/authorization'
 import { Route as IndexImport } from './routes/index'
 import { Route as RecordsStockTakeIdImport } from './routes/records.$stockTakeId'
+import { Route as AuthorizationRegisterImport } from './routes/authorization.register'
 import { Route as AuthorizationLoginImport } from './routes/authorization.login'
 
 // Create/Update Routes
@@ -48,6 +49,12 @@ const RecordsStockTakeIdRoute = RecordsStockTakeIdImport.update({
   id: '/records/$stockTakeId',
   path: '/records/$stockTakeId',
   getParentRoute: () => rootRoute,
+} as any)
+
+const AuthorizationRegisterRoute = AuthorizationRegisterImport.update({
+  id: '/register',
+  path: '/register',
+  getParentRoute: () => AuthorizationRoute,
 } as any)
 
 const AuthorizationLoginRoute = AuthorizationLoginImport.update({
@@ -95,6 +102,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthorizationLoginImport
       parentRoute: typeof AuthorizationImport
     }
+    '/authorization/register': {
+      id: '/authorization/register'
+      path: '/register'
+      fullPath: '/authorization/register'
+      preLoaderRoute: typeof AuthorizationRegisterImport
+      parentRoute: typeof AuthorizationImport
+    }
     '/records/$stockTakeId': {
       id: '/records/$stockTakeId'
       path: '/records/$stockTakeId'
@@ -109,10 +123,12 @@ declare module '@tanstack/react-router' {
 
 interface AuthorizationRouteChildren {
   AuthorizationLoginRoute: typeof AuthorizationLoginRoute
+  AuthorizationRegisterRoute: typeof AuthorizationRegisterRoute
 }
 
 const AuthorizationRouteChildren: AuthorizationRouteChildren = {
   AuthorizationLoginRoute: AuthorizationLoginRoute,
+  AuthorizationRegisterRoute: AuthorizationRegisterRoute,
 }
 
 const AuthorizationRouteWithChildren = AuthorizationRoute._addFileChildren(
@@ -125,6 +141,7 @@ export interface FileRoutesByFullPath {
   '/newRecord': typeof NewRecordRoute
   '/orders': typeof OrdersRoute
   '/authorization/login': typeof AuthorizationLoginRoute
+  '/authorization/register': typeof AuthorizationRegisterRoute
   '/records/$stockTakeId': typeof RecordsStockTakeIdRoute
 }
 
@@ -134,6 +151,7 @@ export interface FileRoutesByTo {
   '/newRecord': typeof NewRecordRoute
   '/orders': typeof OrdersRoute
   '/authorization/login': typeof AuthorizationLoginRoute
+  '/authorization/register': typeof AuthorizationRegisterRoute
   '/records/$stockTakeId': typeof RecordsStockTakeIdRoute
 }
 
@@ -144,6 +162,7 @@ export interface FileRoutesById {
   '/newRecord': typeof NewRecordRoute
   '/orders': typeof OrdersRoute
   '/authorization/login': typeof AuthorizationLoginRoute
+  '/authorization/register': typeof AuthorizationRegisterRoute
   '/records/$stockTakeId': typeof RecordsStockTakeIdRoute
 }
 
@@ -155,6 +174,7 @@ export interface FileRouteTypes {
     | '/newRecord'
     | '/orders'
     | '/authorization/login'
+    | '/authorization/register'
     | '/records/$stockTakeId'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -163,6 +183,7 @@ export interface FileRouteTypes {
     | '/newRecord'
     | '/orders'
     | '/authorization/login'
+    | '/authorization/register'
     | '/records/$stockTakeId'
   id:
     | '__root__'
@@ -171,6 +192,7 @@ export interface FileRouteTypes {
     | '/newRecord'
     | '/orders'
     | '/authorization/login'
+    | '/authorization/register'
     | '/records/$stockTakeId'
   fileRoutesById: FileRoutesById
 }
@@ -214,7 +236,8 @@ export const routeTree = rootRoute
     "/authorization": {
       "filePath": "authorization.tsx",
       "children": [
-        "/authorization/login"
+        "/authorization/login",
+        "/authorization/register"
       ]
     },
     "/newRecord": {
@@ -225,6 +248,10 @@ export const routeTree = rootRoute
     },
     "/authorization/login": {
       "filePath": "authorization.login.tsx",
+      "parent": "/authorization"
+    },
+    "/authorization/register": {
+      "filePath": "authorization.register.tsx",
       "parent": "/authorization"
     },
     "/records/$stockTakeId": {
