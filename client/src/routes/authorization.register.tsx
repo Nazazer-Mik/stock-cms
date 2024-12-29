@@ -1,4 +1,4 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import axios, { AxiosError } from "axios";
 import { SyntheticEvent, useRef, useState } from "react";
 import { FaLock } from "react-icons/fa";
@@ -12,6 +12,7 @@ export const Route = createFileRoute("/authorization/register")({
 });
 
 function RouteComponent() {
+  const navigate = useNavigate({ from: "/authorization/register" });
   const [credentials, setCredentials] = useState({
     name: "",
     email: "",
@@ -38,31 +39,30 @@ function RouteComponent() {
       return;
     }
 
-    showError("");
+    try {
+      const res = await axios.post(
+        (ENDPOINT_ADDRESS as string) + "/authorization/register",
+        {
+          ...credentials,
+        }
+      );
 
-    // try {
-    //   const res = await axios.post(
-    //     (ENDPOINT_ADDRESS as string) + "/authorization/register",
-    //     {
-    //       ...credentials,
-    //     }
-    //   );
+      console.log(res);
 
-    //   console.log(res);
+      showError("");
+      navigate({ to: "/" });
+    } catch (e) {
+      const error = e as AxiosError;
+      let description = "Error! ";
 
-    //   showError("");
-    // } catch (e) {
-    //   const error = e as AxiosError;
-    //   let description = "Error! ";
+      if (error.status === 404) {
+        description += "Server unreachable!";
+      } else {
+        description += error.message;
+      }
 
-    //   if (error.status === 404) {
-    //     description += "Server unreachable!";
-    //   } else {
-    //     description += error.message;
-    //   }
-
-    //   showError(description);
-    // }
+      showError(description);
+    }
   };
 
   return (
