@@ -12,7 +12,7 @@ import {
 } from "./db_utils.js";
 import { cors } from "hono/cors";
 import type { Credentials, MinStockRecord, StockRecord } from "./types.js";
-import { encodePassword } from "./credentials.js";
+import { CreateNewUser, encodePassword } from "./credentials.js";
 
 const app = new Hono();
 
@@ -72,8 +72,8 @@ app.post("/newRecord", async (c) => {
 
 app.post("/authorization/manual", async (c) => {
   const credentials = (await c.req.json()) as Credentials;
-  const encodedPassword = encodePassword(credentials.password);
-  console.log(encodePassword);
+
+  CreateNewUser(client, credentials);
 
   return c.text("ok", 200);
 });
