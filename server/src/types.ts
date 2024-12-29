@@ -16,3 +16,8 @@ export interface Credentials {
   password: string;
   name?: string;
 }
+
+export interface UserSalt {
+  email: string;
+  salt: string;
+}

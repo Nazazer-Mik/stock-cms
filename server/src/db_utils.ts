@@ -58,6 +58,16 @@ export async function insertNewSalt(
   });
 }
 
+export async function findUser(client: MongoClient, email: string) {
+  const collection = client.db(db_name).collection("credentials");
+  return await collection.findOne({ email: email });
+}
+
+export async function findSalt(client: MongoClient, email: string) {
+  const collection = client.db(db_name).collection("salt");
+  return await collection.findOne({ email: email });
+}
+
 export async function insertNewItem(
   client: MongoClient,
   item: string,

@@ -4,7 +4,7 @@ import { SyntheticEvent, useRef, useState } from "react";
 import { FaLock } from "react-icons/fa";
 import { LuLetterText } from "react-icons/lu";
 import { MdEmail } from "react-icons/md";
-import { emailRegExp, ENDPOINT_ADDRESS, passwordRegExp } from "../utils";
+import { ENDPOINT_ADDRESS } from "../utils";
 import { checkEmail, checkFullName, checkPassword } from "../authUtils";
 
 export const Route = createFileRoute("/authorization/register")({
@@ -46,8 +46,6 @@ function RouteComponent() {
           ...credentials,
         }
       );
-
-      console.log(res);
 
       showError("");
       navigate({ to: "/" });

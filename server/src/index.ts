@@ -4,6 +4,8 @@ import { MongoClient } from "mongodb";
 import {
   connectToDatabase,
   DATABASE_URI,
+  findSalt,
+  findUser,
   getAllItems,
   getAllRecords,
   getRecordById,
@@ -11,7 +13,12 @@ import {
   insertNewStockRecord,
 } from "./db_utils.js";
 import { cors } from "hono/cors";
-import type { Credentials, MinStockRecord, StockRecord } from "./types.js";
+import type {
+  Credentials,
+  MinStockRecord,
+  StockRecord,
+  UserSalt,
+} from "./types.js";
 import { CreateNewUser, encodePassword } from "./credentials.js";
 
 const app = new Hono();
@@ -70,10 +77,34 @@ app.post("/newRecord", async (c) => {
   return c.text("ok", 200);
 });
 
-app.post("/authorization/manual", async (c) => {
+app.post("/authorization/login", async (c) => {
   const credentials = (await c.req.json()) as Credentials;
+  const user = (await findUser(
+    client,
+    credentials.email
+  )) as Credentials | null;
+  const errorMsg = "Access denied. Invalid user credentials.";
 
-  return c.text("ok", 200);
+  if (!user) {
+    return c.text(errorMsg, 403);
+  }
+
+  const saltRecord = (await findSalt(
+    client,
+    credentials.email
+  )) as UserSalt | null;
+
+  if (!saltRecord) {
+    return c.text("No salt found for given user.", 500);
+  }
+  const salt = saltRecord.salt;
+  const encodedPassword = encodePassword(credentials.password, salt);
+
+  if (encodedPassword !== user.password) {
+    return c.text(errorMsg, 403);
+  }
+
+  return c.text("Login successfull.", 200);
 });
 
 app.post("/authorization/register", async (c) => {
