@@ -10,3 +10,9 @@ export interface StockRecord {
   timeSubmitted: string;
   agent: string;
 }
+
+export interface Credentials {
+  email: string;
+  password: string;
+  name?: string;
+}

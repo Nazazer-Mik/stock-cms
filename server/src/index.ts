@@ -11,7 +11,8 @@ import {
   insertNewStockRecord,
 } from "./db_utils.js";
 import { cors } from "hono/cors";
-import type { MinStockRecord, StockRecord } from "./types.js";
+import type { Credentials, MinStockRecord, StockRecord } from "./types.js";
+import { encodePassword } from "./credentials.js";
 
 const app = new Hono();
 
@@ -57,7 +58,6 @@ app.get("/records", async (c) => {
 app.get("/records/:id", async (c) => {
   const recordId = c.req.param("id");
   const record = await getRecordById(client, recordId);
-  console.log(record);
   return c.json(record, 200);
 });
 
@@ -67,6 +67,14 @@ app.post("/newRecord", async (c) => {
   console.log(
     `Agent ${recordInfo.agent} submitted New Stock Record on ${recordInfo.timeSubmitted}!`
   );
+  return c.text("ok", 200);
+});
+
+app.post("/authorization/manual", async (c) => {
+  const credentials = (await c.req.json()) as Credentials;
+  const encodedPassword = encodePassword(credentials.password);
+  console.log(encodePassword);
+
   return c.text("ok", 200);
 });
 

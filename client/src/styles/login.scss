@@ -89,6 +89,20 @@
       button {
         margin-top: 25px;
       }
+
+      button[type="submit"] {
+        margin-top: 35px;
+      }
+
+      .error-field {
+        font-size: 1rem;
+        text-align: center;
+        margin: 0;
+        margin-top: 20px;
+
+        font-weight: 600;
+        color: colors.$error-color;
+      }
     }
 
     a,
