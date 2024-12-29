@@ -5,7 +5,8 @@ import PanelButton from "../components/PanelButton";
 import StockRecordRow from "../components/StockRecordRow";
 import axios from "axios";
 import { ENDPOINT_ADDRESS, StockMinRecord } from "../utils";
-import ItemBubble from "../components/ItemBubble";
+import ItemBubble from "../components/RecordSummary/ItemForm";
+import RecordSummary from "../components/RecordSummary";
 
 async function fetchRecords() {
   const responseItemsList = await axios.get(
@@ -30,18 +31,6 @@ function HomeComponent() {
     StockMinRecord[],
     StockMinRecord,
   ];
-
-  const getMissingObjects = () => {
-    return lastRecord.stock?.map((item) => {
-      if (
-        typeof item.quantity == "number" &&
-        item.quantity < item.minQuantity
-      ) {
-        const lacking = item.minQuantity - item.quantity;
-        return <ItemBubble num={lacking} name={item.item} />;
-      }
-    });
-  };
 
   return (
     <div className="homepage-container">
@@ -68,10 +57,7 @@ function HomeComponent() {
             <StockRecordRow recordMinInfo={r} key={r._id} />
           ))}
         </table>
-        <div className="last-record-summary">
-          <h3>Items to order from last stock check:</h3>
-          <div className="items-container">{getMissingObjects()}</div>
-        </div>
+        <RecordSummary record={lastRecord} />
       </div>
     </div>
   );

@@ -1,7 +1,7 @@
-@use "../../styles/colors" as colors;
+@use "../../../styles/colors" as colors;
 
 .item-block {
-  padding: 10px 20px;
+  padding: 0;
   background-color: #df7100;
   border-radius: 10px;
 
@@ -13,6 +13,7 @@
   transition: all ease-out 0.15s;
   cursor: pointer;
   box-shadow: 2px 2px 3px rgba(0, 0, 0, 0.3);
+  overflow: hidden;
 
   &:hover {
     background-color: #be5f00;
@@ -22,5 +23,26 @@
     filter: grayscale(100%);
     box-shadow: none;
     color: colors.$lighter-color;
+
+    span:first-child {
+      background-color: #70a800;
+    }
+  }
+
+  .number {
+    background-color: colors.$positive-color;
+  }
+
+  span {
+    display: inline-block;
+    padding: 10px 20px;
+    transition: all ease-out 0.15s;
+
+    &:first-child {
+      padding-left: 20px;
+      padding-right: 20px;
+      width: 3em;
+      text-align: center;
+    }
   }
 }
