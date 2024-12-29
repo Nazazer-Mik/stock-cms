@@ -1,8 +1,11 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useRef, useState } from "react";
+import axios, { AxiosError } from "axios";
+import { SyntheticEvent, useRef, useState } from "react";
 import { FaLock } from "react-icons/fa";
 import { LuLetterText } from "react-icons/lu";
 import { MdEmail } from "react-icons/md";
+import { emailRegExp, ENDPOINT_ADDRESS, passwordRegExp } from "../utils";
+import { checkEmail, checkFullName, checkPassword } from "../authUtils";
 
 export const Route = createFileRoute("/authorization/register")({
   component: RouteComponent,
@@ -22,9 +25,49 @@ function RouteComponent() {
     }
   };
 
+  const register = async (e: SyntheticEvent) => {
+    e.preventDefault();
+
+    try {
+      checkFullName(credentials.name);
+      checkEmail(credentials.email);
+      checkPassword(credentials.password);
+    } catch (e) {
+      const msg = (e as Error).message;
+      showError(msg);
+      return;
+    }
+
+    showError("");
+
+    // try {
+    //   const res = await axios.post(
+    //     (ENDPOINT_ADDRESS as string) + "/authorization/register",
+    //     {
+    //       ...credentials,
+    //     }
+    //   );
+
+    //   console.log(res);
+
+    //   showError("");
+    // } catch (e) {
+    //   const error = e as AxiosError;
+    //   let description = "Error! ";
+
+    //   if (error.status === 404) {
+    //     description += "Server unreachable!";
+    //   } else {
+    //     description += error.message;
+    //   }
+
+    //   showError(description);
+    // }
+  };
+
   return (
     <>
-      <form>
+      <form onSubmit={register}>
         <label htmlFor="name">Full name:</label>
         <LuLetterText />
         <input
@@ -34,19 +77,17 @@ function RouteComponent() {
           onChange={(e) =>
             setCredentials({ ...credentials, name: e.currentTarget.value })
           }
-          required
         />
         <br />
         <label htmlFor="email">Email Address:</label>
         <MdEmail />
         <input
-          type="email"
+          type="text"
           id="email"
           value={credentials.email}
           onChange={(e) =>
             setCredentials({ ...credentials, email: e.currentTarget.value })
           }
-          required
         />
         <br />
         <label htmlFor="password">Password:</label>
@@ -58,7 +99,6 @@ function RouteComponent() {
           onChange={(e) =>
             setCredentials({ ...credentials, password: e.currentTarget.value })
           }
-          required
         />
         <p className="error-field" ref={errorElem}></p>
         <button type="submit">Sign up</button>

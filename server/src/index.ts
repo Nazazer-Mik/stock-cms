@@ -76,6 +76,22 @@ app.post("/authorization/manual", async (c) => {
   return c.text("ok", 200);
 });
 
+app.post("/authorization/register", async (c) => {
+  const credentials = (await c.req.json()) as Credentials;
+
+  try {
+    CreateNewUser(client, credentials);
+    console.log(
+      `New user completed registration with name ${credentials.name}.`
+    );
+    return c.text("User created successfully!", 200);
+  } catch (e) {
+    const msg = "Exception raised when creating new user";
+    console.error(`${msg}: \n ${e}`);
+    return c.text(`${msg}. ${(e as Error).message}`, 500);
+  }
+});
+
 serve({
   fetch: app.fetch,
   port,
