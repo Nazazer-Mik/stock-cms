@@ -73,8 +73,6 @@ app.post("/newRecord", async (c) => {
 app.post("/authorization/manual", async (c) => {
   const credentials = (await c.req.json()) as Credentials;
 
-  CreateNewUser(client, credentials);
-
   return c.text("ok", 200);
 });
 
