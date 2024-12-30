@@ -3,6 +3,7 @@ import { Hono } from "hono";
 import { MongoClient } from "mongodb";
 import { connectToDatabase, DATABASE_URI } from "./db_utils.js";
 import { cors } from "hono/cors";
+import "dotenv/config";
 
 import items from "./routes/items.js";
 import records from "./routes/records.js";

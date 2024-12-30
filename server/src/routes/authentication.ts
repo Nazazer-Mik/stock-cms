@@ -7,8 +7,9 @@ import {
   insertNewSalt,
   insertNewUser,
 } from "../model/authentication.js";
-import type { MongoClient } from "mongodb";
+import type { MongoClient, ObjectId } from "mongodb";
 import * as crypto from "crypto";
+import { decode, sign, verify } from "hono/jwt";
 
 const app = new Hono();
 
@@ -20,6 +21,7 @@ app.post("/login", async (c) => {
   )) as Credentials | null;
   const errorMsg = "Access denied. Invalid user credentials.";
 
+  // Email validation
   if (!user) {
     return c.text(errorMsg, 403);
   }
@@ -29,17 +31,30 @@ app.post("/login", async (c) => {
     credentials.email
   )) as UserSalt | null;
 
+  // Check if salt exists
   if (!saltRecord) {
     return c.text("No salt found for given user.", 500);
   }
   const salt = saltRecord.salt;
   const encodedPassword = encodePassword(credentials.password, salt);
 
+  // Password validation
   if (encodedPassword !== user.password) {
     return c.text(errorMsg, 403);
   }
 
-  return c.text("Login successfull.", 200);
+  // Success - Generate JWT Access Token
+  const jwt_access = await sign(
+    {
+      userId: user._id?.toString(),
+      userName: user.name,
+    },
+    process.env.JWT_ACCESS_KEY as string,
+    process.env.JWT_ALG as any
+  );
+  console.log(jwt_access);
+
+  return c.json({ accessToken: jwt_access }, 200);
 });
 
 app.post("/register", async (c) => {

@@ -1,3 +1,5 @@
+import type { ObjectId } from "mongodb";
+
 export interface MinStockRecord {
   _id: string;
   item: string;
@@ -15,6 +17,7 @@ export interface Credentials {
   email: string;
   password: string;
   name?: string;
+  _id?: ObjectId;
 }
 
 export interface UserSalt {

@@ -7,9 +7,11 @@
   "dependencies": {
     "@hono/node-server": "^1.13.7",
     "@types/jsonwebtoken": "^9.0.7",
+    "dotenv": "^16.4.7",
     "hono": "^4.6.12",
     "jsonwebtoken": "^9.0.2",
-    "mongodb": "^6.11.0"
+    "mongodb": "^6.11.0",
+    "ts-node": "^10.9.2"
   },
   "devDependencies": {
     "@types/node": "^20.17.10",
