@@ -12,7 +12,11 @@ async function fetchRecords() {
     (ENDPOINT_ADDRESS as string) + "/records"
   );
 
-  const allResponses = responseItemsList.data;
+  const allResponses = (responseItemsList.data as StockMinRecord[]).sort(
+    (a, b) =>
+      new Date(b.timeSubmitted).getTime() - new Date(a.timeSubmitted).getTime()
+  );
+
   const responseLastRecordList = await axios.get(
     (ENDPOINT_ADDRESS as string) + `/records/${allResponses[0]._id}`
   );

@@ -12,7 +12,7 @@ import * as crypto from "crypto";
 
 const app = new Hono();
 
-app.post("/authorization/login", async (c) => {
+app.post("/login", async (c) => {
   const credentials = (await c.req.json()) as Credentials;
   const user = (await findUser(
     client,
@@ -42,7 +42,7 @@ app.post("/authorization/login", async (c) => {
   return c.text("Login successfull.", 200);
 });
 
-app.post("/authorization/register", async (c) => {
+app.post("/register", async (c) => {
   const credentials = (await c.req.json()) as Credentials;
 
   try {
