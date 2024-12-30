@@ -1,0 +1,33 @@
+import type { MongoClient } from "mongodb";
+import type { Credentials } from "../types.js";
+import { db_name } from "../db_utils.js";
+
+export async function insertNewUser(
+  client: MongoClient,
+  credentials: Credentials
+) {
+  const collection = client.db(db_name).collection("credentials");
+  await collection.insertOne(credentials);
+}
+
+export async function insertNewSalt(
+  client: MongoClient,
+  email: string,
+  salt: string
+) {
+  const collection = client.db(db_name).collection("salt");
+  await collection.insertOne({
+    email: email,
+    salt: salt,
+  });
+}
+
+export async function findUser(client: MongoClient, email: string) {
+  const collection = client.db(db_name).collection("credentials");
+  return await collection.findOne({ email: email });
+}
+
+export async function findSalt(client: MongoClient, email: string) {
+  const collection = client.db(db_name).collection("salt");
+  return await collection.findOne({ email: email });
+}

@@ -5,7 +5,6 @@ import PanelButton from "../components/PanelButton";
 import StockRecordRow from "../components/StockRecordRow";
 import axios from "axios";
 import { ENDPOINT_ADDRESS, StockMinRecord } from "../utils";
-import ItemBubble from "../components/RecordSummary/ItemForm";
 import RecordSummary from "../components/RecordSummary";
 
 async function fetchRecords() {
