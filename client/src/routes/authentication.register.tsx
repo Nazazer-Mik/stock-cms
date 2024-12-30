@@ -7,12 +7,12 @@ import { MdEmail } from "react-icons/md";
 import { ENDPOINT_ADDRESS } from "../utils";
 import { checkEmail, checkFullName, checkPassword } from "../authUtils";
 
-export const Route = createFileRoute("/authorization/register")({
+export const Route = createFileRoute("/authentication/register")({
   component: RouteComponent,
 });
 
 function RouteComponent() {
-  const navigate = useNavigate({ from: "/authorization/register" });
+  const navigate = useNavigate({ from: "/authentication/register" });
   const [credentials, setCredentials] = useState({
     name: "",
     email: "",
@@ -41,7 +41,7 @@ function RouteComponent() {
 
     try {
       const res = await axios.post(
-        (ENDPOINT_ADDRESS as string) + "/authorization/register",
+        (ENDPOINT_ADDRESS as string) + "/authentication/register",
         {
           ...credentials,
         }
@@ -103,7 +103,7 @@ function RouteComponent() {
         <hr />
         <p className="other-auth">
           Already have an account with us?{" "}
-          <Link to="/authorization/login"> Sign in here.</Link>
+          <Link to="/authentication/login"> Sign in here.</Link>
         </p>
       </form>
     </>

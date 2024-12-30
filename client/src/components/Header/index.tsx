@@ -9,7 +9,7 @@ export default function Header() {
       <Link to="/">Stock By Dates</Link>
       <Link to="/orders">Orders</Link>
       <div className="user-info">
-        <Link to="/authorization/login">
+        <Link to="/authentication/login">
           <FaUserCircle />
         </Link>
       </div>

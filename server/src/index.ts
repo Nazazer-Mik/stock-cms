@@ -6,7 +6,7 @@ import { cors } from "hono/cors";
 
 import items from "./routes/items.js";
 import records from "./routes/records.js";
-import authorization from "./routes/authorization.js";
+import authentication from "./routes/authentication.js";
 
 const app = new Hono();
 
@@ -25,7 +25,7 @@ app.use(
 
 app.route("/items", items);
 app.route("/records", records);
-app.route("/authorization", authorization);
+app.route("/authentication", authentication);
 
 serve({
   fetch: app.fetch,

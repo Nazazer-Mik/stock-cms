@@ -1,9 +1,9 @@
-import { createFileRoute, Link, Outlet } from "@tanstack/react-router";
-import "../styles/auth.scss";
+import { createFileRoute, Link, Outlet } from '@tanstack/react-router'
+import '../styles/auth.scss'
 
-export const Route = createFileRoute("/authorization")({
+export const Route = createFileRoute('/authentication')({
   component: RouteComponent,
-});
+})
 
 function RouteComponent() {
   return (
@@ -21,5 +21,5 @@ function RouteComponent() {
         </Link>
       </div>
     </div>
-  );
+  )
 }

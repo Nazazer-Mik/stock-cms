@@ -6,7 +6,7 @@ import {
   findUser,
   insertNewSalt,
   insertNewUser,
-} from "../model/authorization.js";
+} from "../model/authentication.js";
 import type { MongoClient } from "mongodb";
 import * as crypto from "crypto";
 

@@ -13,11 +13,11 @@
 import { Route as rootRoute } from './routes/__root'
 import { Route as OrdersImport } from './routes/orders'
 import { Route as NewRecordImport } from './routes/newRecord'
-import { Route as AuthorizationImport } from './routes/authorization'
+import { Route as AuthenticationImport } from './routes/authentication'
 import { Route as IndexImport } from './routes/index'
 import { Route as RecordsStockTakeIdImport } from './routes/records.$stockTakeId'
-import { Route as AuthorizationRegisterImport } from './routes/authorization.register'
-import { Route as AuthorizationLoginImport } from './routes/authorization.login'
+import { Route as AuthenticationRegisterImport } from './routes/authentication.register'
+import { Route as AuthenticationLoginImport } from './routes/authentication.login'
 
 // Create/Update Routes
 
@@ -33,9 +33,9 @@ const NewRecordRoute = NewRecordImport.update({
   getParentRoute: () => rootRoute,
 } as any)
 
-const AuthorizationRoute = AuthorizationImport.update({
-  id: '/authorization',
-  path: '/authorization',
+const AuthenticationRoute = AuthenticationImport.update({
+  id: '/authentication',
+  path: '/authentication',
   getParentRoute: () => rootRoute,
 } as any)
 
@@ -51,16 +51,16 @@ const RecordsStockTakeIdRoute = RecordsStockTakeIdImport.update({
   getParentRoute: () => rootRoute,
 } as any)
 
-const AuthorizationRegisterRoute = AuthorizationRegisterImport.update({
+const AuthenticationRegisterRoute = AuthenticationRegisterImport.update({
   id: '/register',
   path: '/register',
-  getParentRoute: () => AuthorizationRoute,
+  getParentRoute: () => AuthenticationRoute,
 } as any)
 
-const AuthorizationLoginRoute = AuthorizationLoginImport.update({
+const AuthenticationLoginRoute = AuthenticationLoginImport.update({
   id: '/login',
   path: '/login',
-  getParentRoute: () => AuthorizationRoute,
+  getParentRoute: () => AuthenticationRoute,
 } as any)
 
 // Populate the FileRoutesByPath interface
@@ -74,11 +74,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexImport
       parentRoute: typeof rootRoute
     }
-    '/authorization': {
-      id: '/authorization'
-      path: '/authorization'
-      fullPath: '/authorization'
-      preLoaderRoute: typeof AuthorizationImport
+    '/authentication': {
+      id: '/authentication'
+      path: '/authentication'
+      fullPath: '/authentication'
+      preLoaderRoute: typeof AuthenticationImport
       parentRoute: typeof rootRoute
     }
     '/newRecord': {
@@ -95,19 +95,19 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof OrdersImport
       parentRoute: typeof rootRoute
     }
-    '/authorization/login': {
-      id: '/authorization/login'
+    '/authentication/login': {
+      id: '/authentication/login'
       path: '/login'
-      fullPath: '/authorization/login'
-      preLoaderRoute: typeof AuthorizationLoginImport
-      parentRoute: typeof AuthorizationImport
+      fullPath: '/authentication/login'
+      preLoaderRoute: typeof AuthenticationLoginImport
+      parentRoute: typeof AuthenticationImport
     }
-    '/authorization/register': {
-      id: '/authorization/register'
+    '/authentication/register': {
+      id: '/authentication/register'
       path: '/register'
-      fullPath: '/authorization/register'
-      preLoaderRoute: typeof AuthorizationRegisterImport
-      parentRoute: typeof AuthorizationImport
+      fullPath: '/authentication/register'
+      preLoaderRoute: typeof AuthenticationRegisterImport
+      parentRoute: typeof AuthenticationImport
     }
     '/records/$stockTakeId': {
       id: '/records/$stockTakeId'
@@ -121,48 +121,48 @@ declare module '@tanstack/react-router' {
 
 // Create and export the route tree
 
-interface AuthorizationRouteChildren {
-  AuthorizationLoginRoute: typeof AuthorizationLoginRoute
-  AuthorizationRegisterRoute: typeof AuthorizationRegisterRoute
+interface AuthenticationRouteChildren {
+  AuthenticationLoginRoute: typeof AuthenticationLoginRoute
+  AuthenticationRegisterRoute: typeof AuthenticationRegisterRoute
 }
 
-const AuthorizationRouteChildren: AuthorizationRouteChildren = {
-  AuthorizationLoginRoute: AuthorizationLoginRoute,
-  AuthorizationRegisterRoute: AuthorizationRegisterRoute,
+const AuthenticationRouteChildren: AuthenticationRouteChildren = {
+  AuthenticationLoginRoute: AuthenticationLoginRoute,
+  AuthenticationRegisterRoute: AuthenticationRegisterRoute,
 }
 
-const AuthorizationRouteWithChildren = AuthorizationRoute._addFileChildren(
-  AuthorizationRouteChildren,
+const AuthenticationRouteWithChildren = AuthenticationRoute._addFileChildren(
+  AuthenticationRouteChildren,
 )
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/authorization': typeof AuthorizationRouteWithChildren
+  '/authentication': typeof AuthenticationRouteWithChildren
   '/newRecord': typeof NewRecordRoute
   '/orders': typeof OrdersRoute
-  '/authorization/login': typeof AuthorizationLoginRoute
-  '/authorization/register': typeof AuthorizationRegisterRoute
+  '/authentication/login': typeof AuthenticationLoginRoute
+  '/authentication/register': typeof AuthenticationRegisterRoute
   '/records/$stockTakeId': typeof RecordsStockTakeIdRoute
 }
 
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/authorization': typeof AuthorizationRouteWithChildren
+  '/authentication': typeof AuthenticationRouteWithChildren
   '/newRecord': typeof NewRecordRoute
   '/orders': typeof OrdersRoute
-  '/authorization/login': typeof AuthorizationLoginRoute
-  '/authorization/register': typeof AuthorizationRegisterRoute
+  '/authentication/login': typeof AuthenticationLoginRoute
+  '/authentication/register': typeof AuthenticationRegisterRoute
   '/records/$stockTakeId': typeof RecordsStockTakeIdRoute
 }
 
 export interface FileRoutesById {
   __root__: typeof rootRoute
   '/': typeof IndexRoute
-  '/authorization': typeof AuthorizationRouteWithChildren
+  '/authentication': typeof AuthenticationRouteWithChildren
   '/newRecord': typeof NewRecordRoute
   '/orders': typeof OrdersRoute
-  '/authorization/login': typeof AuthorizationLoginRoute
-  '/authorization/register': typeof AuthorizationRegisterRoute
+  '/authentication/login': typeof AuthenticationLoginRoute
+  '/authentication/register': typeof AuthenticationRegisterRoute
   '/records/$stockTakeId': typeof RecordsStockTakeIdRoute
 }
 
@@ -170,36 +170,36 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
-    | '/authorization'
+    | '/authentication'
     | '/newRecord'
     | '/orders'
-    | '/authorization/login'
-    | '/authorization/register'
+    | '/authentication/login'
+    | '/authentication/register'
     | '/records/$stockTakeId'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
-    | '/authorization'
+    | '/authentication'
     | '/newRecord'
     | '/orders'
-    | '/authorization/login'
-    | '/authorization/register'
+    | '/authentication/login'
+    | '/authentication/register'
     | '/records/$stockTakeId'
   id:
     | '__root__'
     | '/'
-    | '/authorization'
+    | '/authentication'
     | '/newRecord'
     | '/orders'
-    | '/authorization/login'
-    | '/authorization/register'
+    | '/authentication/login'
+    | '/authentication/register'
     | '/records/$stockTakeId'
   fileRoutesById: FileRoutesById
 }
 
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
-  AuthorizationRoute: typeof AuthorizationRouteWithChildren
+  AuthenticationRoute: typeof AuthenticationRouteWithChildren
   NewRecordRoute: typeof NewRecordRoute
   OrdersRoute: typeof OrdersRoute
   RecordsStockTakeIdRoute: typeof RecordsStockTakeIdRoute
@@ -207,7 +207,7 @@ export interface RootRouteChildren {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
-  AuthorizationRoute: AuthorizationRouteWithChildren,
+  AuthenticationRoute: AuthenticationRouteWithChildren,
   NewRecordRoute: NewRecordRoute,
   OrdersRoute: OrdersRoute,
   RecordsStockTakeIdRoute: RecordsStockTakeIdRoute,
@@ -224,7 +224,7 @@ export const routeTree = rootRoute
       "filePath": "__root.tsx",
       "children": [
         "/",
-        "/authorization",
+        "/authentication",
         "/newRecord",
         "/orders",
         "/records/$stockTakeId"
@@ -233,11 +233,11 @@ export const routeTree = rootRoute
     "/": {
       "filePath": "index.tsx"
     },
-    "/authorization": {
-      "filePath": "authorization.tsx",
+    "/authentication": {
+      "filePath": "authentication.tsx",
       "children": [
-        "/authorization/login",
-        "/authorization/register"
+        "/authentication/login",
+        "/authentication/register"
       ]
     },
     "/newRecord": {
@@ -246,13 +246,13 @@ export const routeTree = rootRoute
     "/orders": {
       "filePath": "orders.tsx"
     },
-    "/authorization/login": {
-      "filePath": "authorization.login.tsx",
-      "parent": "/authorization"
+    "/authentication/login": {
+      "filePath": "authentication.login.tsx",
+      "parent": "/authentication"
     },
-    "/authorization/register": {
-      "filePath": "authorization.register.tsx",
-      "parent": "/authorization"
+    "/authentication/register": {
+      "filePath": "authentication.register.tsx",
+      "parent": "/authentication"
     },
     "/records/$stockTakeId": {
       "filePath": "records.$stockTakeId.tsx"
