@@ -23,6 +23,7 @@
     background-color: colors.$text-color;
     box-shadow: 3px 3px 15px rgba(0, 0, 0, 0.3);
     min-width: 20vw;
+    max-width: 33vw;
 
     transform: translateY(0);
     transition: 0.3s all ease-out;

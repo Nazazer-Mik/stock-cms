@@ -18,11 +18,17 @@ export default function OptionsBar() {
       }
     }
 
+    if (recordsToDelete.length === 0) {
+      // Create a little window showing up from the bottom
+      // to say that no records are selected.
+    }
+
     setModalWindowOptions({
       show: true,
-      title: "Are you sure you want delete these records?",
-      text: recordsToDelete.join(", "),
+      title: "Are you sure?",
+      text: "Please confirm if you would like to delete selected records. This action is irreversible at the current stage of development.",
       callback: () => {
+        // Send request to backed to delete records.
         console.log("Yes?");
       },
     });
