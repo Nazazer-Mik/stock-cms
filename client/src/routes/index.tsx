@@ -1,4 +1,3 @@
-import * as React from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import "../styles/index.scss";
 import PanelButton from "../components/PanelButton";
@@ -6,6 +5,7 @@ import StockRecordRow from "../components/StockRecordRow";
 import axios from "axios";
 import { ENDPOINT_ADDRESS, StockMinRecord } from "../utils";
 import RecordSummary from "../components/RecordSummary";
+import RecordsTable from "../components/RecordsTable";
 
 async function fetchRecords() {
   const responseItemsList = await axios.get(
@@ -44,22 +44,7 @@ function HomeComponent() {
         <PanelButton type="button">Delete Stock Take Record</PanelButton>
       </div>
       <div className="main-info">
-        <table className="items-container">
-          <tr className="item">
-            <th>
-              <input type="checkbox" />
-            </th>
-            <th>Completed On</th>
-            <th>Time</th>
-            <th>Handled By</th>
-            <th>Missing Items</th>
-            <th>Items ordered</th>
-          </tr>
-
-          {records.map((r) => (
-            <StockRecordRow recordMinInfo={r} key={r._id} />
-          ))}
-        </table>
+        <RecordsTable records={records} />
         <RecordSummary record={lastRecord} />
       </div>
     </div>

@@ -12,18 +12,6 @@
     justify-content: space-between;
   }
 
-  .items-container {
-    background-color: colors.$secondary-color;
-
-    th {
-      //background-color: colors.$menu-dark-color;
-      font-family: "Montserrat", sans-serif;
-      font-size: 1.2rem;
-      text-align: center;
-      padding: 10px 20px;
-    }
-  }
-
   .options-panel {
     display: flex;
     flex-direction: row;

@@ -18,41 +18,45 @@ export default function StockTable({
 }: StockTableProps) {
   return (
     <table className="items-container">
-      <tr className="item">
-        <th>Item</th>
-        <th>Quantity</th>
-        <th>Min Quality</th>
-        <th>Enough Stock</th>
-      </tr>
-
-      {minTable.map((elem, index) => (
-        <tr className="stock-record-line" key={elem._id}>
-          <td>{elem.item}</td>
-          <td>
-            <input
-              type="number"
-              className="quantity"
-              readOnly={lockTable}
-              min={0}
-              value={quantities[elem._id].quantity.toString()}
-              onChange={(e) =>
-                setQuantities({
-                  ...quantities,
-                  [elem._id]: {
-                    ...quantities[elem._id],
-                    quantity: Number(e.target.value),
-                  },
-                })
-              }
-              required
-            />
-          </td>
-          <td>{elem.minQuantity}</td>
-          <td>
-            {quantities[elem._id].quantity >= elem.minQuantity ? "✅" : "❌"}
-          </td>
+      <thead>
+        <tr className="item">
+          <th>Item</th>
+          <th>Quantity</th>
+          <th>Min Quality</th>
+          <th>Enough Stock</th>
         </tr>
-      ))}
+      </thead>
+
+      <tbody>
+        {minTable.map((elem, index) => (
+          <tr className="stock-record-line" key={elem._id}>
+            <td>{elem.item}</td>
+            <td>
+              <input
+                type="number"
+                className="quantity"
+                readOnly={lockTable}
+                min={0}
+                value={quantities[elem._id].quantity.toString()}
+                onChange={(e) =>
+                  setQuantities({
+                    ...quantities,
+                    [elem._id]: {
+                      ...quantities[elem._id],
+                      quantity: Number(e.target.value),
+                    },
+                  })
+                }
+                required
+              />
+            </td>
+            <td>{elem.minQuantity}</td>
+            <td>
+              {quantities[elem._id].quantity >= elem.minQuantity ? "✅" : "❌"}
+            </td>
+          </tr>
+        ))}
+      </tbody>
     </table>
   );
 }

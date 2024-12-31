@@ -3,10 +3,6 @@
 .stock-record-line {
   background-color: colors.$text-color;
 
-  &:first-child {
-    background-color: colors.$secondary-color;
-  }
-
   &:nth-child(2n) {
     background-color: colors.$lighter-color;
   }

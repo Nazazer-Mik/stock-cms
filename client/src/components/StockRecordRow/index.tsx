@@ -4,16 +4,24 @@ import { StockMinRecord } from "../../utils";
 
 interface StockRecordRowParams {
   recordMinInfo: StockMinRecord;
+  onSelect: (new_state: boolean) => void;
+  selected: boolean;
 }
 
 export default function StockRecordRow({
   recordMinInfo,
+  onSelect,
+  selected,
 }: StockRecordRowParams) {
   const date = new Date(recordMinInfo.timeSubmitted);
   return (
     <tr className="stock-record-line">
       <td>
-        <input type="checkbox" />
+        <input
+          type="checkbox"
+          onChange={(e) => onSelect(e.currentTarget.checked)}
+          checked={selected}
+        />
       </td>
       <td>
         <Link

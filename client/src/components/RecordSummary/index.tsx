@@ -16,7 +16,7 @@ export default function RecordSummary({ record }: { record: StockMinRecord }) {
           item.quantity < item.minQuantity
         ) {
           const lacking = item.minQuantity - item.quantity;
-          return <ItemForm num={lacking} name={item.item} />;
+          return <ItemForm num={lacking} name={item.item} key={item._id} />;
         }
       });
   };
