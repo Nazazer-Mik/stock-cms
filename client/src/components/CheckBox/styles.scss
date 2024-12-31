@@ -1,0 +1,34 @@
+@use "../../styles/_colors.scss" as colors;
+
+.custom-checkbox {
+  display: grid;
+
+  input {
+    cursor: pointer;
+    appearance: none;
+    background-color: #fff;
+    margin: 0;
+
+    width: 18px;
+    height: 18px;
+    border: 3px solid #3664a4;
+    background-color: white;
+
+    display: grid;
+    place-content: center;
+    overflow: hidden;
+
+    &::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      transform: scale(0);
+      transition: 75ms transform ease-out;
+      background-color: #df7100;
+    }
+
+    &:checked::before {
+      transform: scale(1);
+    }
+  }
+}

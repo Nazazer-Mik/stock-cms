@@ -2,6 +2,7 @@ import { useReducer } from "react";
 import { StockMinRecord } from "../../utils";
 import StockRecordRow from "../StockRecordRow";
 import "./styles.scss";
+import CheckBox from "../CheckBox";
 
 interface RecordsTableType {
   records: StockMinRecord[];
@@ -83,12 +84,11 @@ export default function RecordsTable({ records }: RecordsTableType) {
       <thead>
         <tr className="item">
           <th>
-            <input
-              type="checkbox"
-              onChange={(e) =>
+            <CheckBox
+              onSelect={(checked) =>
                 dispatchSelectedRows({
                   type: "ALL",
-                  payload: { id: "1", checked: e.currentTarget.checked },
+                  payload: { id: "1", checked: checked },
                 })
               }
               checked={selectedRows[1]}

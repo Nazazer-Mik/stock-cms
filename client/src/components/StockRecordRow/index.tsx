@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import "./styles.scss";
 import { StockMinRecord } from "../../utils";
+import CheckBox from "../CheckBox";
 
 interface StockRecordRowParams {
   recordMinInfo: StockMinRecord;
@@ -17,11 +18,7 @@ export default function StockRecordRow({
   return (
     <tr className="stock-record-line">
       <td>
-        <input
-          type="checkbox"
-          onChange={(e) => onSelect(e.currentTarget.checked)}
-          checked={selected}
-        />
+        <CheckBox checked={selected} onSelect={onSelect} />
       </td>
       <td>
         <Link
