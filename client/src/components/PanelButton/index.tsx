@@ -4,11 +4,16 @@ import "./styles.scss";
 interface PanelButtonProps {
   type: "button" | "submit";
   children: ReactNode;
+  action?: () => void;
 }
 
-export default function PanelButton({ type, children }: PanelButtonProps) {
+export default function PanelButton({
+  type,
+  children,
+  action = () => null,
+}: PanelButtonProps) {
   return (
-    <button type={type} className="form-button">
+    <button type={type} className="form-button" onClick={action}>
       {children}
     </button>
   );

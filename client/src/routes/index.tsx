@@ -6,6 +6,8 @@ import axios from "axios";
 import { ENDPOINT_ADDRESS, StockMinRecord } from "../utils";
 import RecordSummary from "../components/RecordSummary";
 import RecordsTable from "../components/RecordsTable";
+import { IoMdAddCircle } from "react-icons/io";
+import { MdDeleteForever } from "react-icons/md";
 
 async function fetchRecords() {
   const responseItemsList = await axios.get(
@@ -39,9 +41,15 @@ function HomeComponent() {
     <div className="homepage-container">
       <div className="options-panel">
         <Link to="/newRecord">
-          <PanelButton type="button">New Stock Take Record</PanelButton>
+          <PanelButton type="button">
+            <IoMdAddCircle style={{ color: "#4fbe08" }} />
+            <div> New Stock Take Record</div>
+          </PanelButton>
         </Link>
-        <PanelButton type="button">Delete Stock Take Record</PanelButton>
+        <PanelButton type="button" action={() => console.log("what")}>
+          <MdDeleteForever style={{ color: "#cd0000" }} />{" "}
+          <div> Delete Stock Take Record</div>
+        </PanelButton>
       </div>
       <div className="main-info">
         <RecordsTable records={records} />
