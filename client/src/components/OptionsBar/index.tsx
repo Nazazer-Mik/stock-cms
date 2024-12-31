@@ -24,6 +24,7 @@ export default function OptionsBar() {
       setPopupWindowOptions({
         show: true,
         text: "Please, select records to delete first.",
+        status: "WARNING",
       });
       return;
     }

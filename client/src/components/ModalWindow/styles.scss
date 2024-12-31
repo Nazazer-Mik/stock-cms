@@ -14,7 +14,7 @@
   align-items: center;
   justify-content: center;
 
-  &.hidden {
+  &.hidden-modal-window {
     opacity: 0;
     display: none;
   }
@@ -28,7 +28,7 @@
     transform: translateY(0);
     transition: 0.3s all ease-out;
 
-    &.hidden {
+    &.hidden-modal-window {
       transform: translateY(-300%);
       opacity: 0;
     }

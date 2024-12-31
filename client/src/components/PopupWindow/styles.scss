@@ -7,16 +7,15 @@
   transform: translateX(-50%);
 
   padding: 20px 30px;
-  background-color: colors.$positive-color;
   pointer-events: none;
 
   font-family: "Noto Sans", serif;
   font-size: 1.1rem;
   text-shadow: 0 0 5px rgba(0, 0, 0, 0.5);
 
-  transition: 150ms all ease-out;
+  transition: all 150ms ease-out;
 
-  .popup-window.hidden {
-    transform: translateX(-50%) translateY(-100%);
+  &.hidden-window {
+    transform: translateX(-50%) translateY(250%);
   }
 }

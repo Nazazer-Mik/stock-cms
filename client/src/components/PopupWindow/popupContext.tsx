@@ -10,6 +10,7 @@ import {
 interface PopupPropsType {
   show: boolean;
   text: string;
+  status: "SUCCESS" | "WARNING" | "FAILURE";
 }
 
 interface PopupProviderContextType {
@@ -19,6 +20,7 @@ interface PopupProviderContextType {
 const PopupWindowContext = createContext<PopupPropsType>({
   show: false,
   text: "",
+  status: "SUCCESS",
 });
 const PopupWindowSetterContext = createContext<
   Dispatch<SetStateAction<PopupPropsType>>
@@ -28,6 +30,7 @@ export function PopupWindowProvider({ children }: PopupProviderContextType) {
   const [popupProps, setPopupProps] = useState<PopupPropsType>({
     show: false,
     text: "",
+    status: "SUCCESS",
   });
 
   return (

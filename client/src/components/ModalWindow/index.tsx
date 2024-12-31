@@ -11,8 +11,12 @@ export default function ModalWindow() {
   const setOptions = useModalWindowSetterContext();
 
   return (
-    <div className={`modal-container ${options?.show ? "" : "hidden"}`}>
-      <div className={`modal-window ${options?.show ? "" : "hidden"}`}>
+    <div
+      className={`modal-container ${options?.show ? "" : "hidden-modal-window"}`}
+    >
+      <div
+        className={`modal-window ${options?.show ? "" : "hidden-modal-window"}`}
+      >
         <h3>
           <IoMdInformationCircle />
           <div>{options?.title}</div>
