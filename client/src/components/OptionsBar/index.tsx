@@ -5,10 +5,12 @@ import { IoMdAddCircle } from "react-icons/io";
 import { MdDeleteForever } from "react-icons/md";
 import { useSelectedRows } from "../RecordsTable/rowsContext";
 import { useModalWindowSetterContext } from "../ModalWindow/windowContext";
+import { usePopupWindowSetterContext } from "../PopupWindow/popupContext";
 
 export default function OptionsBar() {
   const selectedRows = useSelectedRows();
   const setModalWindowOptions = useModalWindowSetterContext();
+  const setPopupWindowOptions = usePopupWindowSetterContext();
 
   const deleteRecords = () => {
     const recordsToDelete = []; // Their ID's
@@ -19,8 +21,11 @@ export default function OptionsBar() {
     }
 
     if (recordsToDelete.length === 0) {
-      // Create a little window showing up from the bottom
-      // to say that no records are selected.
+      setPopupWindowOptions({
+        show: true,
+        text: "Please, select records to delete first.",
+      });
+      return;
     }
 
     setModalWindowOptions({

@@ -3,6 +3,7 @@ import Header from "../components/Header";
 import ModalWindow from "../components/ModalWindow";
 import { ModalWindowProvider } from "../components/ModalWindow/windowContext";
 import PopupWindow from "../components/PopupWindow";
+import { PopupWindowProvider } from "../components/PopupWindow/popupContext";
 
 export const Route = createRootRoute({
   component: RootComponent,
@@ -11,11 +12,13 @@ export const Route = createRootRoute({
 function RootComponent() {
   return (
     <ModalWindowProvider>
-      <Header />
-      <Outlet />
-      <ModalWindow />
-      <PopupWindow />
-      {/* <TanStackRouterDevtools position="bottom-right" /> */}
+      <PopupWindowProvider>
+        <Header />
+        <Outlet />
+        <ModalWindow />
+        <PopupWindow />
+        {/* <TanStackRouterDevtools position="bottom-right" /> */}
+      </PopupWindowProvider>
     </ModalWindowProvider>
   );
 }
