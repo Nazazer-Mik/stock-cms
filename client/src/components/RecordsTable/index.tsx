@@ -3,81 +3,15 @@ import { StockMinRecord } from "../../utils";
 import StockRecordRow from "../StockRecordRow";
 import "./styles.scss";
 import CheckBox from "../CheckBox";
+import { useSelectedRows, useSelectedRowsDispatch } from "./rowsContext";
 
 interface RecordsTableType {
   records: StockMinRecord[];
 }
 
-interface RowsSelection {
-  [index: string]: boolean;
-}
-
-interface RowsSelectionAction {
-  type: "ALL" | "ROW";
-  payload: {
-    id: string;
-    checked: boolean;
-  };
-}
-
-function SelectedRowsReducer(
-  state: RowsSelection,
-  action: RowsSelectionAction
-) {
-  const { type, payload } = action;
-  let generalState = true;
-
-  // See if all boxes are checked
-  for (const [k, v] of Object.entries(state)) {
-    if (k === payload.id || k === "1") continue;
-    generalState &&= v;
-  }
-
-  switch (type) {
-    case "ALL":
-      // If All checked -> uncheck all
-      // If some unchecked -> check all
-      const newState: RowsSelection = { ...state };
-      Object.keys(state).forEach((k) => (newState[k] = !generalState));
-
-      return newState;
-    case "ROW":
-      if (payload.checked) {
-        if (generalState) {
-          return {
-            ...state,
-            "1": true,
-            [payload.id]: true,
-          };
-        } else {
-          return {
-            ...state,
-            [payload.id]: true,
-          };
-        }
-      } else {
-        return {
-          ...state,
-          "1": false,
-          [payload.id]: false,
-        };
-      }
-  }
-}
-
 export default function RecordsTable({ records }: RecordsTableType) {
-  const [selectedRows, dispatchSelectedRows] = useReducer(
-    SelectedRowsReducer,
-    (() => {
-      const rows = records.reduce((rows, r) => {
-        rows[r._id] = false;
-        return rows;
-      }, {} as RowsSelection);
-      rows[1] = false;
-
-      return rows;
-    })()
-  );
+  const selectedRows = useSelectedRows();
+  const dispatchSelectedRows = useSelectedRowsDispatch();
 
   return (
     <table className="items-container">

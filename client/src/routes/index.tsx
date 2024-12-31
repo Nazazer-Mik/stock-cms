@@ -1,13 +1,13 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import "../styles/index.scss";
 import PanelButton from "../components/PanelButton";
-import StockRecordRow from "../components/StockRecordRow";
 import axios from "axios";
 import { ENDPOINT_ADDRESS, StockMinRecord } from "../utils";
 import RecordSummary from "../components/RecordSummary";
 import RecordsTable from "../components/RecordsTable";
 import { IoMdAddCircle } from "react-icons/io";
 import { MdDeleteForever } from "react-icons/md";
+import { SelectedRowsProvider } from "../components/RecordsTable/rowsContext";
 
 async function fetchRecords() {
   const responseItemsList = await axios.get(
@@ -39,22 +39,24 @@ function HomeComponent() {
 
   return (
     <div className="homepage-container">
-      <div className="options-panel">
-        <Link to="/newRecord">
-          <PanelButton type="button">
-            <IoMdAddCircle style={{ color: "#4fbe08" }} />
-            <div> New Stock Take Record</div>
+      <SelectedRowsProvider records={records}>
+        <div className="options-panel">
+          <Link to="/newRecord">
+            <PanelButton type="button">
+              <IoMdAddCircle style={{ color: "#4fbe08" }} />
+              <div> New Stock Take Record</div>
+            </PanelButton>
+          </Link>
+          <PanelButton type="button" action={() => console.log("what")}>
+            <MdDeleteForever style={{ color: "#cd0000" }} />
+            <div> Delete Stock Take Record</div>
           </PanelButton>
-        </Link>
-        <PanelButton type="button" action={() => console.log("what")}>
-          <MdDeleteForever style={{ color: "#cd0000" }} />{" "}
-          <div> Delete Stock Take Record</div>
-        </PanelButton>
-      </div>
-      <div className="main-info">
-        <RecordsTable records={records} />
-        <RecordSummary record={lastRecord} />
-      </div>
+        </div>
+        <div className="main-info">
+          <RecordsTable records={records} />
+          <RecordSummary record={lastRecord} />
+        </div>
+      </SelectedRowsProvider>
     </div>
   );
 }
