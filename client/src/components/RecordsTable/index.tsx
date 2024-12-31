@@ -24,17 +24,16 @@ function SelectedRowsReducer(
   action: RowsSelectionAction
 ) {
   const { type, payload } = action;
+  let generalState = true;
+
+  // See if all boxes are checked
+  for (const [k, v] of Object.entries(state)) {
+    if (k === payload.id || k === "1") continue;
+    generalState &&= v;
+  }
 
   switch (type) {
     case "ALL":
-      let generalState = true;
-
-      // See if all boxes are checked
-      for (const [k, v] of Object.entries(state)) {
-        if (k === "1") continue;
-        generalState &&= v;
-      }
-
       // If All checked -> uncheck all
       // If some unchecked -> check all
       const newState: RowsSelection = { ...state };
@@ -42,15 +41,8 @@ function SelectedRowsReducer(
 
       return newState;
     case "ROW":
-      let generalStateRow = true;
-
-      for (const [k, v] of Object.entries(state)) {
-        if (k === payload.id || k === "1") continue;
-        generalStateRow &&= v;
-      }
-
       if (payload.checked) {
-        if (generalStateRow) {
+        if (generalState) {
           return {
             ...state,
             "1": true,
@@ -85,8 +77,6 @@ export default function RecordsTable({ records }: RecordsTableType) {
       return rows;
     })()
   );
-
-  console.log(selectedRows);
 
   return (
     <table className="items-container">
