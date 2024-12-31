@@ -1,24 +1,39 @@
 import { IoMdInformationCircle } from "react-icons/io";
 import "./styles.scss";
 import PanelButton from "../PanelButton";
+import {
+  useModalWindowContext,
+  useModalWindowSetterContext,
+} from "./windowContext";
 
-interface ModalWindowTypes {
-  title: string;
-  text: string;
-}
+export default function ModalWindow() {
+  const options = useModalWindowContext();
+  const setOptions = useModalWindowSetterContext();
 
-export default function ModalWindow({ title, text }: ModalWindowTypes) {
   return (
-    <div className="modal-container">
-      <div className="modal-window">
+    <div className={`modal-container ${options?.show ? "" : "hidden"}`}>
+      <div className={`modal-window ${options?.show ? "" : "hidden"}`}>
         <h3>
           <IoMdInformationCircle />
-          <div>{title}</div>
+          <div>{options?.title}</div>
         </h3>
-        <p>{text}</p>
+        <p>{options?.text}</p>
         <div className="button-row">
-          <PanelButton type="button">Ok</PanelButton>
-          <PanelButton type="button">Cancel</PanelButton>
+          <PanelButton
+            type="button"
+            action={() => {
+              options.callback();
+              setOptions({ ...options, show: false });
+            }}
+          >
+            Ok
+          </PanelButton>
+          <PanelButton
+            type="button"
+            action={() => setOptions({ ...options, show: false })}
+          >
+            Cancel
+          </PanelButton>
         </div>
       </div>
     </div>

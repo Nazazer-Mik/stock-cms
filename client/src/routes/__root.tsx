@@ -1,6 +1,7 @@
 import { Link, Outlet, createRootRoute } from "@tanstack/react-router";
 import Header from "../components/Header";
 import ModalWindow from "../components/ModalWindow";
+import { ModalWindowProvider } from "../components/ModalWindow/windowContext";
 
 export const Route = createRootRoute({
   component: RootComponent,
@@ -8,14 +9,11 @@ export const Route = createRootRoute({
 
 function RootComponent() {
   return (
-    <>
+    <ModalWindowProvider>
       <Header />
       <Outlet />
-      <ModalWindow
-        title="Are you idiot?"
-        text="Please confirm how idiot are you from 1 to 10."
-      />
+      <ModalWindow />
       {/* <TanStackRouterDevtools position="bottom-right" /> */}
-    </>
+    </ModalWindowProvider>
   );
 }

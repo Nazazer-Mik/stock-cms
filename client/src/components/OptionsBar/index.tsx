@@ -4,9 +4,11 @@ import PanelButton from "../PanelButton";
 import { IoMdAddCircle } from "react-icons/io";
 import { MdDeleteForever } from "react-icons/md";
 import { useSelectedRows } from "../RecordsTable/rowsContext";
+import { useModalWindowSetterContext } from "../ModalWindow/windowContext";
 
 export default function OptionsBar() {
   const selectedRows = useSelectedRows();
+  const setModalWindowOptions = useModalWindowSetterContext();
 
   const deleteRecords = () => {
     const recordsToDelete = []; // Their ID's
@@ -15,7 +17,15 @@ export default function OptionsBar() {
         recordsToDelete.push(k);
       }
     }
-    console.log("removing: " + recordsToDelete);
+
+    setModalWindowOptions({
+      show: true,
+      title: "Are you sure you want delete these records?",
+      text: recordsToDelete.join(", "),
+      callback: () => {
+        console.log("Yes?");
+      },
+    });
   };
 
   return (

@@ -8,14 +8,29 @@
   bottom: 0;
   right: 0;
   backdrop-filter: grayscale(50%) brightness(50%);
+  transition: 0.3s all ease-out;
 
   display: flex;
   align-items: center;
   justify-content: center;
 
+  &.hidden {
+    opacity: 0;
+    display: none;
+  }
+
   .modal-window {
     background-color: colors.$text-color;
     box-shadow: 3px 3px 15px rgba(0, 0, 0, 0.3);
+    min-width: 20vw;
+
+    transform: translateY(0);
+    transition: 0.3s all ease-out;
+
+    &.hidden {
+      transform: translateY(-300%);
+      opacity: 0;
+    }
 
     & > * {
       padding: 25px;
