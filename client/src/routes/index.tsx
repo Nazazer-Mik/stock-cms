@@ -8,6 +8,7 @@ import RecordsTable from "../components/RecordsTable";
 import { IoMdAddCircle } from "react-icons/io";
 import { MdDeleteForever } from "react-icons/md";
 import { SelectedRowsProvider } from "../components/RecordsTable/rowsContext";
+import OptionsBar from "../components/OptionsBar";
 
 async function fetchRecords() {
   const responseItemsList = await axios.get(
@@ -40,18 +41,7 @@ function HomeComponent() {
   return (
     <div className="homepage-container">
       <SelectedRowsProvider records={records}>
-        <div className="options-panel">
-          <Link to="/newRecord">
-            <PanelButton type="button">
-              <IoMdAddCircle style={{ color: "#4fbe08" }} />
-              <div> New Stock Take Record</div>
-            </PanelButton>
-          </Link>
-          <PanelButton type="button" action={() => console.log("what")}>
-            <MdDeleteForever style={{ color: "#cd0000" }} />
-            <div> Delete Stock Take Record</div>
-          </PanelButton>
-        </div>
+        <OptionsBar />
         <div className="main-info">
           <RecordsTable records={records} />
           <RecordSummary record={lastRecord} />
