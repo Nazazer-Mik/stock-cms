@@ -19,3 +19,11 @@ export async function insertNewStockRecord(
   const collection = client.db(db_name).collection("stockHistory");
   await collection.insertOne(body);
 }
+
+export async function deleteStockRecordsByID(
+  client: MongoClient,
+  ...recordsIDs: ObjectId[]
+) {
+  const collection = client.db(db_name).collection("stockHistory");
+  await collection.deleteMany({ _id: { $in: recordsIDs } });
+}

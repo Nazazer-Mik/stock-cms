@@ -43,7 +43,7 @@ function RouteComponent() {
 
     try {
       const res = await axios.post(
-        (ENDPOINT_ADDRESS as string) + "/records/new",
+        (ENDPOINT_ADDRESS as string) + "/records",
         JSON.stringify(completeData)
       );
 

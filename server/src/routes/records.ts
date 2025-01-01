@@ -2,10 +2,12 @@ import { Hono } from "hono";
 import type { MinStockRecord, StockRecord } from "../types.js";
 import { client } from "../index.js";
 import {
+  deleteStockRecordsByID,
   getAllRecords,
   getRecordById,
   insertNewStockRecord,
 } from "../model/records.js";
+import { ObjectId } from "mongodb";
 
 const app = new Hono();
 
@@ -36,12 +38,22 @@ app.get("/:id", async (c) => {
   return c.json(record, 200);
 });
 
-app.post("/new", async (c) => {
+app.post("/", async (c) => {
   const recordInfo = (await c.req.json()) as StockRecord;
   insertNewStockRecord(client, recordInfo);
   console.log(
     `Agent ${recordInfo.agent} submitted New Stock Record on ${recordInfo.timeSubmitted}!`
   );
+  return c.text("ok", 200);
+});
+
+app.delete("/", async (c) => {
+  const deletionDetails = await c.req.json();
+  const records: string[] = deletionDetails.records;
+
+  await deleteStockRecordsByID(client, ...records.map((r) => new ObjectId(r)));
+  console.log("Agent XYZ deleted records: " + records);
+
   return c.text("ok", 200);
 });
 

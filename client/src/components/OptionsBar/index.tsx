@@ -1,4 +1,4 @@
-import { Link } from "@tanstack/react-router";
+import { Link, useNavigate } from "@tanstack/react-router";
 import "./styles.scss";
 import PanelButton from "../PanelButton";
 import { IoMdAddCircle } from "react-icons/io";
@@ -6,6 +6,8 @@ import { MdDeleteForever } from "react-icons/md";
 import { useSelectedRows } from "../RecordsTable/rowsContext";
 import { useModalWindowSetterContext } from "../ModalWindow/windowContext";
 import { usePopupWindowSetterContext } from "../PopupWindow/popupContext";
+import axios from "axios";
+import { ENDPOINT_ADDRESS } from "../../utils";
 
 export default function OptionsBar() {
   const selectedRows = useSelectedRows();
@@ -13,7 +15,7 @@ export default function OptionsBar() {
   const setPopupWindowOptions = usePopupWindowSetterContext();
 
   const deleteRecords = () => {
-    const recordsToDelete = []; // Their ID's
+    const recordsToDelete: string[] = []; // Their ID's
     for (const [k, v] of Object.entries(selectedRows)) {
       if (v) {
         recordsToDelete.push(k);
@@ -33,9 +35,19 @@ export default function OptionsBar() {
       show: true,
       title: "Are you sure?",
       text: "Please confirm if you would like to delete selected records. This action is irreversible at the current stage of development.",
-      callback: () => {
-        // Send request to backed to delete records.
-        console.log("Yes?");
+      callback: async () => {
+        try {
+          const res = await axios.delete(
+            (ENDPOINT_ADDRESS as string) + "/records",
+            {
+              data: {
+                records: recordsToDelete.filter((r) => r !== "1"),
+              },
+            }
+          );
+        } catch (e) {
+          console.log(e);
+        }
       },
     });
   };
