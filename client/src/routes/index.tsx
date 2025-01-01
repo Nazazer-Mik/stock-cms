@@ -27,6 +27,7 @@ async function fetchRecords() {
 
 export const Route = createFileRoute("/")({
   loader: fetchRecords,
+  gcTime: 0,
   component: HomeComponent,
 });
 
