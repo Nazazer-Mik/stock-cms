@@ -8,8 +8,9 @@ import { useModalWindowSetterContext } from "../ModalWindow/windowContext";
 import { usePopupWindowSetterContext } from "../PopupWindow/popupContext";
 import axios from "axios";
 import { ENDPOINT_ADDRESS } from "../../utils";
+import { TbRefresh } from "react-icons/tb";
 
-export default function OptionsBar() {
+export default function OptionsBar({ update }: { update: () => void }) {
   const selectedRows = useSelectedRows();
   const setModalWindowOptions = useModalWindowSetterContext();
   const setPopupWindowOptions = usePopupWindowSetterContext();
@@ -45,6 +46,7 @@ export default function OptionsBar() {
               },
             }
           );
+          await update();
         } catch (e) {
           console.log(e);
         }
@@ -63,6 +65,9 @@ export default function OptionsBar() {
       <PanelButton type="button" action={deleteRecords}>
         <MdDeleteForever style={{ color: "#cd0000" }} />
         <div> Delete Stock Take Record</div>
+      </PanelButton>
+      <PanelButton type="button" className="refresh" action={update}>
+        <TbRefresh style={{ color: "#435058" }} />
       </PanelButton>
     </div>
   );

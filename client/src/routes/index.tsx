@@ -1,14 +1,12 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import "../styles/index.scss";
-import PanelButton from "../components/PanelButton";
 import axios from "axios";
 import { ENDPOINT_ADDRESS, StockMinRecord } from "../utils";
 import RecordSummary from "../components/RecordSummary";
 import RecordsTable from "../components/RecordsTable";
-import { IoMdAddCircle } from "react-icons/io";
-import { MdDeleteForever } from "react-icons/md";
 import { SelectedRowsProvider } from "../components/RecordsTable/rowsContext";
 import OptionsBar from "../components/OptionsBar";
+import { useState } from "react";
 
 async function fetchRecords() {
   const responseItemsList = await axios.get(
@@ -33,15 +31,23 @@ export const Route = createFileRoute("/")({
 });
 
 function HomeComponent() {
-  const [records, lastRecord] = Route.useLoaderData() as [
+  const [allRecords, lastFullRecord] = Route.useLoaderData() as [
     StockMinRecord[],
     StockMinRecord,
   ];
+  const [records, setRecords] = useState(allRecords);
+  const [lastRecord, setLastRecord] = useState(lastFullRecord);
+
+  const updateRecords = async () => {
+    const [all, last] = await fetchRecords();
+    setRecords(all);
+    setLastRecord(last);
+  };
 
   return (
     <div className="homepage-container">
       <SelectedRowsProvider records={records}>
-        <OptionsBar />
+        <OptionsBar update={updateRecords} />
         <div className="main-info">
           <RecordsTable records={records} />
           <RecordSummary record={lastRecord} />
