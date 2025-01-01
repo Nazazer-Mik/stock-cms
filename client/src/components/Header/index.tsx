@@ -7,6 +7,7 @@ export default function Header() {
     <header>
       <img src="/icon.png" />
       <Link to="/">Stock By Dates</Link>
+      <Link to="/items">Stock Items</Link>
       <Link to="/orders">Orders</Link>
       <div className="user-info">
         <Link to="/authentication/login">
