@@ -19,7 +19,7 @@ export default function PopupWindow() {
     if (options.show) {
       setTimeout(() => {
         setOptions({ ...options, show: false });
-      }, 3000);
+      }, 4000);
     }
   }, [options]);
 
