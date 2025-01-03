@@ -9,6 +9,7 @@
   bottom: 0;
   background-color: colors.$lighter-color;
   overflow: hidden;
+  color: white;
 
   .image-side,
   .auth-side {
@@ -117,6 +118,7 @@
 
     & > a,
     button {
+      color: white;
       padding: 10px 15px;
       border: 2px solid white;
       border-radius: 10px;
