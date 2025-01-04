@@ -1,4 +1,4 @@
-import { Link, useNavigate } from "@tanstack/react-router";
+import { Link } from "@tanstack/react-router";
 import "./styles.scss";
 import PanelButton from "../PanelButton";
 import { IoMdAddCircle } from "react-icons/io";

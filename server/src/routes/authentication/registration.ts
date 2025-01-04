@@ -4,7 +4,8 @@ import { client } from "../../index.js";
 import * as crypto from "crypto";
 import { encodePassword } from "./utils.js";
 import { insertNewSalt, insertNewUser } from "../../model/authentication.js";
-import type { MongoClient } from "mongodb";
+import type { MongoClient, ObjectId } from "mongodb";
+import TokenService from "../../services/token-service.js";
 
 const app = new Hono();
 
@@ -30,12 +31,29 @@ app.post("/", async (c) => {
   }
 });
 
-function CreateNewUser(client: MongoClient, credentials: Credentials) {
+async function CreateNewUser(client: MongoClient, credentials: Credentials) {
   const salt = crypto.randomBytes(16).toString("hex");
   const encodedPassword = encodePassword(credentials.password, salt);
 
   insertNewSalt(client, credentials.email, salt);
   insertNewUser(client, { ...credentials, password: encodedPassword });
+
+  const userData = {
+    userId: credentials._id,
+    email: credentials.email,
+    name: credentials.name,
+  };
+
+  const tokens = await TokenService.generateTokens(userData);
+  await TokenService.saveToken(
+    credentials._id as ObjectId,
+    tokens.refreshToken
+  );
+
+  return {
+    ...tokens,
+    userData,
+  };
 }
 
 export default app;

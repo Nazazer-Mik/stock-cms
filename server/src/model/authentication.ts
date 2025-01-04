@@ -1,4 +1,4 @@
-import type { MongoClient } from "mongodb";
+import type { MongoClient, ObjectId } from "mongodb";
 import type { Credentials } from "../types.js";
 import { db_name } from "../db_utils.js";
 
@@ -30,4 +30,28 @@ export async function findUser(client: MongoClient, email: string) {
 export async function findSalt(client: MongoClient, email: string) {
   const collection = client.db(db_name).collection("salt");
   return await collection.findOne({ email: email });
+}
+
+export async function findTokenAndUpdate(
+  client: MongoClient,
+  userId: ObjectId,
+  token: string
+) {
+  const collection = client.db(db_name).collection("refreshTokens");
+  const existingRecord = await collection.findOne({ userId: userId });
+
+  if (existingRecord) {
+    await collection.updateOne({ userId: userId }, { token: token });
+    return true;
+  }
+
+  return false;
+}
+
+export async function insertNewToken(
+  client: MongoClient,
+  obj: { userId: ObjectId; token: string }
+) {
+  const collection = client.db(db_name).collection("refreshTokens");
+  await collection.insertOne(obj);
 }
