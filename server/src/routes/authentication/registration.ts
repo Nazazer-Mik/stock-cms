@@ -15,13 +15,11 @@ app.post("/", async (c) => {
   try {
     // NEED TO CHECK IF ONE ALREADY EXISTS
 
-    // CreateNewUser(client, credentials);
+    const { token, userDataSafe } = await CreateNewUser(client, credentials);
+
     console.log(
       `New user completed registration with name ${credentials.name}.`
     );
-
-    const activationLink = crypto.randomUUID();
-    console.log(activationLink);
 
     return c.text("User created successfully!", 200);
   } catch (e) {
@@ -50,8 +48,12 @@ async function CreateNewUser(client: MongoClient, credentials: Credentials) {
     tokens.refreshToken
   );
 
+  // AND SEND VERIFICATION EMAIL HERE
+  // const activationLink = crypto.randomUUID();
+  // console.log(activationLink);
+
   return {
-    ...tokens,
+    tokens,
     userData,
   };
 }
