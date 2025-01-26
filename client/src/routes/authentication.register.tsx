@@ -1,5 +1,5 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
-import axios, { AxiosError } from "axios";
+import axios, { AxiosError, AxiosResponse } from "axios";
 import { SyntheticEvent, useRef, useState } from "react";
 import { FaLock } from "react-icons/fa";
 import { LuLetterText } from "react-icons/lu";
@@ -48,15 +48,20 @@ function RouteComponent() {
       );
 
       showError("");
-      // navigate({ to: "/" });
+      navigate({ to: "/" });
     } catch (e) {
       const error = e as AxiosError;
       let description = "Error! ";
 
-      if (error.status === 404) {
-        description += "Server unreachable!";
-      } else {
-        description += error.message;
+      switch (error.status) {
+        case 404:
+          description += "Server unreachable!";
+          break;
+        case 409:
+          description = (error.response as AxiosResponse).data;
+          break;
+        default:
+          description += error.message;
       }
 
       showError(description);

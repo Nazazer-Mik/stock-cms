@@ -42,7 +42,7 @@ class MailService {
         refreshToken: process.env.REFRESH_TOKEN,
         accessToken: accessToken,
       },
-    });
+    } as nodemailer.TransportOptions);
 
     const mailOptions = {
       from: process.env.GMAIL_ACCOUNT,
@@ -53,7 +53,6 @@ class MailService {
     };
 
     const res = await transport.sendMail(mailOptions);
-    console.log(res);
   }
 }
 

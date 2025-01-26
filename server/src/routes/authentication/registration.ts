@@ -3,7 +3,11 @@ import type { Credentials } from "../../types.js";
 import { client } from "../../index.js";
 import * as crypto from "crypto";
 import { encodePassword } from "./utils.js";
-import { insertNewSalt, insertNewUser } from "../../model/authentication.js";
+import {
+  findUser,
+  insertNewSalt,
+  insertNewUser,
+} from "../../model/authentication.js";
 import type { MongoClient, ObjectId } from "mongodb";
 import TokenService from "../../services/token-service.js";
 import MailService from "../../services/mail-service.js";
@@ -14,7 +18,11 @@ app.post("/", async (c) => {
   const credentials = (await c.req.json()) as Credentials;
 
   try {
-    // NEED TO CHECK IF ONE ALREADY EXISTS
+    // User already exists?
+    const userExists = await findUser(client, credentials.email);
+    if (userExists) {
+      return c.text("User with such email already exists!", 409);
+    }
 
     const { token, userDataSafe } = await CreateNewUser(client, credentials);
 
@@ -34,8 +42,8 @@ async function CreateNewUser(client: MongoClient, credentials: Credentials) {
   const salt = crypto.randomBytes(16).toString("hex");
   const encodedPassword = encodePassword(credentials.password, salt);
 
-  // await insertNewSalt(client, credentials.email, salt);
-  // await insertNewUser(client, { ...credentials, password: encodedPassword });
+  await insertNewSalt(client, credentials.email, salt);
+  await insertNewUser(client, { ...credentials, password: encodedPassword });
 
   const userData = {
     userId: credentials._id,
@@ -44,15 +52,19 @@ async function CreateNewUser(client: MongoClient, credentials: Credentials) {
   };
 
   const tokens = await TokenService.generateTokens(userData);
-  // await TokenService.saveToken(
-  //   credentials._id as ObjectId,
-  //   tokens.refreshToken
-  // );
+
+  // Get user id before saving
+  const freshlyCreatedUser = await findUser(client, credentials.email);
+  credentials._id = (freshlyCreatedUser as Credentials)._id;
+  await TokenService.saveToken(
+    credentials._id as ObjectId,
+    tokens.refreshToken
+  );
 
   const activationLink = crypto.randomUUID();
 
   const emailAgent = new MailService();
-  await emailAgent.sendActivationMail(userData.email, activationLink);
+  emailAgent.sendActivationMail(userData.email, activationLink);
 
   return {
     tokens,

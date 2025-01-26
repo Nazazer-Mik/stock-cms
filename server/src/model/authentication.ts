@@ -7,7 +7,7 @@ export async function insertNewUser(
   credentials: Credentials
 ) {
   const collection = client.db(db_name).collection("credentials");
-  await collection.insertOne(credentials);
+  await collection.insertOne({ ...credentials, activated: false });
 }
 
 export async function insertNewSalt(
