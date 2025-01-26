@@ -1,19 +1,24 @@
-import nodemailer from "nodemailer";
+import { google } from "googleapis";
+import fs from "fs";
 
 class MailService {
+  readonly #CREDENTIALS_PATH = "credentials.apps.googleusercontent.com.json";
+  credentials: { client_id: string; client_secret: string };
+  auth: any;
+
   constructor() {
-    this.transporter = nodemailer.createTransport({
-      host: process.env.SMTP_HOST,
-      port: process.env.SMTP_PORT,
-      secure: false,
-      auth: {
-        user: process.env.SMTP_USER,
-        pass: process.env.SMTP_PASSWORD,
-      },
-    });
+    this.credentials = JSON.parse(
+      fs.readFileSync(this.#CREDENTIALS_PATH).toString()
+    ).web;
+    // this.credentials =
+    //   fs.readFileSync(this.#CREDENTIALS_PATH).join()
+    //
+    console.log(this.credentials);
   }
 
-  static async sendActivationMail() {}
+  async sendActivationMail(to: string, link: string) {
+    //
+  }
 }
 
 export default MailService;

@@ -6,6 +6,7 @@ import { encodePassword } from "./utils.js";
 import { insertNewSalt, insertNewUser } from "../../model/authentication.js";
 import type { MongoClient, ObjectId } from "mongodb";
 import TokenService from "../../services/token-service.js";
+import MailService from "../../services/mail-service.js";
 
 const app = new Hono();
 
@@ -33,8 +34,8 @@ async function CreateNewUser(client: MongoClient, credentials: Credentials) {
   const salt = crypto.randomBytes(16).toString("hex");
   const encodedPassword = encodePassword(credentials.password, salt);
 
-  insertNewSalt(client, credentials.email, salt);
-  insertNewUser(client, { ...credentials, password: encodedPassword });
+  // await insertNewSalt(client, credentials.email, salt);
+  // await insertNewUser(client, { ...credentials, password: encodedPassword });
 
   const userData = {
     userId: credentials._id,
@@ -43,14 +44,15 @@ async function CreateNewUser(client: MongoClient, credentials: Credentials) {
   };
 
   const tokens = await TokenService.generateTokens(userData);
-  await TokenService.saveToken(
-    credentials._id as ObjectId,
-    tokens.refreshToken
-  );
+  // await TokenService.saveToken(
+  //   credentials._id as ObjectId,
+  //   tokens.refreshToken
+  // );
 
-  // AND SEND VERIFICATION EMAIL HERE
-  // const activationLink = crypto.randomUUID();
-  // console.log(activationLink);
+  const activationLink = crypto.randomUUID();
+
+  const emailAgent = new MailService();
+  await emailAgent.sendActivationMail(userData.email, activationLink);
 
   return {
     tokens,

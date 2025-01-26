@@ -48,7 +48,7 @@ function RouteComponent() {
       );
 
       showError("");
-      navigate({ to: "/" });
+      // navigate({ to: "/" });
     } catch (e) {
       const error = e as AxiosError;
       let description = "Error! ";
