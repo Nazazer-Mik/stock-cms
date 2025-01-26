@@ -64,7 +64,10 @@ async function CreateNewUser(client: MongoClient, credentials: Credentials) {
   const activationLink = crypto.randomUUID();
 
   const emailAgent = new MailService();
-  emailAgent.sendActivationMail(userData.email, activationLink);
+  emailAgent.sendActivationMail(
+    userData.email,
+    `${process.env.API_URL}/activate/${activationLink}`
+  );
 
   return {
     tokens,
