@@ -41,9 +41,14 @@ app.post("/", async (c) => {
 async function CreateNewUser(client: MongoClient, credentials: Credentials) {
   const salt = crypto.randomBytes(16).toString("hex");
   const encodedPassword = encodePassword(credentials.password, salt);
+  const activationLink = crypto.randomUUID();
 
   await insertNewSalt(client, credentials.email, salt);
-  await insertNewUser(client, { ...credentials, password: encodedPassword });
+  await insertNewUser(client, {
+    ...credentials,
+    password: encodedPassword,
+    activationLink,
+  });
 
   const userData = {
     userId: credentials._id,
@@ -60,8 +65,6 @@ async function CreateNewUser(client: MongoClient, credentials: Credentials) {
     credentials._id as ObjectId,
     tokens.refreshToken
   );
-
-  const activationLink = crypto.randomUUID();
 
   const emailAgent = new MailService();
   emailAgent.sendActivationMail(

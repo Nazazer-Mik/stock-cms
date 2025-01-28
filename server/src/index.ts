@@ -9,6 +9,7 @@ import items from "./routes/items.js";
 import records from "./routes/records.js";
 import login from "./routes/authentication/login.js";
 import register from "./routes/authentication/registration.js";
+import activation from "./routes/authentication/activation.js";
 
 const app = new Hono();
 
@@ -29,6 +30,7 @@ app.route("/items", items);
 app.route("/records", records);
 app.route("/authentication/login", login);
 app.route("/authentication/register", register);
+app.route("/activate", activation);
 
 serve({
   fetch: app.fetch,

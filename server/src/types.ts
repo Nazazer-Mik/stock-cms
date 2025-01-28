@@ -18,6 +18,7 @@ export interface Credentials {
   password: string;
   name?: string;
   _id?: ObjectId;
+  activationLink?: string;
 }
 
 export interface UserSalt {

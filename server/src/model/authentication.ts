@@ -27,6 +27,20 @@ export async function findUser(client: MongoClient, email: string) {
   return await collection.findOne({ email: email });
 }
 
+export async function activateUser(client: MongoClient, link: string) {
+  const collection = client.db(db_name).collection("credentials");
+  const result = await collection.updateOne(
+    { activationLink: link },
+    {
+      $set: {
+        activated: true,
+      },
+    }
+  );
+
+  return result.modifiedCount >= 1;
+}
+
 export async function findSalt(client: MongoClient, email: string) {
   const collection = client.db(db_name).collection("salt");
   return await collection.findOne({ email: email });
