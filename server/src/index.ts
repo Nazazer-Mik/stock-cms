@@ -2,6 +2,7 @@ import { serve } from "@hono/node-server";
 import { Hono } from "hono";
 import { MongoClient } from "mongodb";
 import { connectToDatabase, DATABASE_URI } from "./db_utils.js";
+import { logger } from "hono/logger";
 import { cors } from "hono/cors";
 import "dotenv/config";
 
@@ -10,7 +11,7 @@ import records from "./routes/records.js";
 import login from "./routes/authentication/login.js";
 import register from "./routes/authentication/registration.js";
 import activation from "./routes/authentication/activation.js";
-import { logger } from "hono/logger";
+import logout from "./routes/authentication/logout.js";
 
 const app = new Hono();
 
@@ -33,6 +34,7 @@ app.route("/records", records);
 app.route("/authentication/login", login);
 app.route("/authentication/register", register);
 app.route("/activate", activation);
+app.route("/logout", logout);
 
 serve({
   fetch: app.fetch,

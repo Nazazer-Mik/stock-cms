@@ -49,7 +49,11 @@ app.post("/", async (c) => {
     name: user.name as string,
   };
 
-  const tokens = await TokenService.getTokens(userData);
+  const tokens = await TokenService.generateTokens(userData);
+  await TokenService.saveToken(
+    userData.userId as ObjectId,
+    tokens.refreshToken
+  );
 
   setCookie(c, "accessToken", tokens.accessToken, { httpOnly: true });
   setCookie(c, "refreshToken", tokens.refreshToken, { httpOnly: true });

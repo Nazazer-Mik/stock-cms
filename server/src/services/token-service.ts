@@ -5,6 +5,7 @@ import {
   findTokenAndUpdate,
   findTokenByUserId,
   insertNewToken,
+  removeToken,
 } from "../model/authentication.js";
 
 export interface UserData {
@@ -47,6 +48,10 @@ class TokenService {
     }
 
     throw new Error("No token found for user: " + payload.name);
+  }
+
+  static async removeToken(refreshToken: string) {
+    await removeToken(client, refreshToken);
   }
 
   static async #generateAccessToken(payload: UserData) {

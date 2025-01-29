@@ -74,3 +74,8 @@ export async function insertNewToken(
   const collection = client.db(db_name).collection("refreshTokens");
   await collection.insertOne(obj);
 }
+
+export async function removeToken(client: MongoClient, token: string) {
+  const collection = client.db(db_name).collection("refreshTokens");
+  await collection.deleteOne({ token });
+}
