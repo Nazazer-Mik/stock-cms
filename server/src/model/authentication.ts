@@ -67,6 +67,14 @@ export async function findTokenByUserId(client: MongoClient, userId: ObjectId) {
   return await collection.findOne({ userId: userId });
 }
 
+export async function findTokenByToken(
+  client: MongoClient,
+  refreshToken: string
+) {
+  const collection = client.db(db_name).collection("refreshTokens");
+  return await collection.findOne({ token: refreshToken });
+}
+
 export async function insertNewToken(
   client: MongoClient,
   obj: { userId: ObjectId; token: string }

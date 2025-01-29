@@ -12,6 +12,7 @@ import login from "./routes/authentication/login.js";
 import register from "./routes/authentication/registration.js";
 import activation from "./routes/authentication/activation.js";
 import logout from "./routes/authentication/logout.js";
+import refresh from "./routes/authentication/refresh.js";
 
 const app = new Hono();
 
@@ -34,7 +35,8 @@ app.route("/records", records);
 app.route("/authentication/login", login);
 app.route("/authentication/register", register);
 app.route("/activate", activation);
-app.route("/logout", logout);
+app.route("/authentication/logout", logout);
+app.route("/authentication/refresh", refresh);
 
 serve({
   fetch: app.fetch,

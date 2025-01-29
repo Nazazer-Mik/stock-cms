@@ -1,4 +1,4 @@
-import { sign } from "hono/jwt";
+import { sign, verify } from "hono/jwt";
 import type { ObjectId } from "mongodb";
 import { client } from "../index.js";
 import {
@@ -7,6 +7,7 @@ import {
   insertNewToken,
   removeToken,
 } from "../model/authentication.js";
+import type { SignatureAlgorithm } from "hono/utils/jwt/jwa";
 
 export interface UserData {
   userId: ObjectId;
@@ -52,6 +53,30 @@ class TokenService {
 
   static async removeToken(refreshToken: string) {
     await removeToken(client, refreshToken);
+  }
+
+  static async validateAccessToken(token: string) {
+    try {
+      return await verify(
+        token,
+        process.env.JWT_ACCESS_KEY as string,
+        process.env.JWT_ALG as SignatureAlgorithm
+      );
+    } catch (e) {
+      return null;
+    }
+  }
+
+  static async validateRefreshToken(token: string) {
+    try {
+      return await verify(
+        token,
+        process.env.JWT_REFRESH_KEY as string,
+        process.env.JWT_ALG as SignatureAlgorithm
+      );
+    } catch (e) {
+      return null;
+    }
   }
 
   static async #generateAccessToken(payload: UserData) {

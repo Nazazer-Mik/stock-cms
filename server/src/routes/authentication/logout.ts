@@ -7,6 +7,7 @@ const app = new Hono();
 app.post("/", async (c) => {
   const refreshToken = getCookie(c, "refreshToken") as string;
   await TokenService.removeToken(refreshToken);
+  c.text("User logged out.", 200);
 });
 
 export default app;
