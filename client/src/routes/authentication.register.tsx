@@ -47,6 +47,8 @@ function RouteComponent() {
         }
       );
 
+      console.log(res);
+
       showError("");
       navigate({ to: "/" });
     } catch (e) {

@@ -8,9 +8,10 @@ import {
   insertNewSalt,
   insertNewUser,
 } from "../../model/authentication.js";
-import type { MongoClient, ObjectId } from "mongodb";
+import { ObjectId, type MongoClient } from "mongodb";
 import TokenService from "../../services/token-service.js";
 import MailService from "../../services/mail-service.js";
+import { setCookie } from "hono/cookie";
 
 const app = new Hono();
 
@@ -24,13 +25,16 @@ app.post("/", async (c) => {
       return c.text("User with such email already exists!", 409);
     }
 
-    const { token, userDataSafe } = await CreateNewUser(client, credentials);
+    const { tokens, userData } = await CreateNewUser(client, credentials);
 
     console.log(
       `New user completed registration with name ${credentials.name}.`
     );
 
-    return c.text("User created successfully!", 200);
+    setCookie(c, "accessToken", tokens.accessToken, { httpOnly: true });
+    setCookie(c, "refreshToken", tokens.refreshToken, { httpOnly: true });
+
+    return c.json(userData, 200);
   } catch (e) {
     const msg = "Exception raised when creating new user";
     console.error(`${msg}: \n ${e}`);
@@ -51,7 +55,7 @@ async function CreateNewUser(client: MongoClient, credentials: Credentials) {
   });
 
   const userData = {
-    userId: credentials._id,
+    userId: new ObjectId(),
     email: credentials.email,
     name: credentials.name,
   };
@@ -65,6 +69,8 @@ async function CreateNewUser(client: MongoClient, credentials: Credentials) {
     credentials._id as ObjectId,
     tokens.refreshToken
   );
+
+  userData.userId = credentials._id as ObjectId;
 
   const emailAgent = new MailService();
   emailAgent.sendActivationMail(
