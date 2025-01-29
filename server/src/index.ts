@@ -10,6 +10,7 @@ import records from "./routes/records.js";
 import login from "./routes/authentication/login.js";
 import register from "./routes/authentication/registration.js";
 import activation from "./routes/authentication/activation.js";
+import { logger } from "hono/logger";
 
 const app = new Hono();
 
@@ -25,6 +26,7 @@ app.use(
     origin: "*",
   })
 );
+app.use(logger());
 
 app.route("/items", items);
 app.route("/records", records);

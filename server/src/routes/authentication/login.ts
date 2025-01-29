@@ -4,6 +4,10 @@ import { findSalt, findUser } from "../../model/authentication.js";
 import { client } from "../../index.js";
 import { encodePassword } from "./utils.js";
 import { sign } from "hono/jwt";
+import { setCookie } from "hono/cookie";
+import type { UserData } from "../../services/token-service.js";
+import type { ObjectId } from "mongodb";
+import TokenService from "../../services/token-service.js";
 
 const app = new Hono();
 
@@ -37,18 +41,20 @@ app.post("/", async (c) => {
     return c.text(errorMsg, 403);
   }
 
-  // Success - Generate JWT Access Token
-  const jwt_access = await sign(
-    {
-      userId: user._id?.toString(),
-      userName: user.name,
-    },
-    process.env.JWT_ACCESS_KEY as string,
-    process.env.JWT_ALG as any
-  );
-  console.log(jwt_access);
+  // Success - Send user data
 
-  return c.json({ accessToken: jwt_access }, 200);
+  const userData: UserData = {
+    userId: user._id as ObjectId,
+    email: credentials.email,
+    name: user.name as string,
+  };
+
+  const tokens = await TokenService.getTokens(userData);
+
+  setCookie(c, "accessToken", tokens.accessToken, { httpOnly: true });
+  setCookie(c, "refreshToken", tokens.refreshToken, { httpOnly: true });
+
+  return c.json(userData, 200);
 });
 
 export default app;

@@ -9,7 +9,7 @@ import {
   insertNewUser,
 } from "../../model/authentication.js";
 import { ObjectId, type MongoClient } from "mongodb";
-import TokenService from "../../services/token-service.js";
+import TokenService, { type UserData } from "../../services/token-service.js";
 import MailService from "../../services/mail-service.js";
 import { setCookie } from "hono/cookie";
 
@@ -54,10 +54,10 @@ async function CreateNewUser(client: MongoClient, credentials: Credentials) {
     activationLink,
   });
 
-  const userData = {
+  const userData: UserData = {
     userId: new ObjectId(),
     email: credentials.email,
-    name: credentials.name,
+    name: credentials.name as string,
   };
 
   const tokens = await TokenService.generateTokens(userData);
