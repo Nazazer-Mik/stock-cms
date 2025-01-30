@@ -8,10 +8,11 @@ import {
   insertNewStockRecord,
 } from "../model/records.js";
 import { ObjectId } from "mongodb";
+import authenticator from "../middleware/auth-middleware.js";
 
 const app = new Hono();
 
-app.get("/", async (c) => {
+app.get("/", authenticator, async (c) => {
   const records = await getAllRecords(client);
 
   // Not returning items array
