@@ -10,14 +10,17 @@ const app = new Hono();
 app.post("/", async (c) => {
   const refreshToken = getCookie(c, "refreshToken") as string;
   const newData = await updateRefreshToken(c, refreshToken);
+
+  if (!newData) {
+    return c.text("Invalid Refresh Token!", 401);
+  }
   setCookie(c, "refreshToken", newData?.tokens.refreshToken as string);
   return c.json(newData?.userData);
 });
 
 async function updateRefreshToken(c: any, refreshToken: string) {
   if (!refreshToken) {
-    c.text("Invalid Refresh Token!", 401);
-    return;
+    return null;
   }
 
   const userData = (await TokenService.validateRefreshToken(
@@ -26,8 +29,7 @@ async function updateRefreshToken(c: any, refreshToken: string) {
   const tokenFromDb = await findTokenByToken(client, refreshToken);
 
   if (!userData || !tokenFromDb) {
-    c.text("Invalid Refresh Token!", 401);
-    return;
+    return null;
   }
 
   const tokens = await TokenService.generateTokens(userData);

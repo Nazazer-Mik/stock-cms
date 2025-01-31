@@ -55,7 +55,6 @@ export async function findTokenAndUpdate(
   const existingRecord = await collection.findOne({ userId: userId });
 
   if (existingRecord) {
-    console.log("found");
     await collection.updateOne({ userId: userId }, { $set: { token: token } });
     return true;
   }

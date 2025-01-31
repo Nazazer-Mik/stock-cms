@@ -25,7 +25,7 @@ connectToDatabase(client);
 app.use(
   "*",
   cors({
-    origin: "*",
+    origin: process.env.CLIENT_URL as string,
   })
 );
 app.use(logger());
