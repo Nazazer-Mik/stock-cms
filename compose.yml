@@ -1,22 +1,4 @@
 services:
-  frontend:
-    build:
-      context: ./client
-      dockerfile: Dockerfile
-    environment:
-      - NODE_ENV=development
-    ports:
-      - "4000:4000"
-    develop:
-      watch:
-        - path: ./client
-          action: sync
-          target: /app
-        - path: ./client/package.json
-          action: rebuild
-    depends_on:
-      - backend
-
   backend:
     build:
       context: ./server

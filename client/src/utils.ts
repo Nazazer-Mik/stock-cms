@@ -1,4 +1,4 @@
-export const ENDPOINT_ADDRESS = "http://localhost:3000";
+export const ENDPOINT_ADDRESS = "http://localhost:5000";
 
 export interface StockMinRecord {
   _id: string;
