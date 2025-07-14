@@ -6,5 +6,5 @@ WORKDIR /app
 FROM base AS client-dev
 COPY . .
 RUN npm install
-EXPOSE 3000
+EXPOSE 4000
 CMD [ "npm", "run", "dev" ]

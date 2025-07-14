@@ -1,21 +1,36 @@
 services:
   frontend:
     build:
-      context: ./frontend
+      context: ./client
       dockerfile: Dockerfile
     environment:
       - NODE_ENV=development
     ports:
-      - "3000:80"
+      - "4000:4000"
+    develop:
+      watch:
+        - path: ./client
+          action: sync
+          target: /app
+        - path: ./client/package.json
+          action: rebuild
     depends_on:
       - backend
 
   backend:
     build:
-      context: ./backend
+      context: ./server
       dockerfile: Dockerfile
     environment:
+      - PORT=5000
       - NODE_ENV=development
       - DATABASE_URL=postgres://postgres:password@db:5432/mydb
     ports:
       - "5000:5000"
+    develop:
+      watch:
+        - path: ./server
+          action: sync
+          target: /app
+        - path: ./server/package.json
+          action: rebuild
