@@ -1,22 +1,45 @@
-import { Outlet, createRootRoute, useLocation } from "@tanstack/react-router";
+import {
+  Outlet,
+  createRootRoute,
+  useLocation,
+  useNavigate,
+} from "@tanstack/react-router";
 import Header from "../components/Header";
 import ModalWindow from "../components/ModalWindow";
 import { ModalWindowProvider } from "../components/ModalWindow/windowContext";
 import PopupWindow from "../components/PopupWindow";
 import { PopupWindowProvider } from "../components/PopupWindow/popupContext";
+import { useEffect } from "react";
+import useAuthStore from "../stores/authStore";
 
 export const Route = createRootRoute({
   component: RootComponent,
 });
 
 function RootComponent() {
-  const location = useLocation();
+  const location = useLocation().href;
   const headerExceptions = ["/authentication/login", "authentication/register"];
+  const navigate = useNavigate({ from: "/" });
+  const checkAuth = useAuthStore((state) => state.checkAuth);
+
+  useEffect(() => {
+    (async () => {
+      const accessToken = localStorage.getItem("accessToken");
+
+      if (accessToken) {
+        const authed = await checkAuth();
+
+        if (!authed && location !== "/login" && location !== "/registration") {
+          await navigate({ to: "/authentication/login" });
+        }
+      }
+    })();
+  }, []);
 
   return (
     <ModalWindowProvider>
       <PopupWindowProvider>
-        {!headerExceptions.includes(location.href) && <Header />}
+        {!headerExceptions.includes(location) && <Header />}
         <Outlet />
         <ModalWindow />
         <PopupWindow />

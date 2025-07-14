@@ -1,5 +1,6 @@
 export interface IUser {
+  firstName: string;
+  lastName: string;
   email: string;
-  isActivated: boolean;
-  id: string;
+  role: string;
 }
