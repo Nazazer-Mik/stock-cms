@@ -35,17 +35,16 @@ pipeline {
         stage('Deliver Client') {
             steps {
                 echo "Moving static client files to the local folder..."
-                sh "ls -l /static-output"
-                // sh "rm -rf /static-output/stock-erp-client/*"
-                // sh "cp -r project/client/dist/* /static-output/takeavote-client/"
+                sh "rm -rf /static-output/stock-cms-client/*"
+                sh "cp -r /client/dist/* /static-output/stock-cms-client/"
             }
         }
         stage('Deliver Server & DB') {
             steps {
                 echo 'Docker Composing server, db and pgadmin...'
-                // sh "docker compose -f project/compose.prod.yml down"
-                // sh "docker image rm project-backend"
-                // sh "docker compose -f project/compose.prod.yml up -d --build"
+                sh "docker compose -f compose.prod.yml down"
+                sh "docker image rm backend-1"
+                sh "docker compose -f compose.prod.yml up -d --build"
             }
         }
     }
