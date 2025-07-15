@@ -1,9 +1,12 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
-import { SyntheticEvent, useRef, useState } from "react";
-import axios, { AxiosError } from "axios";
+import { useRef } from "react";
 import { MdEmail } from "react-icons/md";
 import { FaLock } from "react-icons/fa";
-import { checkEmail, checkPassword } from "../authUtils";
+import { SubmitHandler, useForm } from "react-hook-form";
+import CredentialsValidator, {
+  TLoginInputs,
+} from "../services/cred-val-service";
+import { ValidationError } from "yup";
 
 export const Route = createFileRoute("/authentication/login")({
   component: RouteComponent,
@@ -11,10 +14,8 @@ export const Route = createFileRoute("/authentication/login")({
 
 function RouteComponent() {
   const navigate = useNavigate({ from: "/authentication/login" });
-  const [credentials, setCredentials] = useState({
-    email: "",
-    password: "",
-  });
+  const { register, handleSubmit } = useForm<TLoginInputs>();
+
   const errorElem = useRef<HTMLParagraphElement>(null);
 
   const showError = (text: string) => {
@@ -23,71 +24,54 @@ function RouteComponent() {
     }
   };
 
-  const authorize = async (e: SyntheticEvent) => {
-    e.preventDefault();
-    const errorMsg = "Invalid credentials, please check.";
-
+  const onSubmit: SubmitHandler<TLoginInputs> = async (data) => {
+    // Validating credentials syntax
     try {
-      checkEmail(credentials.email);
-      checkPassword(credentials.password);
+      CredentialsValidator.validateLogin(data);
+      showError("");
     } catch (e) {
-      showError(errorMsg);
+      if (e instanceof ValidationError) {
+        showError("Incorrect email or password. Please try again.");
+      }
       return;
     }
 
-    try {
-      const res = await axios.post(
-        (import.meta.env.ENDPOINT_ADDRESS as string) + "/authentication/login",
-        {
-          ...credentials,
-        }
-      );
+    // try {
+    //   const res = await axios.post(
+    //     (import.meta.env.ENDPOINT_ADDRESS as string) + "/authentication/login",
+    //     {
+    //       ...credentials,
+    //     }
+    //   );
 
-      showError("");
-      navigate({ to: "/" });
-    } catch (e) {
-      const error = e as AxiosError;
-      let description = "Error! ";
+    //   showError("");
+    //   navigate({ to: "/" });
+    // } catch (e) {
+    //   const error = e as AxiosError;
+    //   let description = "Error! ";
 
-      if (error.status === 404) {
-        description += "Server unreachable!";
-      } else if (error.status === 403) {
-        description = errorMsg;
-      } else {
-        description += error.message;
-      }
+    //   if (error.status === 404) {
+    //     description += "Server unreachable!";
+    //   } else if (error.status === 403) {
+    //     description = errorMsg;
+    //   } else {
+    //     description += error.message;
+    //   }
 
-      showError(description);
-    }
+    //   showError(description);
+    // }
   };
 
   return (
     <>
-      <form onSubmit={authorize}>
+      <form onSubmit={handleSubmit(onSubmit)}>
         <label htmlFor="email">Email Address:</label>
         <MdEmail />
-        <input
-          type="email"
-          id="email"
-          value={credentials.email}
-          onChange={(e) =>
-            setCredentials({ ...credentials, email: e.currentTarget.value })
-          }
-        />
+        <input type="text" id="email" {...register("email")} />
         <br />
         <label htmlFor="password">Password:</label>
         <FaLock />
-        <input
-          type="password"
-          id="password"
-          value={credentials.password}
-          onChange={(e) =>
-            setCredentials({
-              ...credentials,
-              password: e.currentTarget.value,
-            })
-          }
-        />
+        <input type="password" id="password" {...register("password")} />
         <p className="error-field" ref={errorElem}></p>
         <button type="submit">Log in</button>
         <hr />

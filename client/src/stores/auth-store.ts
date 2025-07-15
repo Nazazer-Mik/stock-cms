@@ -19,7 +19,7 @@ const useAuthStore = create<IAuthStoreState & IAuthStoreAction>()(
     isAuth: false,
     checkAuth: async () => {
       try {
-        throw new Error("Not real auth error.");
+        throw new Error("Not real auth error."); //     !!!!!!!!!!!!!!
         const response = await $api.get("authentication/refresh");
 
         set(() => ({

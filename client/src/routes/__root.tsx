@@ -10,7 +10,7 @@ import { ModalWindowProvider } from "../components/ModalWindow/windowContext";
 import PopupWindow from "../components/PopupWindow";
 import { PopupWindowProvider } from "../components/PopupWindow/popupContext";
 import { useEffect } from "react";
-import useAuthStore from "../stores/authStore";
+import useAuthStore from "../stores/auth-store";
 
 export const Route = createRootRoute({
   component: RootComponent,
