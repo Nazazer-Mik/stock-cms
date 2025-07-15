@@ -25,14 +25,14 @@ function RouteComponent() {
   };
 
   const onSubmit: SubmitHandler<TLoginInputs> = async (data) => {
+    const trimmedData = { ...data, email: data.email.trim().toLowerCase() };
+
     // Validating credentials syntax
     try {
-      CredentialsValidator.validateLogin(data);
+      CredentialsValidator.validateLogin(trimmedData);
       showError("");
     } catch (e) {
-      if (e instanceof ValidationError) {
-        showError("Incorrect email or password. Please try again.");
-      }
+      showError("Incorrect email or password. Please try again.");
       return;
     }
 
