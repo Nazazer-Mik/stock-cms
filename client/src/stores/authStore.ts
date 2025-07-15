@@ -14,14 +14,23 @@ interface IAuthStoreAction {
 }
 
 const useAuthStore = create<IAuthStoreState & IAuthStoreAction>()(
-  devtools((get, set) => ({
+  devtools((set, get) => ({
     user: null,
     isAuth: false,
     checkAuth: async () => {
       try {
+        const response = await $api.get("authentication/refresh");
+
+        set(() => ({
+          user: response.data.userData,
+          isAuth: true,
+        }));
+        localStorage.setItem("accessToken", response.data.accessToken);
+
         return true;
       } catch (e) {
         console.log(e);
+        get().logout();
         return false;
       }
     },
