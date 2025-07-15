@@ -21,7 +21,7 @@ pipeline {
                 echo "Building..."
                 nodejs(nodeJSInstallationName: 'Default-NodeJS', configId: '312ea7dd-228d-409e-bb73-96a484c7256d') {
                     sh '''
-                    cd ./project/client
+                    cd ./client
                     npm run build
                     '''
                 }
