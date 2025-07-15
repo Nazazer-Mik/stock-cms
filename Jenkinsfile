@@ -35,7 +35,7 @@ pipeline {
         stage('Deliver Client') {
             steps {
                 echo "Moving static client files to the local folder..."
-                sh "ls -l"
+                sh "ls -l /static-output"
                 // sh "rm -rf /static-output/stock-erp-client/*"
                 // sh "cp -r project/client/dist/* /static-output/takeavote-client/"
             }
