@@ -6,7 +6,6 @@ import { SubmitHandler, useForm } from "react-hook-form";
 import CredentialsValidator, {
   TLoginInputs,
 } from "../services/cred-val-service";
-import { ValidationError } from "yup";
 
 export const Route = createFileRoute("/authentication/login")({
   component: RouteComponent,

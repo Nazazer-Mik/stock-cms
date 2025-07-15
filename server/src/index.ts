@@ -3,6 +3,9 @@ import authRoutes from "./routes/authenticationRouter";
 import ErrorMiddleware from "./middlewares/error-middleware";
 import cors from "cors";
 import cookieParser from "cookie-parser";
+import mongoose from "mongoose";
+
+mongoose.connect("mongodb://mongo/test");
 
 const app = express();
 
