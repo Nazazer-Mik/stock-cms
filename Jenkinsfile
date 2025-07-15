@@ -36,6 +36,8 @@ pipeline {
             steps {
                 echo "Moving static client files to the local folder..."
                 sh "rm -rf /static-output/stock-cms-client/*"
+                sh "pwd"
+                sh "ls -l"
                 sh "cp -r /client/dist/* /static-output/stock-cms-client/"
             }
         }
