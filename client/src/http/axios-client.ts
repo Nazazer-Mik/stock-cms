@@ -2,7 +2,7 @@ import axios, { AxiosError, InternalAxiosRequestConfig } from "axios";
 
 const $api = axios.create({
   withCredentials: true,
-  baseURL: process.env.ENDPOINT_ADDRESS,
+  baseURL: import.meta.env.ENDPOINT_ADDRESS,
 });
 
 $api.interceptors.request.use((config) => {
@@ -26,7 +26,7 @@ $api.interceptors.response.use(
 
       try {
         const response = await axios.get(
-          `${process.env.VITE_ENDPOINT_ADDRESS}/authentication/refresh`,
+          `${import.meta.env.VITE_ENDPOINT_ADDRESS}/authentication/refresh`,
           { withCredentials: true }
         );
 

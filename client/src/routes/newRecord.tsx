@@ -1,9 +1,9 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import StockTable from "../components/StockTable";
 import PanelButton from "../components/PanelButton";
-import axios from "axios";
-import { ENDPOINT_ADDRESS, MinItemRecord } from "../utils";
+import { MinItemRecord } from "../utils";
 import { SyntheticEvent, useState } from "react";
+import $api from "../http/axios-client";
 
 export interface Records<V> {
   [key: string]: V;
@@ -12,7 +12,7 @@ export interface Records<V> {
 export type StockRecords = Records<MinItemRecord & { quantity: number }>;
 
 async function fetchTable() {
-  const response = await axios.get((ENDPOINT_ADDRESS as string) + "/items");
+  const response = await $api.get("items");
   return { minData: response.data };
 }
 
@@ -42,10 +42,7 @@ function RouteComponent() {
     };
 
     try {
-      const res = await axios.post(
-        (ENDPOINT_ADDRESS as string) + "/records",
-        JSON.stringify(completeData)
-      );
+      const res = await $api.post("records", JSON.stringify(completeData));
 
       navigate({ to: "/" });
     } catch (e) {

@@ -1,6 +1,5 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { SyntheticEvent, useRef, useState } from "react";
-import { ENDPOINT_ADDRESS } from "../utils";
 import axios, { AxiosError } from "axios";
 import { MdEmail } from "react-icons/md";
 import { FaLock } from "react-icons/fa";
@@ -38,7 +37,7 @@ function RouteComponent() {
 
     try {
       const res = await axios.post(
-        (ENDPOINT_ADDRESS as string) + "/authentication/login",
+        (import.meta.env.ENDPOINT_ADDRESS as string) + "/authentication/login",
         {
           ...credentials,
         }

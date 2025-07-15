@@ -7,7 +7,6 @@ import { useSelectedRows } from "../RecordsTable/rowsContext";
 import { useModalWindowSetterContext } from "../ModalWindow/windowContext";
 import { usePopupWindowSetterContext } from "../PopupWindow/popupContext";
 import axios from "axios";
-import { ENDPOINT_ADDRESS } from "../../utils";
 import { TbRefresh } from "react-icons/tb";
 
 export default function OptionsBar({ update }: { update: () => void }) {
@@ -39,7 +38,7 @@ export default function OptionsBar({ update }: { update: () => void }) {
       callback: async () => {
         try {
           const res = await axios.delete(
-            (ENDPOINT_ADDRESS as string) + "/records",
+            (import.meta.env.ENDPOINT_ADDRESS as string) + "/records",
             {
               data: {
                 records: recordsToDelete.filter((r) => r !== "1"),

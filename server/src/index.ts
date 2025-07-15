@@ -1,13 +1,23 @@
 import express from "express";
 import authRoutes from "./routes/authenticationRouter";
+import ErrorMiddleware from "./middlewares/error-middleware";
+import cors from "cors";
+import cookieParser from "cookie-parser";
 
 const app = express();
 
+app.use(
+  cors({
+    credentials: true,
+    origin: process.env.CLIENT_ADDRESS,
+  })
+);
+app.use(cookieParser());
 app.use(express.json());
 
 app.use("/authentication", authRoutes);
 
-// app.use(errorHandler);
+app.use(ErrorMiddleware);
 
 app.listen(process.env.PORT, () => {
   console.log(`Server running on port ${process.env.PORT}`);

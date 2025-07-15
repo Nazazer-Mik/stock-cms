@@ -4,7 +4,6 @@ import { SyntheticEvent, useRef, useState } from "react";
 import { FaLock } from "react-icons/fa";
 import { LuLetterText } from "react-icons/lu";
 import { MdEmail } from "react-icons/md";
-import { ENDPOINT_ADDRESS } from "../utils";
 import { checkEmail, checkFullName, checkPassword } from "../authUtils";
 
 export const Route = createFileRoute("/authentication/register")({
@@ -41,7 +40,8 @@ function RouteComponent() {
 
     try {
       const res = await axios.post(
-        (ENDPOINT_ADDRESS as string) + "/authentication/register",
+        (import.meta.env.ENDPOINT_ADDRESS as string) +
+          "/authentication/register",
         {
           ...credentials,
         }

@@ -19,19 +19,22 @@ export const Route = createRootRoute({
 function RootComponent() {
   const location = useLocation().href;
   const headerExceptions = ["/authentication/login", "authentication/register"];
-  const navigate = useNavigate({ from: "/" });
+  const navigate = useNavigate({ from: location });
   const checkAuth = useAuthStore((state) => state.checkAuth);
 
   useEffect(() => {
     (async () => {
+      let authed = false;
       const accessToken = localStorage.getItem("accessToken");
 
-      if (accessToken) {
-        const authed = await checkAuth();
+      console.log("access token: " + accessToken);
 
-        if (!authed && location !== "/login" && location !== "/registration") {
-          await navigate({ to: "/authentication/login" });
-        }
+      if (accessToken) {
+        authed = await checkAuth();
+      }
+
+      if (!authed && location !== "/login" && location !== "/registration") {
+        await navigate({ to: "/authentication/login" });
       }
     })();
   }, []);

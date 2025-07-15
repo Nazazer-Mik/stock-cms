@@ -2,18 +2,14 @@ import { createFileRoute } from "@tanstack/react-router";
 import "../styles/stockTakeDynamic.scss";
 import PanelButton from "../components/PanelButton";
 import StockTable from "../components/StockTable";
-import axios from "axios";
-import { ENDPOINT_ADDRESS, MinItemRecord, StockMinRecord } from "../utils";
+import { MinItemRecord, StockMinRecord } from "../utils";
 import { useState } from "react";
 import { StockRecords } from "./newRecord";
+import $api from "../http/axios-client";
 
 async function fetchTable(id: string) {
-  const responseItemsList = await axios.get(
-    (ENDPOINT_ADDRESS as string) + "/items"
-  );
-  const responseRecordList = await axios.get(
-    (ENDPOINT_ADDRESS as string) + `/records/${id}`
-  );
+  const responseItemsList = await $api.get("items");
+  const responseRecordList = await $api.get(`records/${id}`);
 
   return {
     minData: responseItemsList.data,
