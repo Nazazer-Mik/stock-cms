@@ -5,6 +5,6 @@ const TokenSchema = new Schema({
   refreshToken: { type: String, required: true },
 });
 
-const tokenModel = model("Token", TokenSchema);
+const TokenModel = model("Token", TokenSchema);
 
-export default tokenModel;
+export default TokenModel;
