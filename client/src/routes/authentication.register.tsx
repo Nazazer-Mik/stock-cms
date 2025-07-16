@@ -40,7 +40,7 @@ function RouteComponent() {
       showError("");
     } catch (e) {
       if (e instanceof ValidationError) {
-        showError(e.message);
+        lockComponent(form).then(() => showError(e.message));
       }
       return;
     }

@@ -57,7 +57,7 @@ export default class AuthenticationController {
 
   static async login(req: Request, res: Response, next: NextFunction) {
     try {
-      const { name, email, password } = req.body;
+      const { email, password } = req.body;
 
       const userData = await UserService.login(email, password);
       res.cookie("refreshToken", userData.refreshToken, {
