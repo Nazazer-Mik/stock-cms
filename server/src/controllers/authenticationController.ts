@@ -38,4 +38,15 @@ export default class AuthenticationController {
     //   next(e);
     // }
   }
+
+  static async registration(req: Request, res: Response, next: NextFunction) {
+    try {
+      const data = req.body;
+      console.log(data);
+
+      res.send("OK");
+    } catch (e) {
+      next(e);
+    }
+  }
 }

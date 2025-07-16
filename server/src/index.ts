@@ -9,6 +9,8 @@ mongoose.connect("mongodb://mongo/test");
 
 const app = express();
 
+console.log(process.env.CLIENT_ADDRESS);
+
 app.use(
   cors({
     credentials: true,

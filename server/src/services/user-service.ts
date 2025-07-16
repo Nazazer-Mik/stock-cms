@@ -7,7 +7,7 @@ import UserDTO from "../dtos/user-dto";
 import TokenModel from "../models/token-model";
 
 class UserService {
-  async registration(name: string, email: string, password: string) {
+  static async registration(name: string, email: string, password: string) {
     const candidate = await UserModel.findOne({ email });
     if (candidate) {
       throw ValidationError.InvalidUserField(
@@ -22,7 +22,7 @@ class UserService {
     await TokenService.saveToken(user._id, "");
   }
 
-  async login(email: string, password: string) {
+  static async login(email: string, password: string) {
     const genericCredError = "Incorrect email or password. Please try again.";
 
     // Check email exists
@@ -60,6 +60,11 @@ class UserService {
       ...tokens,
       user,
     };
+  }
+
+  static async logout(refreshToken: string) {
+    const token = await TokenService.removeToken(refreshToken);
+    return token;
   }
 }
 

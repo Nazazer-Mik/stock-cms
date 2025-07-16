@@ -27,13 +27,15 @@ function RootComponent() {
       let authed = false;
       const accessToken = localStorage.getItem("accessToken");
 
-      console.log("access token: " + accessToken);
-
       if (accessToken) {
         authed = await checkAuth();
       }
 
-      if (!authed && location !== "/login" && location !== "/registration") {
+      if (
+        !authed &&
+        location !== "/authentication/login" &&
+        location !== "/authentication/register"
+      ) {
         await navigate({ to: "/authentication/login" });
       }
     })();

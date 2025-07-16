@@ -43,36 +43,33 @@ function RouteComponent() {
       return;
     }
 
-    // try {
-    //   const res = await axios.post(
-    //     (import.meta.env.ENDPOINT_ADDRESS as string) +
-    //       "/authentication/register",
-    //     {
-    //       ...credentials,
-    //     }
-    //   );
+    try {
+      const res = await axios.post(
+        (import.meta.env.VITE_ENDPOINT_ADDRESS as string) +
+          "authentication/register",
+        {
+          ...trimmedData,
+        }
+      );
 
-    //   console.log(res);
+      console.log(res);
 
-    //   showError("");
-    //   navigate({ to: "/" });
-    // } catch (e) {
-    //   const error = e as AxiosError;
-    //   let description = "Error! ";
+      showError("");
+      // navigate({ to: "/" });
+    } catch (e) {
+      const error = e as AxiosError;
+      let description = "Error! ";
 
-    //   switch (error.status) {
-    //     case 404:
-    //       description += "Server unreachable!";
-    //       break;
-    //     case 409:
-    //       description = (error.response as AxiosResponse).data;
-    //       break;
-    //     default:
-    //       description += error.message;
-    //   }
+      switch (error.status) {
+        case 404:
+          description += "Server unreachable!";
+          break;
+        default:
+          description += error.message;
+      }
 
-    //   showError(description);
-    // }
+      showError(description);
+    }
   };
 
   return (
