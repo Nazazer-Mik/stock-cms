@@ -4,7 +4,6 @@ import bcrypt from "bcrypt";
 import CredentialsValidator from "./cred-val-service";
 import TokenService from "./token-service";
 import UserDTO from "../dtos/user-dto";
-import TokenModel from "../models/token-model";
 
 class UserService {
   static async registration(name: string, email: string, password: string) {

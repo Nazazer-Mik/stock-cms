@@ -5,11 +5,13 @@ import cors from "cors";
 import cookieParser from "cookie-parser";
 import mongoose from "mongoose";
 
-mongoose.connect("mongodb://mongo/test");
+mongoose.connect("mongodb://mongo/", {
+  user: "root",
+  pass: "example",
+  dbName: "stock-erp",
+});
 
 const app = express();
-
-console.log(process.env.CLIENT_ADDRESS);
 
 app.use(
   cors({

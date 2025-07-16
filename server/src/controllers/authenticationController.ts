@@ -1,4 +1,5 @@
 import { NextFunction, Request, Response } from "express";
+import UserService from "../services/user-service";
 
 export default class AuthenticationController {
   static async refresh(req: Request, res: Response, next: NextFunction) {
@@ -44,10 +45,27 @@ export default class AuthenticationController {
 
   static async registration(req: Request, res: Response, next: NextFunction) {
     try {
-      const data = req.body;
-      console.log(data);
+      const { name, email, password } = req.body;
+
+      await UserService.registration(name, email, password);
 
       res.send("OK");
+    } catch (e) {
+      next(e);
+    }
+  }
+
+  static async login(req: Request, res: Response, next: NextFunction) {
+    try {
+      const { name, email, password } = req.body;
+
+      const userData = await UserService.login(email, password);
+      res.cookie("refreshToken", userData.refreshToken, {
+        maxAge: 30 * 24 * 60 * 60 * 1000,
+        httpOnly: true,
+      });
+
+      return res.json(userData);
     } catch (e) {
       next(e);
     }
