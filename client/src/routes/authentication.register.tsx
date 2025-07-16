@@ -1,6 +1,6 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import axios, { AxiosError, AxiosResponse } from "axios";
-import { SyntheticEvent, useRef, useState } from "react";
+import { RefObject, SyntheticEvent, useRef, useState } from "react";
 import { FaLock } from "react-icons/fa";
 import { LuLetterText } from "react-icons/lu";
 import { MdEmail } from "react-icons/md";
@@ -9,6 +9,7 @@ import CredentialsValidator, {
   TRegisterInputs,
 } from "../services/cred-val-service";
 import { ValidationError } from "yup";
+import { lockComponent } from "../utils";
 
 export const Route = createFileRoute("/authentication/register")({
   component: RouteComponent,
@@ -18,6 +19,7 @@ function RouteComponent() {
   const navigate = useNavigate({ from: "/authentication/register" });
   const { register, handleSubmit } = useForm<TRegisterInputs>();
 
+  const form = useRef<HTMLFormElement>(null);
   const errorElem = useRef<HTMLParagraphElement>(null);
 
   const showError = (text: string) => {
@@ -52,10 +54,11 @@ function RouteComponent() {
         }
       );
 
-      console.log(res);
-
       showError("");
-      // navigate({ to: "/" });
+
+      lockComponent(form).then(() => {
+        navigate({ to: "/authentication/login" });
+      });
     } catch (e) {
       const error = e as AxiosError;
       let description = "Error! ";
@@ -64,17 +67,20 @@ function RouteComponent() {
         case 404:
           description += "Server unreachable!";
           break;
+        case 400:
+          description += (error.response as any).data.fieldInfo;
+          break;
         default:
-          description += error.message;
+          description += error.message + ".";
       }
 
-      showError(description);
+      lockComponent(form).then(() => showError(description));
     }
   };
 
   return (
     <>
-      <form onSubmit={handleSubmit(onSubmit)}>
+      <form onSubmit={handleSubmit(onSubmit)} ref={form}>
         <label htmlFor="name">Full name:</label>
         <LuLetterText />
         <input type="text" id="name" {...register("name")} />

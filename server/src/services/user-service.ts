@@ -17,7 +17,7 @@ class UserService {
     CredentialsValidator.validateRegister({ name, email, password });
 
     const hash = await bcrypt.hash(password, 5);
-    const user = await UserModel.create({ name, email, hash });
+    const user = await UserModel.create({ name, email, password: hash });
     await TokenService.saveToken(user._id, "");
   }
 
