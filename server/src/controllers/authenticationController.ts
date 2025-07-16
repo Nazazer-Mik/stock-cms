@@ -4,6 +4,7 @@ export default class AuthenticationController {
   static async refresh(req: Request, res: Response, next: NextFunction) {
     const { refreshToken } = req.cookies;
 
+    console.log("REFRESH");
     //   if (!refreshToken) {
     //     throw ApiError.UnauthorizedError();
     //   }
@@ -37,6 +38,8 @@ export default class AuthenticationController {
     //   console.log("Refresh Token Error: " + e);
     //   next(e);
     // }
+
+    res.send("OK");
   }
 
   static async registration(req: Request, res: Response, next: NextFunction) {
