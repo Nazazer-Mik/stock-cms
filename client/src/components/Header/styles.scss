@@ -4,7 +4,7 @@
 header {
   z-index: 25;
   width: 100%;
-  height: 5vh;
+  height: 6vh;
 
   background-color: colors.$menu-dark-color;
 
@@ -14,8 +14,10 @@ header {
   align-items: stretch;
   box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.3);
 
+  font-size: 1.05em;
+
   img {
-    padding: 5px 10px;
+    padding: 5px 15px;
     pointer-events: none;
   }
 
@@ -36,6 +38,7 @@ header {
     display: flex;
     align-items: center;
     user-select: none;
+    font-size: 1.05em;
 
     &:hover {
       background-color: rgba($color: #9b9b9b, $alpha: 0.3);
@@ -47,7 +50,7 @@ header {
   }
 
   .user-info {
-    height: 5vh;
+    height: 6vh;
 
     margin-left: auto;
     margin-right: 20px;
@@ -79,8 +82,8 @@ header {
       }
 
       svg {
-        width: 3vh;
-        height: 3vh;
+        width: 3.5vh;
+        height: 3.5vh;
         color: white;
         cursor: pointer;
 

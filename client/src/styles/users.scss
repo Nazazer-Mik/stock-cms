@@ -2,7 +2,7 @@
 
 .users-page-container {
   width: 100%;
-  min-height: calc(95vh - 6px);
+  min-height: calc(94vh - 6px);
   padding: 40px 50px;
 
   .section-container {
@@ -12,13 +12,13 @@
     box-sizing: border-box;
     border-radius: 10px;
 
-    padding: 30px;
+    padding: 30px 40px;
     background-color: white;
 
     .section-header {
       display: flex;
       justify-content: space-between;
-      align-items: flex-start;
+      align-items: center;
 
       .description {
         .title {
@@ -29,24 +29,35 @@
           gap: 10px;
 
           svg {
-            width: 30px;
-            height: 30px;
+            width: 35px;
+            height: 35px;
           }
 
           p {
             font-family: "Sansation", sans-serif;
             font-weight: 700;
-            font-size: 1.6rem;
+            font-size: 1.8rem;
           }
         }
 
         .sub-title {
           color: colors.$text-contrast-light;
+          font-family: "Lexend", sans-serif;
+          font-weight: 500;
         }
       }
 
-      .buttons {
-        //
+      .search {
+        display: flex;
+        justify-content: flex-end;
+        align-items: center;
+        gap: 15px;
+
+        svg {
+          width: 35px;
+          height: 35px;
+          color: colors.$text-contrast-light;
+        }
       }
     }
   }

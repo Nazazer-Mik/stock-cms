@@ -1,6 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
 import PeopleAltIcon from "@mui/icons-material/PeopleAlt";
 import "../styles/users.scss";
+import TextField from "@mui/material/TextField";
+import SearchIcon from "@mui/icons-material/Search";
+import { createTheme, ThemeProvider } from "@mui/material/styles";
+import LightSearch from "../components/LightSearch";
 
 export const Route = createFileRoute("/users")({
   component: RouteComponent,
@@ -16,9 +20,14 @@ function RouteComponent() {
               <PeopleAltIcon />
               <p>User Management</p>
             </div>
-            <div className="sub-title">Manage user accounts and details</div>
+            <div className="sub-title">
+              Control and update user account information
+            </div>
           </div>
-          <div className="buttons">Button?</div>
+          <div className="search">
+            <SearchIcon />
+            <LightSearch />
+          </div>
         </div>
       </div>
     </div>
