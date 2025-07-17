@@ -1,5 +1,7 @@
 import { NextFunction, Request, Response } from "express";
 import UserService from "../services/user-service";
+import { AuthRequest } from "../middlewares/auth-middleware";
+import TokenService from "../services/token-service";
 
 export default class AuthenticationController {
   static async refresh(req: Request, res: Response, next: NextFunction) {
@@ -66,6 +68,20 @@ export default class AuthenticationController {
       });
 
       return res.json(userData);
+    } catch (e) {
+      next(e);
+    }
+  }
+
+  static async logout(req: AuthRequest, res: Response, next: NextFunction) {
+    const email = req.user?.email;
+
+    try {
+      if (email) {
+        await TokenService.removeToken(email);
+      }
+
+      res.send("OK");
     } catch (e) {
       next(e);
     }
