@@ -11,6 +11,7 @@
 // Import Routes
 
 import { Route as rootRoute } from './routes/__root'
+import { Route as UsersImport } from './routes/users'
 import { Route as OrdersImport } from './routes/orders'
 import { Route as NewRecordImport } from './routes/newRecord'
 import { Route as ItemsImport } from './routes/items'
@@ -21,6 +22,12 @@ import { Route as AuthenticationRegisterImport } from './routes/authentication.r
 import { Route as AuthenticationLoginImport } from './routes/authentication.login'
 
 // Create/Update Routes
+
+const UsersRoute = UsersImport.update({
+  id: '/users',
+  path: '/users',
+  getParentRoute: () => rootRoute,
+} as any)
 
 const OrdersRoute = OrdersImport.update({
   id: '/orders',
@@ -109,6 +116,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof OrdersImport
       parentRoute: typeof rootRoute
     }
+    '/users': {
+      id: '/users'
+      path: '/users'
+      fullPath: '/users'
+      preLoaderRoute: typeof UsersImport
+      parentRoute: typeof rootRoute
+    }
     '/authentication/login': {
       id: '/authentication/login'
       path: '/login'
@@ -155,6 +169,7 @@ export interface FileRoutesByFullPath {
   '/items': typeof ItemsRoute
   '/newRecord': typeof NewRecordRoute
   '/orders': typeof OrdersRoute
+  '/users': typeof UsersRoute
   '/authentication/login': typeof AuthenticationLoginRoute
   '/authentication/register': typeof AuthenticationRegisterRoute
   '/records/$stockTakeId': typeof RecordsStockTakeIdRoute
@@ -166,6 +181,7 @@ export interface FileRoutesByTo {
   '/items': typeof ItemsRoute
   '/newRecord': typeof NewRecordRoute
   '/orders': typeof OrdersRoute
+  '/users': typeof UsersRoute
   '/authentication/login': typeof AuthenticationLoginRoute
   '/authentication/register': typeof AuthenticationRegisterRoute
   '/records/$stockTakeId': typeof RecordsStockTakeIdRoute
@@ -178,6 +194,7 @@ export interface FileRoutesById {
   '/items': typeof ItemsRoute
   '/newRecord': typeof NewRecordRoute
   '/orders': typeof OrdersRoute
+  '/users': typeof UsersRoute
   '/authentication/login': typeof AuthenticationLoginRoute
   '/authentication/register': typeof AuthenticationRegisterRoute
   '/records/$stockTakeId': typeof RecordsStockTakeIdRoute
@@ -191,6 +208,7 @@ export interface FileRouteTypes {
     | '/items'
     | '/newRecord'
     | '/orders'
+    | '/users'
     | '/authentication/login'
     | '/authentication/register'
     | '/records/$stockTakeId'
@@ -201,6 +219,7 @@ export interface FileRouteTypes {
     | '/items'
     | '/newRecord'
     | '/orders'
+    | '/users'
     | '/authentication/login'
     | '/authentication/register'
     | '/records/$stockTakeId'
@@ -211,6 +230,7 @@ export interface FileRouteTypes {
     | '/items'
     | '/newRecord'
     | '/orders'
+    | '/users'
     | '/authentication/login'
     | '/authentication/register'
     | '/records/$stockTakeId'
@@ -223,6 +243,7 @@ export interface RootRouteChildren {
   ItemsRoute: typeof ItemsRoute
   NewRecordRoute: typeof NewRecordRoute
   OrdersRoute: typeof OrdersRoute
+  UsersRoute: typeof UsersRoute
   RecordsStockTakeIdRoute: typeof RecordsStockTakeIdRoute
 }
 
@@ -232,6 +253,7 @@ const rootRouteChildren: RootRouteChildren = {
   ItemsRoute: ItemsRoute,
   NewRecordRoute: NewRecordRoute,
   OrdersRoute: OrdersRoute,
+  UsersRoute: UsersRoute,
   RecordsStockTakeIdRoute: RecordsStockTakeIdRoute,
 }
 
@@ -250,6 +272,7 @@ export const routeTree = rootRoute
         "/items",
         "/newRecord",
         "/orders",
+        "/users",
         "/records/$stockTakeId"
       ]
     },
@@ -271,6 +294,9 @@ export const routeTree = rootRoute
     },
     "/orders": {
       "filePath": "orders.tsx"
+    },
+    "/users": {
+      "filePath": "users.tsx"
     },
     "/authentication/login": {
       "filePath": "authentication.login.tsx",
