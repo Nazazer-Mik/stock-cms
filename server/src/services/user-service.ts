@@ -5,6 +5,7 @@ import CredentialsValidator from "./cred-val-service";
 import TokenService from "./token-service";
 import UserDTO from "../dtos/user-dto";
 import ApiError from "../exceptions/api-error";
+import WhiteListModel from "../models/whitelist-model";
 
 class UserService {
   static async registration(name: string, email: string, password: string) {
@@ -12,6 +13,13 @@ class UserService {
     if (candidate) {
       throw ValidationError.InvalidUserField(
         "User with such email already exists."
+      );
+    }
+
+    const record = await WhiteListModel.findOne({ email });
+    if (!record) {
+      throw ValidationError.InvalidUserField(
+        "This email address is not in the whitelist."
       );
     }
 

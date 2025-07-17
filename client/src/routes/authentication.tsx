@@ -1,11 +1,21 @@
-import { createFileRoute, Link, Outlet } from '@tanstack/react-router'
-import '../styles/auth.scss'
+import {
+  createFileRoute,
+  Link,
+  Outlet,
+  useLocation,
+} from "@tanstack/react-router";
+import "../styles/auth.scss";
 
-export const Route = createFileRoute('/authentication')({
+export const Route = createFileRoute("/authentication")({
   component: RouteComponent,
-})
+});
 
 function RouteComponent() {
+  const location = useLocation().href;
+  const title =
+    location === "/authentication/login"
+      ? "Welcome back to Stock-ERP!"
+      : "Get started with Stock-ERP!";
   return (
     <div className="auth-container">
       <div className="image-side">
@@ -13,7 +23,7 @@ function RouteComponent() {
       </div>
 
       <div className="auth-side">
-        <h2>Welcome back to Stock-ERP!</h2>
+        <h2>{title}</h2>
         <Outlet />
         <hr />
         <Link to="/">
@@ -21,5 +31,5 @@ function RouteComponent() {
         </Link>
       </div>
     </div>
-  )
+  );
 }
