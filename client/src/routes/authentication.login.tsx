@@ -56,6 +56,8 @@ function RouteComponent() {
 
       if (error.status === 404) {
         description += "Server unreachable!";
+      } else if (error.status === 403) {
+        description += (error.response as any).data.message;
       } else if (error.status === 400) {
         description += (error.response as any).data.fieldInfo;
       } else {

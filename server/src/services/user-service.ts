@@ -4,6 +4,7 @@ import bcrypt from "bcrypt";
 import CredentialsValidator from "./cred-val-service";
 import TokenService from "./token-service";
 import UserDTO from "../dtos/user-dto";
+import ApiError from "../exceptions/api-error";
 
 class UserService {
   static async registration(name: string, email: string, password: string) {
@@ -48,6 +49,11 @@ class UserService {
     );
     if (!passwordsMatch) {
       throw ValidationError.InvalidUserField(genericCredError);
+    }
+
+    // Check user is activated
+    if (!candidate.activated) {
+      throw ApiError.AccountNotApproved();
     }
 
     // Generate tokens

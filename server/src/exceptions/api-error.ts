@@ -7,10 +7,7 @@ export default class ApiError extends Error {
   }
 
   static AccountNotApproved() {
-    return new ApiError(
-      403,
-      "Your account has not been approved yet. Please request access through your organization."
-    );
+    return new ApiError(403, "Your account has not been approved yet.");
   }
 
   static EmailNotVerified() {
