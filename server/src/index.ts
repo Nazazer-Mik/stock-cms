@@ -4,6 +4,7 @@ import ErrorMiddleware from "./middlewares/error-middleware";
 import cors from "cors";
 import cookieParser from "cookie-parser";
 import mongoose from "mongoose";
+import "dotenv/config";
 
 mongoose.connect("mongodb://mongo/", {
   user: "root",

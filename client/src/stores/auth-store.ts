@@ -2,6 +2,8 @@ import { create } from "zustand";
 import { devtools } from "zustand/middleware";
 import $api from "../http/axios-client";
 import { IUser } from "../models/IUser";
+import axios from "axios";
+import { TLoginInputs } from "../services/cred-val-service";
 
 interface IAuthStoreState {
   user: IUser | null;
@@ -10,7 +12,14 @@ interface IAuthStoreState {
 
 interface IAuthStoreAction {
   checkAuth: () => Promise<boolean>;
+  login: (data: TLoginInputs) => void;
   logout: () => Promise<boolean>;
+}
+
+interface ILoginData {
+  user: IUser;
+  accessToken: string;
+  refreshToken: string;
 }
 
 const useAuthStore = create<IAuthStoreState & IAuthStoreAction>()(
@@ -34,6 +43,23 @@ const useAuthStore = create<IAuthStoreState & IAuthStoreAction>()(
         get().logout();
         return false;
       }
+    },
+    login: async (data: TLoginInputs) => {
+      const res = (
+        await axios.post(
+          (import.meta.env.VITE_ENDPOINT_ADDRESS as string) +
+            "authentication/login",
+          {
+            ...data,
+          }
+        )
+      ).data as ILoginData;
+
+      set((state) => ({
+        user: res.user,
+        isAuth: true,
+      }));
+      localStorage.setItem("accessToken", res.accessToken);
     },
     logout: async () => {
       await $api.get("authentication/logout");

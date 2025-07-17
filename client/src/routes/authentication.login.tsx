@@ -8,6 +8,7 @@ import CredentialsValidator, {
 } from "../services/cred-val-service";
 import { lockComponent } from "../utils";
 import axios, { AxiosError } from "axios";
+import useAuthStore from "../stores/auth-store";
 
 export const Route = createFileRoute("/authentication/login")({
   component: RouteComponent,
@@ -16,6 +17,7 @@ export const Route = createFileRoute("/authentication/login")({
 function RouteComponent() {
   const navigate = useNavigate({ from: "/authentication/login" });
   const { register, handleSubmit } = useForm<TLoginInputs>();
+  const login = useAuthStore((state) => state.login);
 
   const form = useRef<HTMLFormElement>(null);
   const errorElem = useRef<HTMLParagraphElement>(null);
@@ -41,20 +43,12 @@ function RouteComponent() {
     }
 
     try {
-      const res = await axios.post(
-        (import.meta.env.VITE_ENDPOINT_ADDRESS as string) +
-          "authentication/login",
-        {
-          ...trimmedData,
-        }
-      );
+      await login(trimmedData);
 
       showError("");
 
-      console.log(res.data);
-
       lockComponent(form).then(() => {
-        // navigate({ to: "/" });
+        navigate({ to: "/" });
       });
     } catch (e) {
       const error = e as AxiosError;
