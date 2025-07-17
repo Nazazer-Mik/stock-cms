@@ -19,20 +19,31 @@ header {
     pointer-events: none;
   }
 
+  & > * {
+    border-top: 3px solid transparent;
+    border-bottom: 3px solid transparent;
+  }
+
   a {
     font-family: "Poppins", sans-serif;
     font-weight: 600;
     color: white;
-    transition: 0.3s ease-out all;
-    padding: 5px 20px;
+    transition:
+      0.3s ease-out background-color,
+      0.15s ease border;
+    padding: 7px 20px;
 
     display: flex;
     align-items: center;
     user-select: none;
-  }
 
-  a:hover {
-    background-color: rgba($color: #9b9b9b, $alpha: 0.3);
+    &:hover {
+      background-color: rgba($color: #9b9b9b, $alpha: 0.3);
+    }
+
+    &.active {
+      border-bottom: 3px solid colors.$contrast-light-color;
+    }
   }
 
   .user-info {
@@ -91,6 +102,15 @@ header {
         border-radius: 5px;
         box-shadow: 0 0 3px rgba(0, 0, 0, 0.3);
 
+        display: block;
+        animation: fadeIn 0.25s ease forwards;
+        opacity: 0;
+
+        &.hidden {
+          opacity: 0;
+          display: none;
+        }
+
         div {
           display: flex;
           justify-content: flex-start;
@@ -105,5 +125,14 @@ header {
         }
       }
     }
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
   }
 }
