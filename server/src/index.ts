@@ -5,12 +5,22 @@ import cors from "cors";
 import cookieParser from "cookie-parser";
 import mongoose from "mongoose";
 import "dotenv/config";
+import WhiteListModel from "./models/whitelist-model";
 
-mongoose.connect("mongodb://mongo/", {
-  user: "root",
-  pass: "example",
-  dbName: "stock-erp",
-});
+mongoose
+  .connect("mongodb://mongo/", {
+    user: "root",
+    pass: "example",
+    dbName: "stock-erp",
+  })
+  .then(async () => {
+    // Adding first user to whitelist
+    const email = process.env.ADMIN_EMAIL;
+    const record = await WhiteListModel.findOne({ email });
+    if (!record) {
+      WhiteListModel.create({ email });
+    }
+  });
 
 const app = express();
 

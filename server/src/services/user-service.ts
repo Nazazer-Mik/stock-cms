@@ -53,7 +53,7 @@ class UserService {
 
     // Check user is activated
     if (!candidate.activated) {
-      throw ApiError.AccountNotApproved();
+      throw ApiError.AccountLocked();
     }
 
     // Generate tokens

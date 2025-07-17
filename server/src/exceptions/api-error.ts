@@ -10,11 +10,8 @@ export default class ApiError extends Error {
     return new ApiError(403, "Your account has not been approved yet.");
   }
 
-  static EmailNotVerified() {
-    return new ApiError(
-      403,
-      "Email address is not activated. Please check your mailbox for activation link."
-    );
+  static AccountLocked() {
+    return new ApiError(403, "Account with this email address is locked.");
   }
 
   static InvalidActivationLink() {
