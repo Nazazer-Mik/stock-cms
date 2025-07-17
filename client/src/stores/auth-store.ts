@@ -57,7 +57,7 @@ const useAuthStore = create<IAuthStoreState & IAuthStoreAction>()(
       localStorage.setItem("accessToken", res.accessToken);
     },
     logout: async () => {
-      await $api.get("authentication/logout");
+      await $api.post("authentication/logout");
 
       localStorage.removeItem("accessToken");
       set(() => ({ user: null, isAuth: false }));

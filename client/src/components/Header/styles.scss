@@ -28,6 +28,7 @@ header {
 
     display: flex;
     align-items: center;
+    user-select: none;
   }
 
   a:hover {
@@ -36,7 +37,6 @@ header {
 
   .user-info {
     height: 5vh;
-    width: 5vh;
 
     margin-left: auto;
     margin-right: 20px;
@@ -44,20 +44,65 @@ header {
     display: flex;
     justify-content: center;
     align-items: center;
+    position: relative;
 
-    a:hover {
-      background-color: colors.$menu-dark-color;
-    }
-
-    a svg {
-      width: 3vh;
-      height: 3vh;
-
-      transition: 0.15s ease-out all;
-      cursor: pointer;
+    .profile-line {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 15px;
 
       &:hover {
-        color: rgba($color: white, $alpha: 1);
+        p,
+        svg {
+          color: colors.$text-color;
+        }
+      }
+
+      p {
+        color: white;
+        font-family: "Lexend", sans-serif;
+        font-weight: 400;
+        font-size: 1.05em;
+        cursor: pointer;
+      }
+
+      svg {
+        width: 3vh;
+        height: 3vh;
+        color: white;
+        cursor: pointer;
+
+        transition: 0.15s ease-out all;
+      }
+    }
+
+    .popover-container {
+      position: absolute;
+      right: 0;
+      left: 0;
+      top: 100%;
+      padding-top: 1vh;
+
+      .popover {
+        color: white;
+        background-color: colors.$menu-dark-color;
+        padding: 10px 15px;
+        border-radius: 5px;
+        box-shadow: 0 0 3px rgba(0, 0, 0, 0.3);
+
+        div {
+          display: flex;
+          justify-content: flex-start;
+          align-items: center;
+          gap: 10px;
+          cursor: pointer;
+
+          p {
+            font-family: "Poppins", sans-serif;
+            font-weight: 500;
+          }
+        }
       }
     }
   }
