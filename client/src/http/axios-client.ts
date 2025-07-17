@@ -2,7 +2,7 @@ import axios, { AxiosError, InternalAxiosRequestConfig } from "axios";
 
 const $api = axios.create({
   withCredentials: true,
-  baseURL: import.meta.env.ENDPOINT_ADDRESS,
+  baseURL: import.meta.env.VITE_ENDPOINT_ADDRESS,
 });
 
 $api.interceptors.request.use((config) => {

@@ -28,14 +28,13 @@ const useAuthStore = create<IAuthStoreState & IAuthStoreAction>()(
     isAuth: false,
     checkAuth: async () => {
       try {
-        throw new Error("Not real auth error."); //     !!!!!!!!!!!!!!
-        const response = await $api.get("authentication/refresh");
+        const response = (await $api.get("authentication/refresh")).data;
 
         set(() => ({
-          user: response.data.userData,
+          user: response.user,
           isAuth: true,
         }));
-        localStorage.setItem("accessToken", response.data.accessToken);
+        localStorage.setItem("accessToken", response.accessToken);
 
         return true;
       } catch (e) {
@@ -46,13 +45,9 @@ const useAuthStore = create<IAuthStoreState & IAuthStoreAction>()(
     },
     login: async (data: TLoginInputs) => {
       const res = (
-        await axios.post(
-          (import.meta.env.VITE_ENDPOINT_ADDRESS as string) +
-            "authentication/login",
-          {
-            ...data,
-          }
-        )
+        await $api.post("authentication/login", {
+          ...data,
+        })
       ).data as ILoginData;
 
       set((state) => ({

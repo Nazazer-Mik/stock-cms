@@ -2,47 +2,46 @@ import { NextFunction, Request, Response } from "express";
 import UserService from "../services/user-service";
 import { AuthRequest } from "../middlewares/auth-middleware";
 import TokenService from "../services/token-service";
+import ApiError from "../exceptions/api-error";
+import TokenModel from "../models/token-model";
+import UserDTO from "../dtos/user-dto";
+import UserModel from "../models/user-model";
+import { Types } from "mongoose";
 
 export default class AuthenticationController {
   static async refresh(req: Request, res: Response, next: NextFunction) {
-    const { refreshToken } = req.cookies;
+    try {
+      const { refreshToken } = req.cookies;
 
-    console.log("REFRESH");
-    //   if (!refreshToken) {
-    //     throw ApiError.UnauthorizedError();
-    //   }
+      if (!refreshToken) {
+        throw ApiError.UnauthorizedError();
+      }
 
-    //   const payload = await TokenService.validateRefreshToken(refreshToken);
-    //   const credentials = await CredentialsModel.getCredentialsByRefreshToken(
-    //     refreshToken
-    //   );
+      const payload = await TokenService.validateRefreshToken(refreshToken);
+      const userToken = await TokenModel.findOne({ refreshToken });
 
-    //   if (!payload || !credentials) {
-    //     throw ApiError.UnauthorizedError();
-    //   }
+      if (!payload || !userToken) {
+        throw ApiError.UnauthorizedError();
+      }
 
-    //   const userFromDb = (await UserModel.getByEmail(credentials.email))[0];
-    //   const userDTO = new UserDTO(userFromDb);
-    //   const tokens = await TokenService.generateTokens(userDTO.toSafe());
-    //   await CredentialsModel.replaceRefreshToken(
-    //     userDTO.email,
-    //     tokens.refreshToken
-    //   );
+      const userFromDb = await UserModel.findOne({ _id: userToken.user });
+      const userDTO = new UserDTO(userFromDb);
 
-    //   res.cookie("refreshToken", tokens.refreshToken, {
-    //     httpOnly: true,
-    //     maxAge: 1000 * 3600 * 24 * 7,
-    //   }); // 7 days
+      const tokens = await TokenService.generateTokens(userDTO);
+      await TokenService.saveToken(
+        userFromDb?._id as Types.ObjectId,
+        tokens.refreshToken
+      );
 
-    //   res
-    //     .status(200)
-    //     .json({ userData: userDTO.toSafe(), accessToken: tokens.accessToken });
-    // } catch (e) {
-    //   console.log("Refresh Token Error: " + e);
-    //   next(e);
-    // }
+      res.cookie("refreshToken", tokens.refreshToken, {
+        httpOnly: true,
+        maxAge: 30 * 24 * 60 * 60 * 1000,
+      }); // 30 days
 
-    res.send("OK");
+      res.status(200).json({ user: userDTO, accessToken: tokens.accessToken });
+    } catch (e) {
+      next(e);
+    }
   }
 
   static async registration(req: Request, res: Response, next: NextFunction) {
@@ -64,10 +63,10 @@ export default class AuthenticationController {
       const userData = await UserService.login(email, password);
       res.cookie("refreshToken", userData.refreshToken, {
         maxAge: 30 * 24 * 60 * 60 * 1000,
-        httpOnly: true,
+        httpOnly: true, // 30 days
       });
 
-      return res.json(userData);
+      return res.status(200).json({ ...userData, refreshToken: undefined });
     } catch (e) {
       next(e);
     }
