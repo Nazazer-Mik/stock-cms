@@ -25,7 +25,7 @@ const theme = createTheme({
       styleOverrides: {
         root: {
           borderRadius: "10px",
-          width: "30vw",
+          width: "25vw",
         },
         input: {
           fontFamily: "Inter, sans-serif",
@@ -39,10 +39,10 @@ const theme = createTheme({
   },
 });
 
-export default function LightSearch() {
+export default function LightSearch({ placeholder }: { placeholder: string }) {
   return (
     <ThemeProvider theme={theme}>
-      <TextField id="outlined-password-input" label="Search" />
+      <TextField id="outlined-password-input" label={placeholder} />
     </ThemeProvider>
   );
 }

@@ -26,7 +26,7 @@ function RouteComponent() {
           </div>
           <div className="search">
             <SearchIcon />
-            <LightSearch />
+            <LightSearch placeholder={"Search users..."} />
           </div>
         </div>
       </div>
