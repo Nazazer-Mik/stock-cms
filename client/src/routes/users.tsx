@@ -1,9 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
 import PeopleAltIcon from "@mui/icons-material/PeopleAlt";
 import "../styles/users.scss";
-import SearchIcon from "@mui/icons-material/Search";
-import LightSearch from "../components/LightSearch";
 import PaginatedTable from "../components/PaginatedTable";
+import UsersBodySection from "../components/UsersComponents/UserBodySection";
+import EmailIcon from "@mui/icons-material/Email";
 
 export const Route = createFileRoute("/users")({
   component: RouteComponent,
@@ -12,26 +12,22 @@ export const Route = createFileRoute("/users")({
 function RouteComponent() {
   return (
     <div className="users-page-container">
-      <div className="section-container">
-        <div className="section-header">
-          <div className="description">
-            <div className="title">
-              <PeopleAltIcon />
-              <p>User Management</p>
-            </div>
-            <div className="sub-title">
-              Control and update user account information
-            </div>
-          </div>
-          <div className="search">
-            <SearchIcon />
-            <LightSearch placeholder={"Search users..."} />
-          </div>
-        </div>
-        <div className="section-body">
-          <PaginatedTable />
-        </div>
-      </div>
+      <UsersBodySection
+        title="User Management"
+        description="Control and update user account information"
+        icon={<PeopleAltIcon />}
+        searchPlaceholder="Search users..."
+      >
+        <PaginatedTable />
+      </UsersBodySection>
+      <UsersBodySection
+        title="Email Whitelist"
+        description="Manage email addresses allowed for registration"
+        icon={<EmailIcon />}
+        searchPlaceholder="Search emails..."
+      >
+        <PaginatedTable />
+      </UsersBodySection>
     </div>
   );
 }
