@@ -1,11 +1,13 @@
 import express from "express";
 import authRoutes from "./routes/authenticationRouter";
+import usersRoutes from "./routes/usersRouter";
 import ErrorMiddleware from "./middlewares/error-middleware";
 import cors from "cors";
 import cookieParser from "cookie-parser";
 import mongoose from "mongoose";
 import "dotenv/config";
 import WhiteListModel from "./models/whitelist-model";
+import AuthMiddleware from "./middlewares/auth-middleware";
 
 mongoose
   .connect("mongodb://mongo/", {
@@ -34,6 +36,7 @@ app.use(cookieParser());
 app.use(express.json());
 
 app.use("/authentication", authRoutes);
+app.use("/users", AuthMiddleware, usersRoutes);
 
 app.use(ErrorMiddleware);
 
