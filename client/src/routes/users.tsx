@@ -13,7 +13,7 @@ export const Route = createFileRoute("/users")({
 });
 
 interface ITableUser extends IUser {
-  active: boolean;
+  activated: boolean;
 }
 
 interface IEmail {
@@ -21,16 +21,33 @@ interface IEmail {
 }
 
 function RouteComponent() {
+  // Users table data
   const [users, setUsers] = useState<ITableUser[]>([]);
+  const usersTableHeader = [
+    "Full name",
+    "Email address",
+    "Account enabled",
+    "Date joined",
+  ];
+  const usersArray = users.map((u) => [
+    u.name,
+    u.email,
+    u.activated ? "Yes" : "No",
+    u.joined,
+  ]);
+  console.log(users);
+  console.log(usersArray);
+
+  // Whitelist email table data
   const [email, setEmail] = useState<IEmail[]>([]);
 
   useEffect(() => {
     (async () => {
       try {
         const users = (await $api.get("users")).data;
-        // const emails = (await $api.get("users")).data;
 
-        console.log(users);
+        setUsers(users);
+        // const emails = (await $api.get("users")).data;
       } catch (e) {
         console.log(e);
       }
@@ -45,16 +62,16 @@ function RouteComponent() {
         icon={<PeopleAltIcon />}
         searchPlaceholder="Search users..."
       >
-        <PaginatedTable />
+        <PaginatedTable headers={usersTableHeader} data={usersArray} />
       </UsersBodySection>
-      <UsersBodySection
+      {/* <UsersBodySection
         title="Email Whitelist"
         description="Manage email addresses allowed for registration"
         icon={<EmailIcon />}
         searchPlaceholder="Search emails..."
       >
         <PaginatedTable />
-      </UsersBodySection>
+      </UsersBodySection> */}
     </div>
   );
 }
