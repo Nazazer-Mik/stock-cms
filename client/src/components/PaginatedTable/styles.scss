@@ -1,0 +1,51 @@
+@use "../../styles/colors" as colors;
+
+.paginated-table-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 25px;
+  align-items: center;
+
+  .MuiPagination-root {
+    li button {
+      font-family: "Open Sans", sans-serif;
+      font-weight: 500;
+    }
+  }
+
+  .MuiTableContainer-root {
+    border: 1px solid colors.$border-color;
+    border-radius: 10px;
+    overflow: hidden;
+
+    .MuiTable-root {
+      box-shadow: none;
+
+      .MuiTableHead-root {
+        background-color: colors.$lighter-color;
+
+        th {
+          font-family: "Inter", sans-serif;
+          font-weight: 700;
+          font-size: 1em;
+        }
+      }
+
+      .MuiTableBody-root {
+        th,
+        td {
+          font-family: "Inter", sans-serif;
+        }
+
+        tr {
+          transition: background-color 0.2s ease;
+        }
+
+        tr:hover {
+          background-color: rgba(0, 0, 0, 0.075);
+        }
+      }
+    }
+  }
+}
