@@ -4,7 +4,7 @@
 .homepage-container {
   width: 100%;
   padding: 1rem 3rem;
-  min-height: 95vh;
+  min-height: calc(94vh - 6px);
 
   .main-info {
     display: flex;
