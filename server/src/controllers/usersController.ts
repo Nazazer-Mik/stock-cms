@@ -1,10 +1,12 @@
 import { NextFunction, Request, Response } from "express";
 import UserModel from "../models/user-model";
 import { IParams } from "../utils";
+import WhiteListModel from "../models/whitelist-model";
+
+const PAGE_SIZE = 10;
 
 export default class UsersController {
   static async get(req: Request, res: Response, next: NextFunction) {
-    const PAGE_SIZE = 10;
     const params = req.query as unknown as IParams;
 
     try {
@@ -21,6 +23,27 @@ export default class UsersController {
       const pagesTotal = Math.ceil((await UserModel.find()).length / PAGE_SIZE);
 
       return res.status(200).json({ users, options: { pagesTotal } });
+    } catch (e) {
+      next(e);
+    }
+  }
+
+  static async getWhitelist(req: Request, res: Response, next: NextFunction) {
+    const params = req.query as unknown as IParams;
+
+    try {
+      const emails = await WhiteListModel.find({
+        $or: [{ email: { $regex: params.search, $options: "i" } }],
+      })
+        .select("email addedBy dateAdded")
+        .sort({ email: "asc" })
+        .skip((params.page - 1) * PAGE_SIZE)
+        .limit(PAGE_SIZE);
+      const pagesTotal = Math.ceil(
+        (await WhiteListModel.find()).length / PAGE_SIZE
+      );
+
+      return res.status(200).json({ emails, options: { pagesTotal } });
     } catch (e) {
       next(e);
     }

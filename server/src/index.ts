@@ -20,7 +20,7 @@ mongoose
     const email = process.env.ADMIN_EMAIL;
     const record = await WhiteListModel.findOne({ email });
     if (!record) {
-      WhiteListModel.create({ email });
+      WhiteListModel.create({ email, addedBy: "System" });
     }
   });
 

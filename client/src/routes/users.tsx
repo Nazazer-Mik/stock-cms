@@ -9,6 +9,8 @@ import { useEffect, useState } from "react";
 import $api from "../http/axios-client";
 import { DEFAULT_TABLE_OPTIONS, getDateTime, ITableOptions } from "../utils";
 import { useDebounce } from "@uidotdev/usehooks";
+import DeleteForeverIcon from "@mui/icons-material/DeleteForever";
+import { StyledTooltip } from "../components/StyledTooltip";
 
 export const Route = createFileRoute("/users")({
   component: RouteComponent,
@@ -67,8 +69,8 @@ function RouteComponent() {
 
   const emailsTableHeader = [
     "Email address",
-    "Added By",
-    "Date Added",
+    "Added by",
+    "Date added",
     "Actions",
   ];
   const emailsArray = emailsData.emails.length
@@ -76,7 +78,11 @@ function RouteComponent() {
         e.email,
         e.addedBy,
         getDateTime(e.dateAdded),
-        <div>Bin</div>,
+        <div className="bin">
+          <StyledTooltip title="Delete" placement="right">
+            <DeleteForeverIcon />
+          </StyledTooltip>
+        </div>,
       ])
     : null;
 
@@ -99,12 +105,32 @@ function RouteComponent() {
             pagesTotal: usersDataRes.options.pagesTotal,
           },
         });
-        // const emails = (await $api.get("users")).data;
       } catch (e) {
         console.log(e);
       }
     })();
   }, [debouncedUserSearch, usersData.options.pageNumber]);
+
+  useEffect(() => {
+    (async () => {
+      const emailsDataRes = (
+        await $api.get("users/whitelist", {
+          params: {
+            search: emailsData.options.search,
+            page: emailsData.options.pageNumber,
+          },
+        })
+      ).data;
+
+      setEmailsData({
+        emails: emailsDataRes.emails,
+        options: {
+          ...emailsData.options,
+          pagesTotal: emailsDataRes.options.pagesTotal,
+        },
+      });
+    })();
+  }, [debouncedUserSearch, emailsData.options.pageNumber]);
 
   return (
     <div className="users-page-container">
