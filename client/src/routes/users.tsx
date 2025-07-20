@@ -87,8 +87,8 @@ function RouteComponent() {
     : null;
 
   useEffect(() => {
-    (async () => {
-      try {
+    try {
+      (async () => {
         const usersDataRes = (
           await $api.get("users", {
             params: {
@@ -105,32 +105,36 @@ function RouteComponent() {
             pagesTotal: usersDataRes.options.pagesTotal,
           },
         });
-      } catch (e) {
-        console.log(e);
-      }
-    })();
+      })();
+    } catch (e) {
+      console.log(e);
+    }
   }, [debouncedUserSearch, usersData.options.pageNumber]);
 
   useEffect(() => {
-    (async () => {
-      const emailsDataRes = (
-        await $api.get("users/whitelist", {
-          params: {
-            search: emailsData.options.search,
-            page: emailsData.options.pageNumber,
-          },
-        })
-      ).data;
+    try {
+      (async () => {
+        const emailsDataRes = (
+          await $api.get("users/whitelist", {
+            params: {
+              search: emailsData.options.search,
+              page: emailsData.options.pageNumber,
+            },
+          })
+        ).data;
 
-      setEmailsData({
-        emails: emailsDataRes.emails,
-        options: {
-          ...emailsData.options,
-          pagesTotal: emailsDataRes.options.pagesTotal,
-        },
-      });
-    })();
-  }, [debouncedUserSearch, emailsData.options.pageNumber]);
+        setEmailsData({
+          emails: emailsDataRes.emails,
+          options: {
+            ...emailsData.options,
+            pagesTotal: emailsDataRes.options.pagesTotal,
+          },
+        });
+      })();
+    } catch (e) {
+      console.log(e);
+    }
+  }, [debouncedEmailSearch, emailsData.options.pageNumber]);
 
   return (
     <div className="users-page-container">
