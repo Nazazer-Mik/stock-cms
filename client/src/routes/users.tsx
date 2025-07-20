@@ -7,6 +7,7 @@ import EmailIcon from "@mui/icons-material/Email";
 import { IUser } from "../models/IUser";
 import { useEffect, useState } from "react";
 import $api from "../http/axios-client";
+import { getDateTime } from "../utils";
 
 export const Route = createFileRoute("/users")({
   component: RouteComponent,
@@ -32,11 +33,17 @@ function RouteComponent() {
   const usersArray = users.map((u) => [
     u.name,
     u.email,
-    u.activated ? "Yes" : "No",
-    u.joined,
+    u.activated ? (
+      <p className="info-circle green">
+        <div>Yes</div>
+      </p>
+    ) : (
+      <p className="info-circle red">
+        <div>No</div>
+      </p>
+    ),
+    getDateTime(u.joined),
   ]);
-  console.log(users);
-  console.log(usersArray);
 
   // Whitelist email table data
   const [email, setEmail] = useState<IEmail[]>([]);

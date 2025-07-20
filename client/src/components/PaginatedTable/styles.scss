@@ -48,4 +48,24 @@
       }
     }
   }
+
+  .info-circle {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    div {
+      width: fit-content;
+      padding: 3px 12px;
+      border-radius: 50px;
+    }
+
+    &.green div {
+      background-color: colors.$positive-color-lighter;
+    }
+
+    &.red div {
+      background-color: colors.$error-color-lighter;
+    }
+  }
 }

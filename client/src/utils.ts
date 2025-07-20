@@ -29,3 +29,10 @@ export function lockComponent(
     }, timeout);
   });
 }
+
+export function getDateTime(timeStr: string) {
+  const date = new Date(timeStr);
+  const padNum = (num: number) => num.toString().padStart(2, "0");
+
+  return `${padNum(date.getDate())}.${padNum(date.getMonth())}.${date.getFullYear()}`;
+}

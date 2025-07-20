@@ -8,6 +8,7 @@ import TableCell from "@mui/material/TableCell";
 import TableBody from "@mui/material/TableBody";
 import Paper from "@mui/material/Paper";
 import "./styles.scss";
+import { ReactNode } from "react";
 
 const theme = createTheme({
   palette: {
@@ -28,7 +29,7 @@ const theme = createTheme({
 
 interface IPaginatedTableProps {
   headers: string[];
-  data: string[][];
+  data: (string | ReactNode)[][];
 }
 
 export default function PaginatedTable({
