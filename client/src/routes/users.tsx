@@ -11,6 +11,8 @@ import { DEFAULT_TABLE_OPTIONS, getDateTime, ITableOptions } from "../utils";
 import { useDebounce } from "@uidotdev/usehooks";
 import DeleteForeverIcon from "@mui/icons-material/DeleteForever";
 import { StyledTooltip } from "../components/StyledTooltip";
+import AddIcon from "@mui/icons-material/Add";
+import { StyledButton } from "../components/StyledButton";
 
 export const Route = createFileRoute("/users")({
   component: RouteComponent,
@@ -171,6 +173,11 @@ function RouteComponent() {
           })
         }
       >
+        <div className="button-panel">
+          <StyledButton variant="contained" startIcon={<AddIcon />}>
+            Add Email
+          </StyledButton>
+        </div>
         <PaginatedTable
           headers={emailsTableHeader}
           data={emailsArray}

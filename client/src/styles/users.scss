@@ -16,4 +16,22 @@
       filter: brightness(85%);
     }
   }
+
+  .button-panel {
+    width: 100%;
+
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding: 15px 25px;
+    padding-right: 0;
+
+    margin-top: -3vh;
+  }
+
+  .users-section-container:nth-child(1) {
+    .section-body {
+      margin-top: 2vh;
+    }
+  }
 }
