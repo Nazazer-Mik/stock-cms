@@ -9,6 +9,8 @@ interface IUsersBodySectionParams {
   icon: ReactNode;
   searchPlaceholder: string;
   children: ReactNode;
+  searchValue: string;
+  setSearchValue: (val: string) => void;
 }
 
 export default function UsersBodySection({
@@ -17,6 +19,8 @@ export default function UsersBodySection({
   icon,
   searchPlaceholder,
   children,
+  searchValue,
+  setSearchValue,
 }: IUsersBodySectionParams) {
   return (
     <div className="users-section-container">
@@ -30,7 +34,11 @@ export default function UsersBodySection({
         </div>
         <div className="search">
           <SearchIcon />
-          <LightSearch placeholder={searchPlaceholder} />
+          <LightSearch
+            placeholder={searchPlaceholder}
+            value={searchValue}
+            setValue={setSearchValue}
+          />
         </div>
       </div>
       <div className="section-body">{children}</div>

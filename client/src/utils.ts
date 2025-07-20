@@ -16,6 +16,12 @@ export interface MinItemRecord {
   quantity?: number;
 }
 
+export interface ITableOptions {
+  pagesTotal: number;
+  pageNumber: number;
+  search: string;
+}
+
 export function lockComponent(
   ref: RefObject<HTMLFormElement>,
   timeout: number = 2000

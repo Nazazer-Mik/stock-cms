@@ -7,7 +7,8 @@ import EmailIcon from "@mui/icons-material/Email";
 import { IUser } from "../models/IUser";
 import { useEffect, useState } from "react";
 import $api from "../http/axios-client";
-import { getDateTime } from "../utils";
+import { getDateTime, ITableOptions } from "../utils";
+import { useDebounce } from "@uidotdev/usehooks";
 
 export const Route = createFileRoute("/users")({
   component: RouteComponent,
@@ -23,27 +24,41 @@ interface IEmail {
 
 function RouteComponent() {
   // Users table data
-  const [users, setUsers] = useState<ITableUser[]>([]);
+  const [usersData, setUsersData] = useState<{
+    users: ITableUser[];
+    options: ITableOptions;
+  }>({
+    users: [],
+    options: {
+      pagesTotal: 1,
+      pageNumber: 1,
+      search: "",
+    },
+  });
+  const debouncedSearch = useDebounce(usersData.options.search, 300);
+
   const usersTableHeader = [
     "Full name",
     "Email address",
     "Account enabled",
     "Date joined",
   ];
-  const usersArray = users.map((u) => [
-    u.name,
-    u.email,
-    u.activated ? (
-      <p className="info-circle green">
-        <div>Yes</div>
-      </p>
-    ) : (
-      <p className="info-circle red">
-        <div>No</div>
-      </p>
-    ),
-    getDateTime(u.joined),
-  ]);
+  const usersArray = usersData.users.length
+    ? usersData.users.map((u) => [
+        u.name,
+        u.email,
+        u.activated ? (
+          <div className="info-circle green">
+            <p>Yes</p>
+          </div>
+        ) : (
+          <div className="info-circle red">
+            <p>No</p>
+          </div>
+        ),
+        getDateTime(u.joined),
+      ])
+    : null;
 
   // Whitelist email table data
   const [email, setEmail] = useState<IEmail[]>([]);
@@ -51,15 +66,28 @@ function RouteComponent() {
   useEffect(() => {
     (async () => {
       try {
-        const users = (await $api.get("users")).data;
+        const usersDataRes = (
+          await $api.get("users", {
+            params: {
+              search: usersData.options.search,
+              page: usersData.options.pageNumber,
+            },
+          })
+        ).data;
 
-        setUsers(users);
+        setUsersData({
+          users: usersDataRes.users,
+          options: {
+            ...usersData.options,
+            pagesTotal: usersDataRes.options.pagesTotal,
+          },
+        });
         // const emails = (await $api.get("users")).data;
       } catch (e) {
         console.log(e);
       }
     })();
-  }, []);
+  }, [debouncedSearch, usersData.options.pageNumber]);
 
   return (
     <div className="users-page-container">
@@ -68,8 +96,20 @@ function RouteComponent() {
         description="Control and update user account information"
         icon={<PeopleAltIcon />}
         searchPlaceholder="Search users..."
+        searchValue={usersData.options.search}
+        setSearchValue={(val: string) =>
+          setUsersData({
+            ...usersData,
+            options: { ...usersData.options, search: val },
+          })
+        }
       >
-        <PaginatedTable headers={usersTableHeader} data={usersArray} />
+        <PaginatedTable
+          headers={usersTableHeader}
+          data={usersArray}
+          pages={usersData.options.pagesTotal}
+          keyIndex={1}
+        />
       </UsersBodySection>
       {/* <UsersBodySection
         title="Email Whitelist"

@@ -29,12 +29,16 @@ const theme = createTheme({
 
 interface IPaginatedTableProps {
   headers: string[];
-  data: (string | ReactNode)[][];
+  data: (string | ReactNode)[][] | null;
+  pages: number;
+  keyIndex: number;
 }
 
 export default function PaginatedTable({
   headers,
   data,
+  pages,
+  keyIndex,
 }: IPaginatedTableProps) {
   return (
     <div className="paginated-table-container">
@@ -45,27 +49,36 @@ export default function PaginatedTable({
               <TableRow>
                 {headers.map((h, i) => {
                   const align = i === 0 ? "left" : "center";
-                  return <TableCell align={align}>{h}</TableCell>;
+                  return (
+                    <TableCell align={align} key={h}>
+                      {h}
+                    </TableCell>
+                  );
                 })}
               </TableRow>
             </TableHead>
             <TableBody>
-              {data.map((row) => (
-                <TableRow
-                  // key={row.name}
-                  sx={{ "&:last-child td, &:last-child th": { border: 0 } }}
-                >
-                  {row.map((field, i) => {
-                    const align = i === 0 ? "left" : "center";
+              {data &&
+                data.map((row) => (
+                  <TableRow
+                    sx={{ "&:last-child td, &:last-child th": { border: 0 } }}
+                    key={row[keyIndex]?.toString()}
+                  >
+                    {row.map((field, i) => {
+                      const align = i === 0 ? "left" : "center";
 
-                    return <TableCell align={align}>{field}</TableCell>;
-                  })}
-                </TableRow>
-              ))}
+                      return (
+                        <TableCell align={align} key={i.toString()}>
+                          {field}
+                        </TableCell>
+                      );
+                    })}
+                  </TableRow>
+                ))}
             </TableBody>
           </Table>
         </TableContainer>
-        <Pagination count={10} color="primary" />
+        <Pagination count={pages} color="primary" />
       </ThemeProvider>
     </div>
   );

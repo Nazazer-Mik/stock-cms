@@ -39,10 +39,25 @@ const theme = createTheme({
   },
 });
 
-export default function LightSearch({ placeholder }: { placeholder: string }) {
+interface ILightSearchProps {
+  placeholder: string;
+  value: string;
+  setValue: (val: string) => void;
+}
+
+export default function LightSearch({
+  placeholder,
+  value,
+  setValue,
+}: ILightSearchProps) {
   return (
     <ThemeProvider theme={theme}>
-      <TextField id="outlined-password-input" label={placeholder} />
+      <TextField
+        id="outlined-password-input"
+        label={placeholder}
+        value={value}
+        onChange={(e) => setValue(e.currentTarget.value)}
+      />
     </ThemeProvider>
   );
 }
