@@ -6,8 +6,6 @@ export default class UsersController {
   static async get(req: Request, res: Response, next: NextFunction) {
     const PAGE_SIZE = 10;
     const params = req.query as unknown as IParams;
-    console.log(params);
-    console.log("PARAMS");
 
     try {
       const users = await UserModel.find({

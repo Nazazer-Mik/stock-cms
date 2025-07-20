@@ -7,7 +7,7 @@ import EmailIcon from "@mui/icons-material/Email";
 import { IUser } from "../models/IUser";
 import { useEffect, useState } from "react";
 import $api from "../http/axios-client";
-import { getDateTime, ITableOptions } from "../utils";
+import { DEFAULT_TABLE_OPTIONS, getDateTime, ITableOptions } from "../utils";
 import { useDebounce } from "@uidotdev/usehooks";
 
 export const Route = createFileRoute("/users")({
@@ -20,6 +20,8 @@ interface ITableUser extends IUser {
 
 interface IEmail {
   email: string;
+  addedBy: string;
+  dateAdded: string;
 }
 
 function RouteComponent() {
@@ -29,13 +31,9 @@ function RouteComponent() {
     options: ITableOptions;
   }>({
     users: [],
-    options: {
-      pagesTotal: 1,
-      pageNumber: 1,
-      search: "",
-    },
+    options: { ...DEFAULT_TABLE_OPTIONS },
   });
-  const debouncedSearch = useDebounce(usersData.options.search, 300);
+  const debouncedUserSearch = useDebounce(usersData.options.search, 300);
 
   const usersTableHeader = [
     "Full name",
@@ -61,7 +59,26 @@ function RouteComponent() {
     : null;
 
   // Whitelist email table data
-  const [email, setEmail] = useState<IEmail[]>([]);
+  const [emailsData, setEmailsData] = useState<{
+    emails: IEmail[];
+    options: ITableOptions;
+  }>({ emails: [], options: { ...DEFAULT_TABLE_OPTIONS } });
+  const debouncedEmailSearch = useDebounce(emailsData.options.search, 300);
+
+  const emailsTableHeader = [
+    "Email address",
+    "Added By",
+    "Date Added",
+    "Actions",
+  ];
+  const emailsArray = emailsData.emails.length
+    ? emailsData.emails.map((e) => [
+        e.email,
+        e.addedBy,
+        getDateTime(e.dateAdded),
+        <div>Bin</div>,
+      ])
+    : null;
 
   useEffect(() => {
     (async () => {
@@ -87,7 +104,7 @@ function RouteComponent() {
         console.log(e);
       }
     })();
-  }, [debouncedSearch, usersData.options.pageNumber]);
+  }, [debouncedUserSearch, usersData.options.pageNumber]);
 
   return (
     <div className="users-page-container">
@@ -111,14 +128,26 @@ function RouteComponent() {
           keyIndex={1}
         />
       </UsersBodySection>
-      {/* <UsersBodySection
+      <UsersBodySection
         title="Email Whitelist"
         description="Manage email addresses allowed for registration"
         icon={<EmailIcon />}
         searchPlaceholder="Search emails..."
+        searchValue={emailsData.options.search}
+        setSearchValue={(val: string) =>
+          setEmailsData({
+            ...emailsData,
+            options: { ...emailsData.options, search: val },
+          })
+        }
       >
-        <PaginatedTable />
-      </UsersBodySection> */}
+        <PaginatedTable
+          headers={emailsTableHeader}
+          data={emailsArray}
+          pages={emailsData.options.pagesTotal}
+          keyIndex={0}
+        />
+      </UsersBodySection>
     </div>
   );
 }

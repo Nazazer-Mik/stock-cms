@@ -22,6 +22,12 @@ export interface ITableOptions {
   search: string;
 }
 
+export const DEFAULT_TABLE_OPTIONS = {
+  pagesTotal: 1,
+  pageNumber: 1,
+  search: "",
+};
+
 export function lockComponent(
   ref: RefObject<HTMLFormElement>,
   timeout: number = 2000
@@ -40,5 +46,5 @@ export function getDateTime(timeStr: string) {
   const date = new Date(timeStr);
   const padNum = (num: number) => num.toString().padStart(2, "0");
 
-  return `${padNum(date.getDate())}.${padNum(date.getMonth())}.${date.getFullYear()}`;
+  return `${padNum(date.getDate())}.${padNum(date.getMonth() + 1)}.${date.getFullYear()}`;
 }
