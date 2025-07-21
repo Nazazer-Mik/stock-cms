@@ -75,6 +75,8 @@ export default class UsersController {
     const { email } = req.body;
 
     try {
+      await WhiteListModel.deleteOne({ email });
+
       return res.send("OK");
     } catch (e) {
       next(e);

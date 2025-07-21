@@ -49,7 +49,7 @@ export default function WhitelistTable() {
         getDateTime(e.dateAdded),
         <div className="bin">
           <StyledTooltip title="Delete" placement="right">
-            <DeleteForeverIcon />
+            <DeleteForeverIcon onClick={() => deleteEmail(e.email)} />
           </StyledTooltip>
         </div>,
       ])
@@ -107,6 +107,19 @@ export default function WhitelistTable() {
       if (e instanceof ValidationError) {
         setErrorText(e.message);
       }
+    }
+  };
+
+  const deleteEmail = async (email: string) => {
+    try {
+      await $api.delete("users/whitelist", {
+        data: {
+          email,
+        },
+      });
+      await fetchData();
+    } catch (e) {
+      console.log(e);
     }
   };
 
