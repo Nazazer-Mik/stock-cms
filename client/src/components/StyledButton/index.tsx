@@ -6,8 +6,9 @@ import { ReactNode } from "react";
 
 interface IStyledButtonProps {
   variant: "text" | "outlined" | "contained";
-  startIcon: ReactNode;
+  startIcon?: ReactNode;
   children: any;
+  onClick: () => void;
 }
 
 const theme = createTheme({
@@ -33,6 +34,7 @@ export function StyledButton({
   variant,
   startIcon,
   children,
+  onClick,
 }: IStyledButtonProps) {
   return (
     <ThemeProvider theme={theme}>
@@ -40,6 +42,7 @@ export function StyledButton({
         variant={variant}
         startIcon={startIcon}
         sx={{ textTransform: "none" }}
+        onClick={onClick}
       >
         {children}
       </Button>
