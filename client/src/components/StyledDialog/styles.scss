@@ -1,0 +1,21 @@
+@use "../../styles/colors" as colors;
+
+.MuiDialogActions-root {
+  padding-left: 0;
+  padding-right: 0;
+
+  .MuiButton-root {
+    border-width: 1px;
+    border-color: colors.$menu-color;
+
+    color: colors.$menu-dark-color;
+    font-weight: 500;
+
+    transition: all 0.15s ease;
+
+    &:hover {
+      color: white;
+      background-color: colors.$menu-dark-color;
+    }
+  }
+}

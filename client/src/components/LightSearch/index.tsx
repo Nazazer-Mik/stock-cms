@@ -53,7 +53,7 @@ export default function LightSearch({
   return (
     <ThemeProvider theme={theme}>
       <TextField
-        id="outlined-password-input"
+        // id="outlined-password-input"
         label={placeholder}
         value={value}
         onChange={(e) => setValue(e.currentTarget.value)}

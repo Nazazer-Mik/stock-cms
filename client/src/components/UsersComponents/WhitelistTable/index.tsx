@@ -132,20 +132,22 @@ export default function WhitelistTable() {
           <form>
             <TextField
               autoFocus
-              required
               margin="dense"
-              id="name"
+              id="whitelist-email"
               name="email"
               label="Email Address"
-              type="email"
+              type="text"
               fullWidth
               variant="standard"
             />
             <DialogActions>
-              <StyledButton onClick={() => setDialogOpen(false)} variant="text">
+              <StyledButton
+                onClick={() => setDialogOpen(false)}
+                variant="outlined"
+              >
                 Cancel
               </StyledButton>
-              <StyledButton onClick={addEmail} variant="text">
+              <StyledButton onClick={addEmail} variant="outlined">
                 Submit
               </StyledButton>
             </DialogActions>

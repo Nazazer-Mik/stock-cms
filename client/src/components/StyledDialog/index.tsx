@@ -2,6 +2,7 @@ import Dialog from "@mui/material/Dialog";
 import DialogTitle from "@mui/material/DialogTitle";
 import { createTheme, ThemeProvider } from "@mui/material/styles";
 import { ReactNode } from "@tanstack/react-router";
+import "./styles.scss";
 
 interface IStyledDialogProps {
   title: string;
@@ -37,6 +38,36 @@ const theme = createTheme({
       styleOverrides: {
         root: {
           fontFamily: "Inter, sans-serif",
+          color: "#435058",
+        },
+      },
+    },
+    MuiTextField: {
+      styleOverrides: {
+        root: {
+          input: {
+            fontFamily: "Inter, sans-serif",
+          },
+        },
+      },
+    },
+    MuiInput: {
+      styleOverrides: {
+        underline: {
+          "&:after": {
+            borderBottomColor: "#0ac2dc",
+          },
+        },
+      },
+    },
+    MuiInputLabel: {
+      styleOverrides: {
+        root: {
+          fontFamily: "Inter, sans-serif",
+
+          "&.Mui-focused": {
+            color: "#0ac2dc",
+          },
         },
       },
     },
