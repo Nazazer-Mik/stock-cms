@@ -2,6 +2,7 @@ import { NextFunction, Request, Response } from "express";
 import UserModel from "../models/user-model";
 import { IParams } from "../utils";
 import WhiteListModel from "../models/whitelist-model";
+import { AuthRequest } from "../middlewares/auth-middleware";
 
 const PAGE_SIZE = 10;
 
@@ -44,6 +45,37 @@ export default class UsersController {
       );
 
       return res.status(200).json({ emails, options: { pagesTotal } });
+    } catch (e) {
+      next(e);
+    }
+  }
+
+  static async addWhitelist(
+    req: AuthRequest,
+    res: Response,
+    next: NextFunction
+  ) {
+    const { email } = req.body;
+    const user = req.user;
+
+    try {
+      await WhiteListModel.create({ email, addedBy: user?.name });
+
+      return res.send("OK");
+    } catch (e) {
+      next(e);
+    }
+  }
+
+  static async deleteWhitelist(
+    req: Request,
+    res: Response,
+    next: NextFunction
+  ) {
+    const { email } = req.body;
+
+    try {
+      return res.send("OK");
     } catch (e) {
       next(e);
     }

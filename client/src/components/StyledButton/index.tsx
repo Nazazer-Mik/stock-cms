@@ -1,4 +1,4 @@
-import Button from "@mui/material/Button";
+import Button, { ButtonTypeMap } from "@mui/material/Button";
 import { PopperPlacementType } from "@mui/material/Popper";
 import Tooltip from "@mui/material/Tooltip";
 import { createTheme, ThemeProvider } from "@mui/material/styles";
@@ -8,7 +8,8 @@ interface IStyledButtonProps {
   variant: "text" | "outlined" | "contained";
   startIcon?: ReactNode;
   children: any;
-  onClick: () => void;
+  onClick?: () => void;
+  type?: "button" | "submit" | "reset" | undefined;
 }
 
 const theme = createTheme({
@@ -35,6 +36,7 @@ export function StyledButton({
   startIcon,
   children,
   onClick,
+  type = "button",
 }: IStyledButtonProps) {
   return (
     <ThemeProvider theme={theme}>
@@ -43,6 +45,7 @@ export function StyledButton({
         startIcon={startIcon}
         sx={{ textTransform: "none" }}
         onClick={onClick}
+        type={type}
       >
         {children}
       </Button>

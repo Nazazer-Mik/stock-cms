@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { FormEvent, useEffect, useState } from "react";
 import PaginatedTable from "../../PaginatedTable";
 import { StyledButton } from "../../StyledButton";
 import UsersBodySection from "../UserBodySection";
@@ -20,6 +20,8 @@ import DialogContent from "@mui/material/DialogContent";
 import DialogActions from "@mui/material/DialogActions";
 import DialogContentText from "@mui/material/DialogContentText";
 import TextField from "@mui/material/TextField";
+import CredentialsValidator from "../../../services/cred-val-service";
+import { ValidationError } from "yup";
 
 interface IEmail {
   email: string;
@@ -53,39 +55,58 @@ export default function WhitelistTable() {
       ])
     : null;
 
-  useEffect(() => {
+  const fetchData = async () => {
     try {
-      (async () => {
-        const emailsDataRes = (
-          await $api.get("users/whitelist", {
-            params: {
-              search: emailsData.options.search,
-              page: emailsData.options.pageNumber,
-            },
-          })
-        ).data;
-
-        setEmailsData({
-          emails: emailsDataRes.emails,
-          options: {
-            ...emailsData.options,
-            pagesTotal: emailsDataRes.options.pagesTotal,
+      const emailsDataRes = (
+        await $api.get("users/whitelist", {
+          params: {
+            search: emailsData.options.search,
+            page: emailsData.options.pageNumber,
           },
-        });
-      })();
+        })
+      ).data;
+
+      setEmailsData({
+        emails: emailsDataRes.emails,
+        options: {
+          ...emailsData.options,
+          pagesTotal: emailsDataRes.options.pagesTotal,
+        },
+      });
     } catch (e) {
       console.log(e);
     }
+  };
+
+  useEffect(() => {
+    fetchData();
   }, [debouncedEmailSearch, emailsData.options.pageNumber]);
 
   // Dialog setup
   const [dialogOpen, setDialogOpen] = useState(false);
+  const [errorText, setErrorText] = useState("");
 
-  const addEmail = async () => {
+  const addEmail = async (e: FormEvent<HTMLFormElement>) => {
     try {
-      //
+      e.preventDefault();
+
+      const formData = new FormData(e.currentTarget);
+      const email = formData.get("email") as string;
+
+      // Validate email syntax
+      CredentialsValidator.validateEmail(email);
+
+      await $api.post("users/whitelist", {
+        email,
+      });
+      await fetchData();
+
+      setErrorText("");
+      setDialogOpen(false);
     } catch (e) {
-      console.log(e);
+      if (e instanceof ValidationError) {
+        setErrorText(e.message);
+      }
     }
   };
 
@@ -129,7 +150,7 @@ export default function WhitelistTable() {
           <DialogContentText>
             Please enter the email address you would like to add here:
           </DialogContentText>
-          <form>
+          <form onSubmit={addEmail}>
             <TextField
               autoFocus
               margin="dense"
@@ -140,6 +161,7 @@ export default function WhitelistTable() {
               fullWidth
               variant="standard"
             />
+            <p className="error">{errorText}</p>
             <DialogActions>
               <StyledButton
                 onClick={() => setDialogOpen(false)}
@@ -147,7 +169,7 @@ export default function WhitelistTable() {
               >
                 Cancel
               </StyledButton>
-              <StyledButton onClick={addEmail} variant="outlined">
+              <StyledButton type="submit" variant="outlined">
                 Submit
               </StyledButton>
             </DialogActions>

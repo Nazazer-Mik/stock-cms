@@ -34,6 +34,10 @@ class CredentialsValidator {
       "Password must contain at least 1 special character."
     );
 
+  static validateEmail(email: string) {
+    this.#email.validateSync(email);
+  }
+
   static validateLogin(data: TLoginInputs) {
     const login = yup.object({
       password: this.#password,
