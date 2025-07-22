@@ -69,6 +69,10 @@ class UserService {
     const tokens = await TokenService.generateTokens(user);
     await TokenService.saveToken(candidate._id, tokens.refreshToken);
 
+    // Update last login field
+    candidate.lastLogin = new Date();
+    await candidate.save();
+
     return {
       ...tokens,
       user,

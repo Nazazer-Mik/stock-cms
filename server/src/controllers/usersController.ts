@@ -17,7 +17,7 @@ export default class UsersController {
           { email: { $regex: params.search, $options: "i" } },
         ],
       })
-        .select("name email joined activated")
+        .select("name email joined activated lastLogin")
         .sort({ name: "asc" })
         .skip((params.page - 1) * PAGE_SIZE)
         .limit(PAGE_SIZE);

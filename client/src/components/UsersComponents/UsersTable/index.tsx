@@ -13,6 +13,7 @@ import PeopleAltIcon from "@mui/icons-material/PeopleAlt";
 
 interface ITableUser extends IUser {
   activated: boolean;
+  lastLogin: Date;
 }
 
 export default function UsersTable() {
@@ -29,6 +30,7 @@ export default function UsersTable() {
     "Full name",
     "Email address",
     "Account enabled",
+    "Last login",
     "Date joined",
   ];
   const usersArray = usersData.users.length
@@ -44,6 +46,7 @@ export default function UsersTable() {
             <p>No</p>
           </div>
         ),
+        getDateTime(u.lastLogin),
         getDateTime(u.joined),
       ])
     : null;

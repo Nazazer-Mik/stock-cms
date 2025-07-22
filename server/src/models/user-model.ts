@@ -6,6 +6,7 @@ const UserSchema = new Schema({
   password: { type: String, requried: true },
   activated: { type: Boolean, default: true },
   joined: { type: Date, default: Date.now },
+  lastLogin: { type: Date, default: Date.now },
 });
 
 const UserModel = model("User", UserSchema);

@@ -45,7 +45,9 @@ function RootComponent() {
     <ModalWindowProvider>
       <PopupWindowProvider>
         {!headerExceptions.includes(location) && <Header />}
-        <Outlet />
+        <div className="page-container">
+          <Outlet />
+        </div>
         <ModalWindow />
         <PopupWindow />
         {/* <TanStackRouterDevtools position="bottom-right" /> */}
