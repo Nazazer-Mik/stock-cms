@@ -22,6 +22,7 @@ import DialogContentText from "@mui/material/DialogContentText";
 import TextField from "@mui/material/TextField";
 import CredentialsValidator from "../../../services/cred-val-service";
 import { ValidationError } from "yup";
+import AlertDialog from "../../AlertDialog";
 
 interface IEmail {
   email: string;
@@ -49,7 +50,7 @@ export default function WhitelistTable() {
         getDateTime(e.dateAdded),
         <div className="bin">
           <StyledTooltip title="Delete" placement="right">
-            <DeleteForeverIcon onClick={() => deleteEmail(e.email)} />
+            <DeleteForeverIcon onClick={() => openRemDialog(e.email)} />
           </StyledTooltip>
         </div>,
       ])
@@ -82,7 +83,36 @@ export default function WhitelistTable() {
     fetchData();
   }, [debouncedEmailSearch, emailsData.options.pageNumber]);
 
-  // Dialog setup
+  // Remove Email dialog setup
+  const [remDialogOpen, setRemDialogOpen] = useState(false);
+  const [emailToDelete, setEmailToDelete] = useState("");
+
+  const openRemDialog = (email: string) => {
+    setEmailToDelete(email);
+    setRemDialogOpen(true);
+  };
+
+  const closeRemDialog = () => {
+    setRemDialogOpen(false);
+    setEmailToDelete("");
+  };
+
+  const deleteEmail = async () => {
+    try {
+      await $api.delete("users/whitelist", {
+        data: {
+          email: emailToDelete,
+        },
+      });
+      await fetchData();
+
+      closeRemDialog();
+    } catch (e) {
+      console.log(e);
+    }
+  };
+
+  // Add Email dialog setup
   const [dialogOpen, setDialogOpen] = useState(false);
   const [errorText, setErrorText] = useState("");
 
@@ -107,19 +137,6 @@ export default function WhitelistTable() {
       if (e instanceof ValidationError) {
         setErrorText(e.message);
       }
-    }
-  };
-
-  const deleteEmail = async (email: string) => {
-    try {
-      await $api.delete("users/whitelist", {
-        data: {
-          email,
-        },
-      });
-      await fetchData();
-    } catch (e) {
-      console.log(e);
     }
   };
 
@@ -189,6 +206,12 @@ export default function WhitelistTable() {
           </form>
         </DialogContent>
       </StyledDialog>
+      <AlertDialog
+        title="Are you sure you want to delete this email from whitelist?"
+        open={remDialogOpen}
+        onClose={() => setRemDialogOpen(false)}
+        onSubmit={deleteEmail}
+      />
     </>
   );
 }
