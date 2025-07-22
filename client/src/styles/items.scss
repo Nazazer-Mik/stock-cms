@@ -1,5 +1,7 @@
 @use "./colors" as colors;
 
 .items-page-container {
-  //
+  & > * {
+    max-width: 1920px;
+  }
 }
