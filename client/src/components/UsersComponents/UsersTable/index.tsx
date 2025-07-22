@@ -13,7 +13,7 @@ import PeopleAltIcon from "@mui/icons-material/PeopleAlt";
 
 interface ITableUser extends IUser {
   activated: boolean;
-  lastLogin: Date;
+  lastLogin: string;
 }
 
 export default function UsersTable() {
