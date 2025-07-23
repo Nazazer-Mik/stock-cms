@@ -7,14 +7,10 @@ import {
   getDateTime,
   ITableOptions,
 } from "../../../utils";
-import { StyledTooltip } from "../../StyledTooltip";
 import $api from "../../../http/axios-client";
 import { useDebounce } from "@uidotdev/usehooks";
 import EmailIcon from "@mui/icons-material/Email";
 import AddIcon from "@mui/icons-material/Add";
-import DeleteForeverIcon from "@mui/icons-material/DeleteForever";
-import Dialog from "@mui/material/Dialog";
-import DialogTitle from "@mui/material/DialogTitle";
 import StyledDialog from "../../StyledDialog";
 import DialogContent from "@mui/material/DialogContent";
 import DialogActions from "@mui/material/DialogActions";
@@ -23,6 +19,7 @@ import TextField from "@mui/material/TextField";
 import CredentialsValidator from "../../../services/cred-val-service";
 import { ValidationError } from "yup";
 import AlertDialog from "../../AlertDialog";
+import Bin from "../../Bin";
 
 interface IEmail {
   email: string;
@@ -48,11 +45,7 @@ export default function WhitelistTable() {
         e.email,
         e.addedBy,
         getDateTime(e.dateAdded),
-        <div className="bin">
-          <StyledTooltip title="Delete" placement="right">
-            <DeleteForeverIcon onClick={() => openRemDialog(e.email)} />
-          </StyledTooltip>
-        </div>,
+        <Bin deleteFunction={() => openRemDialog(e.email)} />,
       ])
     : null;
 
@@ -121,7 +114,7 @@ export default function WhitelistTable() {
       e.preventDefault();
 
       const formData = new FormData(e.currentTarget);
-      const email = formData.get("email") as string;
+      const email = (formData.get("email") as string).trim();
 
       // Validate email syntax
       CredentialsValidator.validateEmail(email);

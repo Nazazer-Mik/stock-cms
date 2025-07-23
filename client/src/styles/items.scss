@@ -25,8 +25,14 @@
   }
 
   .item-actions {
-    .bin svg {
-      color: colors.$error-color;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    gap: 25px;
+
+    .edit svg {
+      color: colors.$contrast-dark-color;
       cursor: pointer;
       width: 25px;
       height: 25px;
@@ -34,6 +40,24 @@
 
       &:hover {
         filter: brightness(85%);
+      }
+    }
+  }
+
+  .item-icon {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+
+    div {
+      margin-right: 15px;
+      border-radius: 50px;
+      background-color: #e0f0e5;
+
+      svg {
+        width: 40px;
+        height: 40px;
+        padding: 5px;
       }
     }
   }
@@ -61,4 +85,6 @@
 .dialog-label {
   font-family: "Poppins", sans-serif;
   font-weight: 500;
+  margin-bottom: 3px;
+  display: inline-block;
 }

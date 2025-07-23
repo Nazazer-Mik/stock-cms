@@ -15,8 +15,9 @@ import InputAdornment from "@mui/material/InputAdornment";
 import { useDebounce } from "@uidotdev/usehooks";
 import PaginatedTable from "../components/PaginatedTable";
 import { StyledTooltip } from "../components/StyledTooltip";
-import DeleteForeverIcon from "@mui/icons-material/DeleteForever";
 import AlertDialog from "../components/AlertDialog";
+import BorderColorIcon from "@mui/icons-material/BorderColor";
+import Bin from "../components/Bin";
 
 export const Route = createFileRoute("/items")({
   component: RouteComponent,
@@ -27,6 +28,17 @@ interface IItem {
   name: string;
   minimum: number;
   price: number;
+}
+
+function generateItemIcon(itemName: string) {
+  return (
+    <div className="item-icon">
+      <div>
+        <Inventory2Icon />
+      </div>
+      {itemName}
+    </div>
+  );
 }
 
 function RouteComponent() {
@@ -94,38 +106,16 @@ function RouteComponent() {
 
   const itemsArray = items.length
     ? items.map((i) => [
-        <div
-          style={{
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "flex-start",
-          }}
-        >
-          <div
-            style={{
-              marginRight: "15px",
-              borderRadius: "50px",
-              backgroundColor: "#e0f0e5",
-            }}
-          >
-            <Inventory2Icon
-              style={{
-                width: "40px",
-                height: "40px",
-                padding: "5px",
-              }}
-            />
-          </div>
-          {i.name}
-        </div>,
+        generateItemIcon(i.name),
         i.minimum,
         i.price,
         <div className="item-actions">
-          <div className="bin">
-            <StyledTooltip title="Delete" placement="right">
-              <DeleteForeverIcon onClick={() => openRemDialog(i._id)} />
+          <div className="edit">
+            <StyledTooltip title="Edit" placement="top">
+              <BorderColorIcon />
             </StyledTooltip>
           </div>
+          <Bin deleteFunction={() => openRemDialog(i._id)} />
         </div>,
       ])
     : null;
@@ -142,9 +132,10 @@ function RouteComponent() {
       });
 
       const item = itemData as IItem;
+      const itemTrimmed = { ...item, name: item.name.trim() };
 
       await $api.post("items", {
-        item,
+        item: itemTrimmed,
       });
       await fetchData();
 
@@ -210,7 +201,7 @@ function RouteComponent() {
             />
             <div className="stock-item-numbers">
               <div>
-                <label htmlFor="item-min" className="dialog-label">
+                <label htmlFor="item-minimum" className="dialog-label">
                   Minimum Stock
                 </label>
                 <TextField
