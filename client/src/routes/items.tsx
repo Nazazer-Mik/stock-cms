@@ -8,13 +8,12 @@ import { StyledButton } from "../components/StyledButton";
 import AddIcon from "@mui/icons-material/Add";
 import StyledDialog from "../components/StyledDialog";
 import DialogContent from "@mui/material/DialogContent";
-import DialogContentText from "@mui/material/DialogContentText";
 import DialogActions from "@mui/material/DialogActions";
 import TextField from "@mui/material/TextField";
 import $api from "../http/axios-client";
-import { ValidationError } from "yup";
 import InputAdornment from "@mui/material/InputAdornment";
 import { useDebounce } from "@uidotdev/usehooks";
+import PaginatedTable from "../components/PaginatedTable";
 
 export const Route = createFileRoute("/items")({
   component: RouteComponent,
@@ -22,12 +21,12 @@ export const Route = createFileRoute("/items")({
 
 interface IItem {
   name: string;
-  current: number;
   minimum: number;
   price: number;
 }
 
 function RouteComponent() {
+  const [items, setItems] = useState<IItem[]>([]);
   const [options, setOptions] = useState<ITableOptions>({
     pageNumber: 1,
     pagesTotal: 1,
@@ -39,21 +38,16 @@ function RouteComponent() {
     try {
       (async () => {
         const usersDataRes = (
-          await $api.get("users", {
+          await $api.get("items", {
             params: {
-              search: usersData.options.search,
-              page: usersData.options.pageNumber,
+              search: options.search,
+              page: options.pageNumber,
             },
           })
         ).data;
 
-        setUsersData({
-          users: usersDataRes.users,
-          options: {
-            ...usersData.options,
-            pagesTotal: usersDataRes.options.pagesTotal,
-          },
-        });
+        setItems(usersDataRes.items);
+        setOptions({ ...options, pagesTotal: usersDataRes.options.pagesTotal });
       })();
     } catch (e) {
       console.log(e);
@@ -68,14 +62,11 @@ function RouteComponent() {
   const [dialogOpen, setDialogOpen] = useState(false);
 
   // Table setup
-  const headers = [
-    "Item name",
-    "Current stock",
-    "Minimum stock",
-    "Price",
-    "Status",
-    "Actions",
-  ];
+  const headers = ["Item name", "Minimum stock", "Price", "Actions"];
+
+  const itemsArray = items.length
+    ? items.map((i) => [i.name, i.minimum, i.price, "Bin"])
+    : null;
 
   const addItem = async (e: FormEvent<HTMLFormElement>) => {
     try {
@@ -93,7 +84,7 @@ function RouteComponent() {
       await $api.post("items", {
         item,
       });
-      // await fetchData();
+      await fetchData();
 
       setDialogOpen(false);
     } catch (e) {
@@ -120,6 +111,19 @@ function RouteComponent() {
             Add Item
           </StyledButton>
         </div>
+        <PaginatedTable
+          headers={headers}
+          data={itemsArray}
+          pages={options.pagesTotal}
+          keyIndex={0}
+          page={options.pageNumber}
+          setPage={(v) =>
+            setOptions({
+              ...options,
+              pageNumber: v,
+            })
+          }
+        />
       </BodySection>
       <StyledDialog
         title="Add new item to the list"
@@ -144,31 +148,10 @@ function RouteComponent() {
             />
             <div className="stock-item-numbers">
               <div>
-                <label htmlFor="item-curr" className="dialog-label">
-                  Current Stock
-                </label>
-                <TextField
-                  autoFocus
-                  margin="none"
-                  id="item-current"
-                  name="item-current"
-                  type="number"
-                  variant="outlined"
-                  defaultValue={0}
-                  slotProps={{
-                    htmlInput: {
-                      min: 0,
-                    },
-                  }}
-                />
-              </div>
-
-              <div>
                 <label htmlFor="item-min" className="dialog-label">
                   Minimum Stock
                 </label>
                 <TextField
-                  autoFocus
                   margin="none"
                   id="item-minimum"
                   name="item-minimum"
@@ -182,30 +165,30 @@ function RouteComponent() {
                   }}
                 />
               </div>
+              <div>
+                <label htmlFor="item-price" className="dialog-label">
+                  Price
+                </label>
+                <TextField
+                  margin="none"
+                  id="item-price"
+                  name="item-price"
+                  type="number"
+                  variant="outlined"
+                  defaultValue={0}
+                  slotProps={{
+                    input: {
+                      startAdornment: (
+                        <InputAdornment position="start">£</InputAdornment>
+                      ),
+                    },
+                    htmlInput: {
+                      min: 0,
+                    },
+                  }}
+                />
+              </div>
             </div>
-            <label htmlFor="item-price" className="dialog-label">
-              Price
-            </label>
-            <TextField
-              autoFocus
-              margin="none"
-              id="item-price"
-              name="item-price"
-              type="number"
-              fullWidth
-              variant="outlined"
-              defaultValue={0}
-              slotProps={{
-                input: {
-                  startAdornment: (
-                    <InputAdornment position="start">£</InputAdornment>
-                  ),
-                },
-                htmlInput: {
-                  min: 0,
-                },
-              }}
-            />
             <DialogActions style={{ marginTop: "15px" }}>
               <StyledButton
                 onClick={() => setDialogOpen(false)}

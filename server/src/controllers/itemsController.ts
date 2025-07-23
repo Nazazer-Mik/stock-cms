@@ -22,7 +22,7 @@ export default class ItemsController {
 
     try {
       const items = await ItemModel.find({
-        $or: [{ email: { $regex: params.search, $options: "i" } }],
+        $or: [{ name: { $regex: params.search, $options: "i" } }],
       })
         .select("name current minimum price")
         .sort({ name: "asc" })
