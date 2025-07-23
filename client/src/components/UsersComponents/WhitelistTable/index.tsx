@@ -1,7 +1,7 @@
 import { FormEvent, useEffect, useState } from "react";
 import PaginatedTable from "../../PaginatedTable";
 import { StyledButton } from "../../StyledButton";
-import UsersBodySection from "../UserBodySection";
+import BodySection from "../../BodySection";
 import {
   DEFAULT_TABLE_OPTIONS,
   getDateTime,
@@ -142,7 +142,7 @@ export default function WhitelistTable() {
 
   return (
     <>
-      <UsersBodySection
+      <BodySection
         title="Email Whitelist"
         description="Manage email addresses allowed for registration"
         icon={<EmailIcon />}
@@ -177,7 +177,7 @@ export default function WhitelistTable() {
             })
           }
         />
-      </UsersBodySection>
+      </BodySection>
       <StyledDialog
         title="Add email address to whitelist"
         open={dialogOpen}

@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import UsersBodySection from "../UserBodySection";
+import BodySection from "../../BodySection";
 import $api from "../../../http/axios-client";
 import {
   DEFAULT_TABLE_OPTIONS,
@@ -10,6 +10,7 @@ import { useDebounce } from "@uidotdev/usehooks";
 import { IUser } from "../../../models/IUser";
 import PaginatedTable from "../../PaginatedTable";
 import PeopleAltIcon from "@mui/icons-material/PeopleAlt";
+import AccountCircleIcon from "@mui/icons-material/AccountCircle";
 
 interface ITableUser extends IUser {
   activated: boolean;
@@ -35,7 +36,18 @@ export default function UsersTable() {
   ];
   const usersArray = usersData.users.length
     ? usersData.users.map((u) => [
-        u.name,
+        <div
+          style={{
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "flex-start",
+          }}
+        >
+          <AccountCircleIcon
+            style={{ width: "35px", height: "35px", marginRight: "15px" }}
+          />
+          {u.name}
+        </div>,
         u.email,
         u.activated ? (
           <div className="info-circle green">
@@ -77,7 +89,7 @@ export default function UsersTable() {
   }, [debouncedUserSearch, usersData.options.pageNumber]);
 
   return (
-    <UsersBodySection
+    <BodySection
       title="User Management"
       description="Control and update user account information"
       icon={<PeopleAltIcon />}
@@ -103,6 +115,6 @@ export default function UsersTable() {
           })
         }
       />
-    </UsersBodySection>
+    </BodySection>
   );
 }

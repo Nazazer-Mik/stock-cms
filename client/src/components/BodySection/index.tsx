@@ -1,9 +1,9 @@
 import { ReactNode } from "react";
 import "./styles.scss";
-import LightSearch from "../../LightSearch";
+import LightSearch from "../LightSearch";
 import SearchIcon from "@mui/icons-material/Search";
 
-interface IUsersBodySectionParams {
+interface IBodySectionParams {
   title: string;
   description: string;
   icon: ReactNode;
@@ -13,7 +13,7 @@ interface IUsersBodySectionParams {
   setSearchValue: (val: string) => void;
 }
 
-export default function UsersBodySection({
+export default function BodySection({
   title,
   description,
   icon,
@@ -21,7 +21,7 @@ export default function UsersBodySection({
   children,
   searchValue,
   setSearchValue,
-}: IUsersBodySectionParams) {
+}: IBodySectionParams) {
   return (
     <div className="users-section-container">
       <div className="section-header">

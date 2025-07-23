@@ -1,6 +1,13 @@
 @use "./colors" as colors;
 
 .items-page-container {
+  padding: 40px 50px;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+
   & > * {
     max-width: 1920px;
   }
