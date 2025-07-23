@@ -51,6 +51,15 @@ const theme = createTheme({
         },
       },
     },
+    MuiOutlinedInput: {
+      styleOverrides: {
+        root: {
+          "&.Mui-focused .MuiOutlinedInput-notchedOutline": {
+            borderColor: "#0ac2dc",
+          },
+        },
+      },
+    },
     MuiInput: {
       styleOverrides: {
         underline: {

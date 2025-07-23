@@ -11,4 +11,40 @@
   & > * {
     max-width: 1920px;
   }
+
+  .button-panel {
+    width: 100%;
+
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding: 15px 25px;
+    padding-right: 0;
+
+    margin-top: -3vh;
+  }
+}
+
+.stock-item-numbers {
+  width: 100%;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-direction: row;
+  gap: 10px;
+
+  & > div {
+    margin-top: 15px;
+    margin-bottom: 15px;
+  }
+
+  & > div > div {
+    width: 100%;
+  }
+}
+
+.dialog-label {
+  font-family: "Poppins", sans-serif;
+  font-weight: 500;
 }
