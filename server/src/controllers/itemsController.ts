@@ -35,4 +35,16 @@ export default class ItemsController {
       next(e);
     }
   }
+
+  static async deleteOne(req: Request, res: Response, next: NextFunction) {
+    const { id } = req.body;
+
+    try {
+      await ItemModel.deleteOne({ _id: id });
+
+      return res.send("OK");
+    } catch (e) {
+      next(e);
+    }
+  }
 }

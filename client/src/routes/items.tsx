@@ -16,6 +16,7 @@ import { useDebounce } from "@uidotdev/usehooks";
 import PaginatedTable from "../components/PaginatedTable";
 import { StyledTooltip } from "../components/StyledTooltip";
 import DeleteForeverIcon from "@mui/icons-material/DeleteForever";
+import AlertDialog from "../components/AlertDialog";
 
 export const Route = createFileRoute("/items")({
   component: RouteComponent,
@@ -64,6 +65,30 @@ function RouteComponent() {
   // Dialog setup
   const [dialogOpen, setDialogOpen] = useState(false);
 
+  // Alert dialog setup
+  const [idToDelete, setIdToDelete] = useState("");
+  const [remDialogOpen, setRemDialogOpen] = useState(false);
+
+  const openRemDialog = (id: any) => {
+    setRemDialogOpen(true);
+    setIdToDelete(id);
+  };
+
+  const deleteItem = async () => {
+    try {
+      await $api.delete("items", {
+        data: {
+          id: idToDelete,
+        },
+      });
+      await fetchData();
+      setRemDialogOpen(false);
+      setIdToDelete("");
+    } catch (e) {
+      console.log(e);
+    }
+  };
+
   // Table setup
   const headers = ["Item name", "Minimum stock", "Price", "Actions"];
 
@@ -75,7 +100,7 @@ function RouteComponent() {
         <div className="item-actions">
           <div className="bin">
             <StyledTooltip title="Delete" placement="right">
-              {/* <DeleteForeverIcon onClick={() => openRemDialog(i._id)} /> */}
+              <DeleteForeverIcon onClick={() => openRemDialog(i._id)} />
             </StyledTooltip>
           </div>
         </div>,
@@ -217,6 +242,12 @@ function RouteComponent() {
           </form>
         </DialogContent>
       </StyledDialog>
+      <AlertDialog
+        title="Are you sure you want to delete this item?"
+        open={remDialogOpen}
+        onClose={() => setRemDialogOpen(false)}
+        onSubmit={deleteItem}
+      />
     </div>
   );
 }

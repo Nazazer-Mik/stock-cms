@@ -23,6 +23,20 @@
 
     margin-top: -3vh;
   }
+
+  .item-actions {
+    .bin svg {
+      color: colors.$error-color;
+      cursor: pointer;
+      width: 25px;
+      height: 25px;
+      transition: filter 0.1s ease;
+
+      &:hover {
+        filter: brightness(85%);
+      }
+    }
+  }
 }
 
 .stock-item-numbers {

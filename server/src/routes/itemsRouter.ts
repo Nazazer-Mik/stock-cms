@@ -5,6 +5,6 @@ const router = Router();
 
 router.get("/", ItemsController.getAll);
 router.post("/", ItemsController.addOne);
-router.delete("/", () => {});
+router.delete("/", ItemsController.deleteOne);
 
 export default router;
