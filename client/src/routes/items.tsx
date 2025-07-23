@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import "../styles/items.scss";
 import BodySection from "../components/BodySection";
 import InventoryIcon from "@mui/icons-material/Inventory";
-import { useState } from "react";
+import { FormEvent, useState } from "react";
 import { ITableOptions } from "../utils";
 import { StyledButton } from "../components/StyledButton";
 import AddIcon from "@mui/icons-material/Add";
@@ -11,10 +11,20 @@ import DialogContent from "@mui/material/DialogContent";
 import DialogContentText from "@mui/material/DialogContentText";
 import DialogActions from "@mui/material/DialogActions";
 import TextField from "@mui/material/TextField";
+import $api from "../http/axios-client";
+import { ValidationError } from "yup";
+import InputAdornment from "@mui/material/InputAdornment";
 
 export const Route = createFileRoute("/items")({
   component: RouteComponent,
 });
+
+interface IItem {
+  name: string;
+  curr: number;
+  min: number;
+  price: number;
+}
 
 function RouteComponent() {
   const [options, setOptions] = useState<ITableOptions>({
@@ -25,7 +35,6 @@ function RouteComponent() {
 
   // Dialog setup
   const [dialogOpen, setDialogOpen] = useState(false);
-  const [error, setError] = useState("");
 
   // Table setup
   const headers = [
@@ -36,6 +45,32 @@ function RouteComponent() {
     "Status",
     "Actions",
   ];
+
+  const addItem = async (e: FormEvent<HTMLFormElement>) => {
+    try {
+      e.preventDefault();
+
+      const formData = new FormData(e.currentTarget);
+      const itemData: Record<string, any> = {};
+      formData.forEach((v, k) => {
+        const key = (k as string).replace("item-", "");
+        itemData[key] = v;
+      });
+
+      const item = itemData as IItem;
+
+      console.log(item);
+
+      await $api.post("items", {
+        item,
+      });
+      // await fetchData();
+
+      setDialogOpen(false);
+    } catch (e) {
+      console.log(e);
+    }
+  };
 
   return (
     <div className="items-page-container">
@@ -53,7 +88,7 @@ function RouteComponent() {
             startIcon={<AddIcon />}
             onClick={() => setDialogOpen(true)}
           >
-            Add Email
+            Add Item
           </StyledButton>
         </div>
       </BodySection>
@@ -63,7 +98,7 @@ function RouteComponent() {
         onClose={() => setDialogOpen(false)}
       >
         <DialogContent sx={{ paddingBottom: 0 }}>
-          <form /*onSubmit={addEmail}*/>
+          <form onSubmit={addItem}>
             <label htmlFor="item-name" className="dialog-label">
               Item Name
             </label>
@@ -76,6 +111,7 @@ function RouteComponent() {
               fullWidth
               variant="outlined"
               placeholder="Example: Foam Cleaner"
+              required
             />
             <div className="stock-item-numbers">
               <div>
@@ -87,9 +123,14 @@ function RouteComponent() {
                   margin="none"
                   id="item-curr"
                   name="item-curr"
-                  type="text"
+                  type="number"
                   variant="outlined"
                   defaultValue={0}
+                  slotProps={{
+                    htmlInput: {
+                      min: 0,
+                    },
+                  }}
                 />
               </div>
 
@@ -102,9 +143,14 @@ function RouteComponent() {
                   margin="none"
                   id="item-min"
                   name="item-min"
-                  type="text"
+                  type="number"
                   variant="outlined"
                   defaultValue={0}
+                  slotProps={{
+                    htmlInput: {
+                      min: 0,
+                    },
+                  }}
                 />
               </div>
             </div>
@@ -116,12 +162,21 @@ function RouteComponent() {
               margin="none"
               id="item-price"
               name="item-price"
-              type="text"
+              type="number"
               fullWidth
               variant="outlined"
               defaultValue={0}
+              slotProps={{
+                input: {
+                  startAdornment: (
+                    <InputAdornment position="start">£</InputAdornment>
+                  ),
+                },
+                htmlInput: {
+                  min: 0,
+                },
+              }}
             />
-            <p className="error">{error}</p>
             <DialogActions style={{ marginTop: "15px" }}>
               <StyledButton
                 onClick={() => setDialogOpen(false)}
