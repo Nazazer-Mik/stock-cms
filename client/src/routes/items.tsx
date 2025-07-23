@@ -14,12 +14,15 @@ import $api from "../http/axios-client";
 import InputAdornment from "@mui/material/InputAdornment";
 import { useDebounce } from "@uidotdev/usehooks";
 import PaginatedTable from "../components/PaginatedTable";
+import { StyledTooltip } from "../components/StyledTooltip";
+import DeleteForeverIcon from "@mui/icons-material/DeleteForever";
 
 export const Route = createFileRoute("/items")({
   component: RouteComponent,
 });
 
 interface IItem {
+  _id: any;
   name: string;
   minimum: number;
   price: number;
@@ -65,7 +68,18 @@ function RouteComponent() {
   const headers = ["Item name", "Minimum stock", "Price", "Actions"];
 
   const itemsArray = items.length
-    ? items.map((i) => [i.name, i.minimum, i.price, "Bin"])
+    ? items.map((i) => [
+        i.name,
+        i.minimum,
+        i.price,
+        <div className="item-actions">
+          <div className="bin">
+            <StyledTooltip title="Delete" placement="right">
+              {/* <DeleteForeverIcon onClick={() => openRemDialog(i._id)} /> */}
+            </StyledTooltip>
+          </div>
+        </div>,
+      ])
     : null;
 
   const addItem = async (e: FormEvent<HTMLFormElement>) => {

@@ -24,7 +24,7 @@ export default class ItemsController {
       const items = await ItemModel.find({
         $or: [{ name: { $regex: params.search, $options: "i" } }],
       })
-        .select("name current minimum price")
+        .select("name minimum price")
         .sort({ name: "asc" })
         .skip((params.page - 1) * PAGE_SIZE)
         .limit(PAGE_SIZE);
