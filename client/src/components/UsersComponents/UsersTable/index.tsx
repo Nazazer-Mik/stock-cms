@@ -95,6 +95,13 @@ export default function UsersTable() {
         data={usersArray}
         pages={usersData.options.pagesTotal}
         keyIndex={1}
+        page={usersData.options.pageNumber}
+        setPage={(v) =>
+          setUsersData({
+            ...usersData,
+            options: { ...usersData.options, pageNumber: v },
+          })
+        }
       />
     </UsersBodySection>
   );

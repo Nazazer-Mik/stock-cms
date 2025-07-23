@@ -32,6 +32,8 @@ interface IPaginatedTableProps {
   data: (string | ReactNode)[][] | null;
   pages: number;
   keyIndex: number;
+  page: number;
+  setPage: (page: number) => void;
 }
 
 export default function PaginatedTable({
@@ -39,6 +41,8 @@ export default function PaginatedTable({
   data,
   pages,
   keyIndex,
+  page,
+  setPage,
 }: IPaginatedTableProps) {
   return (
     <div className="paginated-table-container">
@@ -78,7 +82,12 @@ export default function PaginatedTable({
             </TableBody>
           </Table>
         </TableContainer>
-        <Pagination count={pages} color="primary" />
+        <Pagination
+          count={pages}
+          color="primary"
+          page={page}
+          onChange={(e, v) => setPage(v)}
+        />
       </ThemeProvider>
     </div>
   );

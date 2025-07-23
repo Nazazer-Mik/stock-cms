@@ -169,6 +169,13 @@ export default function WhitelistTable() {
           data={emailsArray}
           pages={emailsData.options.pagesTotal}
           keyIndex={0}
+          page={emailsData.options.pageNumber}
+          setPage={(v) =>
+            setEmailsData({
+              ...emailsData,
+              options: { ...emailsData.options, pageNumber: v },
+            })
+          }
         />
       </UsersBodySection>
       <StyledDialog
