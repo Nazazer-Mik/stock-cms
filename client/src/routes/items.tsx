@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import "../styles/items.scss";
 import BodySection from "../components/BodySection";
 import InventoryIcon from "@mui/icons-material/Inventory";
-import { FormEvent, useState } from "react";
+import { FormEvent, useEffect, useState } from "react";
 import { ITableOptions } from "../utils";
 import { StyledButton } from "../components/StyledButton";
 import AddIcon from "@mui/icons-material/Add";
@@ -14,6 +14,7 @@ import TextField from "@mui/material/TextField";
 import $api from "../http/axios-client";
 import { ValidationError } from "yup";
 import InputAdornment from "@mui/material/InputAdornment";
+import { useDebounce } from "@uidotdev/usehooks";
 
 export const Route = createFileRoute("/items")({
   component: RouteComponent,
@@ -21,8 +22,8 @@ export const Route = createFileRoute("/items")({
 
 interface IItem {
   name: string;
-  curr: number;
-  min: number;
+  current: number;
+  minimum: number;
   price: number;
 }
 
@@ -32,6 +33,36 @@ function RouteComponent() {
     pagesTotal: 1,
     search: "",
   });
+  const debouncedUserSearch = useDebounce(options.search, 300);
+
+  const fetchData = async () => {
+    try {
+      (async () => {
+        const usersDataRes = (
+          await $api.get("users", {
+            params: {
+              search: usersData.options.search,
+              page: usersData.options.pageNumber,
+            },
+          })
+        ).data;
+
+        setUsersData({
+          users: usersDataRes.users,
+          options: {
+            ...usersData.options,
+            pagesTotal: usersDataRes.options.pagesTotal,
+          },
+        });
+      })();
+    } catch (e) {
+      console.log(e);
+    }
+  };
+
+  useEffect(() => {
+    fetchData();
+  }, [debouncedUserSearch, options.pageNumber]);
 
   // Dialog setup
   const [dialogOpen, setDialogOpen] = useState(false);
@@ -58,8 +89,6 @@ function RouteComponent() {
       });
 
       const item = itemData as IItem;
-
-      console.log(item);
 
       await $api.post("items", {
         item,
@@ -121,8 +150,8 @@ function RouteComponent() {
                 <TextField
                   autoFocus
                   margin="none"
-                  id="item-curr"
-                  name="item-curr"
+                  id="item-current"
+                  name="item-current"
                   type="number"
                   variant="outlined"
                   defaultValue={0}
@@ -141,8 +170,8 @@ function RouteComponent() {
                 <TextField
                   autoFocus
                   margin="none"
-                  id="item-min"
-                  name="item-min"
+                  id="item-minimum"
+                  name="item-minimum"
                   type="number"
                   variant="outlined"
                   defaultValue={0}
