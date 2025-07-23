@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import "../styles/items.scss";
 import BodySection from "../components/BodySection";
-import InventoryIcon from "@mui/icons-material/Inventory";
+import Inventory2Icon from "@mui/icons-material/Inventory2";
 import { FormEvent, useEffect, useState } from "react";
 import { ITableOptions } from "../utils";
 import { StyledButton } from "../components/StyledButton";
@@ -94,7 +94,30 @@ function RouteComponent() {
 
   const itemsArray = items.length
     ? items.map((i) => [
-        i.name,
+        <div
+          style={{
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "flex-start",
+          }}
+        >
+          <div
+            style={{
+              marginRight: "15px",
+              borderRadius: "50px",
+              backgroundColor: "#e0f0e5",
+            }}
+          >
+            <Inventory2Icon
+              style={{
+                width: "40px",
+                height: "40px",
+                padding: "5px",
+              }}
+            />
+          </div>
+          {i.name}
+        </div>,
         i.minimum,
         i.price,
         <div className="item-actions">
@@ -136,7 +159,7 @@ function RouteComponent() {
       <BodySection
         title="Stock Items Management"
         description="Add, remove or edit items used in stock takes"
-        icon={<InventoryIcon />}
+        icon={<Inventory2Icon />}
         searchValue={options.search}
         searchPlaceholder="Search items..."
         setSearchValue={(v) => setOptions({ ...options, search: v })}
