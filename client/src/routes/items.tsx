@@ -80,20 +80,23 @@ function RouteComponent() {
   }, [debouncedUserSearch, options.pageNumber]);
 
   // Add / Edit Methods
+  const getItemTrimmed = (formData: FormData) => {
+    const itemData: Record<string, any> = {};
+    formData.forEach((v, k) => {
+      const key = (k as string).replace("item-", "");
+      itemData[key] = v;
+    });
 
-  const addItem = async (e: FormEvent<HTMLFormElement>) => {
+    const item = itemData as IItem;
+    return { ...item, name: item.name.trim() };
+  };
+
+  const addItem = async (e: FormEvent<HTMLFormElement>, id: string) => {
     try {
       e.preventDefault();
 
       const formData = new FormData(e.currentTarget);
-      const itemData: Record<string, any> = {};
-      formData.forEach((v, k) => {
-        const key = (k as string).replace("item-", "");
-        itemData[key] = v;
-      });
-
-      const item = itemData as IItem;
-      const itemTrimmed = { ...item, name: item.name.trim() };
+      const itemTrimmed = getItemTrimmed(formData);
 
       await $api.post("items", {
         item: itemTrimmed,
@@ -106,12 +109,19 @@ function RouteComponent() {
     }
   };
 
-  const editItem = (e: FormEvent<HTMLFormElement>) => {
+  const editItem = async (e: FormEvent<HTMLFormElement>, id: string) => {
     try {
       e.preventDefault();
-      const formData = new FormData(e.currentTarget);
 
-      console.log(formData);
+      const formData = new FormData(e.currentTarget);
+      const itemTrimmed = getItemTrimmed(formData);
+
+      await $api.put("items", {
+        item: itemTrimmed,
+        id: id,
+      });
+
+      await fetchData();
       setDialogOpen(false);
     } catch (e) {
       console.log(e);
@@ -119,7 +129,6 @@ function RouteComponent() {
   };
 
   // Dialog setup
-  const [editId, setEditId] = useState("");
   const [inputDefaults, setInputDefaults] = useState(INPUT_DEFAULTS);
   const [dialogOpen, setDialogOpen] = useState(false);
   const [dialogFunction, setDialogFunction] = useState<
@@ -127,19 +136,16 @@ function RouteComponent() {
   >(() => addItem);
 
   const openDialog = (mode: "create" | "edit", id: any = null) => {
-    const f = mode === "create" ? addItem : editItem;
-    setDialogFunction(() => f);
-
     if (mode === "edit") {
       const item = items.filter((i) => i._id == id)[0];
 
       setInputDefaults({
         ...item,
       });
-      setEditId(item._id);
+      setDialogFunction(() => (e: any) => editItem(e, item._id));
     } else {
       setInputDefaults(INPUT_DEFAULTS);
-      setEditId("");
+      setDialogFunction(() => addItem);
     }
 
     setDialogOpen(true);

@@ -47,4 +47,17 @@ export default class ItemsController {
       next(e);
     }
   }
+
+  static async update(req: Request, res: Response, next: NextFunction) {
+    const itemData = req.body.item as IItem;
+    const itemId = req.body.id as string;
+
+    try {
+      await ItemModel.findByIdAndUpdate(itemId, itemData);
+
+      res.send("OK");
+    } catch (e) {
+      next(e);
+    }
+  }
 }
