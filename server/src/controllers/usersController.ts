@@ -3,6 +3,7 @@ import UserModel from "../models/user-model";
 import { IParams } from "../utils";
 import WhiteListModel from "../models/whitelist-model";
 import { AuthRequest } from "../middlewares/auth-middleware";
+import ValidationError from "../exceptions/validation-error";
 
 const PAGE_SIZE = 10;
 
@@ -59,6 +60,13 @@ export default class UsersController {
     const user = req.user;
 
     try {
+      const existing = await WhiteListModel.findOne({ email });
+      if (existing) {
+        throw ValidationError.EntityAlreadyExists(
+          "This email is already in whitelist!"
+        );
+      }
+
       await WhiteListModel.create({ email, addedBy: user?.name });
 
       return res.send("OK");

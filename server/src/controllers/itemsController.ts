@@ -1,6 +1,7 @@
 import { NextFunction, Request, Response } from "express";
 import ItemModel, { IItem } from "../models/item-model";
 import { IParams } from "../utils";
+import ValidationError from "../exceptions/validation-error";
 
 const PAGE_SIZE = 20;
 
@@ -9,6 +10,13 @@ export default class ItemsController {
     const itemData = req.body.item as IItem;
 
     try {
+      const existing = await ItemModel.findOne({ name: itemData.name });
+      if (existing) {
+        throw ValidationError.EntityAlreadyExists(
+          "Item with such name already exists!"
+        );
+      }
+
       await ItemModel.create(itemData);
 
       res.send("OK");

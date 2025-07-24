@@ -22,4 +22,12 @@ export default class ValidationError extends Error {
       fieldInfo
     );
   }
+
+  static EntityAlreadyExists(fieldInfo: string) {
+    return new ValidationError(
+      400,
+      "Conflicting content of the input field.",
+      fieldInfo
+    );
+  }
 }

@@ -18,6 +18,7 @@ import AlertDialog from "../components/AlertDialog";
 import Bin from "../components/Bin";
 import Edit from "../components/Edit";
 import { usePopup } from "../components/PopupWindow";
+import { AxiosError } from "axios";
 
 export const Route = createFileRoute("/items")({
   component: RouteComponent,
@@ -50,6 +51,7 @@ function generateItemIcon(itemName: string) {
 function RouteComponent() {
   const showPopup = usePopup();
 
+  const [errorText, setErrorText] = useState("");
   const [items, setItems] = useState<IItem[]>([]);
   const [options, setOptions] = useState<ITableOptions>({
     pageNumber: 1,
@@ -106,10 +108,16 @@ function RouteComponent() {
       });
       await fetchData();
 
-      setDialogOpen(false);
+      closeDialog();
       showPopup("Item successfully created!", "SUCCESS");
     } catch (e) {
-      console.log(e);
+      if (e instanceof AxiosError) {
+        if (e.status === 400) {
+          setErrorText((e.response as any).data.fieldInfo);
+        }
+      } else {
+        console.log(e);
+      }
     }
   };
 
@@ -153,6 +161,11 @@ function RouteComponent() {
     }
 
     setDialogOpen(true);
+  };
+
+  const closeDialog = () => {
+    setDialogOpen(false);
+    setErrorText("");
   };
 
   // Alert dialog setup
@@ -232,7 +245,7 @@ function RouteComponent() {
       <StyledDialog
         title="Add new item to the list"
         open={dialogOpen}
-        onClose={() => setDialogOpen(false)}
+        onClose={closeDialog}
       >
         <DialogContent sx={{ paddingBottom: 0 }}>
           <form onSubmit={dialogFunction}>
@@ -294,11 +307,11 @@ function RouteComponent() {
                 />
               </div>
             </div>
+            <p className="error" style={{ textAlign: "center" }}>
+              {errorText}
+            </p>
             <DialogActions style={{ marginTop: "15px" }}>
-              <StyledButton
-                onClick={() => setDialogOpen(false)}
-                variant="outlined"
-              >
+              <StyledButton onClick={closeDialog} variant="outlined">
                 Cancel
               </StyledButton>
               <StyledButton type="submit" variant="outlined">

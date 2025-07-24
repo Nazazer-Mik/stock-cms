@@ -21,6 +21,7 @@ import { ValidationError } from "yup";
 import AlertDialog from "../../AlertDialog";
 import Bin from "../../Bin";
 import { usePopup } from "../../PopupWindow";
+import { AxiosError } from "axios";
 
 interface IEmail {
   email: string;
@@ -127,14 +128,24 @@ export default function WhitelistTable() {
       });
       await fetchData();
 
-      setErrorText("");
-      setDialogOpen(false);
+      onDialogClose();
       showPopup("Email successfully added!", "SUCCESS");
     } catch (e) {
       if (e instanceof ValidationError) {
         setErrorText(e.message);
+      } else if (e instanceof AxiosError) {
+        if (e.status === 400) {
+          setErrorText((e.response as any).data.fieldInfo);
+        } else {
+          console.log(e);
+        }
       }
     }
+  };
+
+  const onDialogClose = () => {
+    setDialogOpen(false);
+    setErrorText("");
   };
 
   return (
@@ -178,7 +189,7 @@ export default function WhitelistTable() {
       <StyledDialog
         title="Add email address to whitelist"
         open={dialogOpen}
-        onClose={() => setDialogOpen(false)}
+        onClose={onDialogClose}
       >
         <DialogContent sx={{ paddingBottom: 0 }}>
           <DialogContentText>
@@ -197,10 +208,7 @@ export default function WhitelistTable() {
             />
             <p className="error">{errorText}</p>
             <DialogActions>
-              <StyledButton
-                onClick={() => setDialogOpen(false)}
-                variant="outlined"
-              >
+              <StyledButton onClick={onDialogClose} variant="outlined">
                 Cancel
               </StyledButton>
               <StyledButton type="submit" variant="outlined">
