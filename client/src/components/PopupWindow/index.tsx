@@ -20,8 +20,10 @@ export default function PopupWindow() {
   useEffect(() => {
     if (options.show) {
       setTimeout(() => {
-        setOptions({ ...options, show: false });
-      }, 3500);
+        setTimeout(() => {
+          setOptions({ ...options, show: false });
+        }, 3500);
+      }, 300);
     }
   }, [options]);
 

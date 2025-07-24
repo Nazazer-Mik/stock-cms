@@ -128,8 +128,8 @@ export default function WhitelistTable() {
       await fetchData();
 
       setErrorText("");
-      showPopup("Email successfully added!", "SUCCESS");
       setDialogOpen(false);
+      showPopup("Email successfully added!", "SUCCESS");
     } catch (e) {
       if (e instanceof ValidationError) {
         setErrorText(e.message);
