@@ -20,6 +20,7 @@ import CredentialsValidator from "../../../services/cred-val-service";
 import { ValidationError } from "yup";
 import AlertDialog from "../../AlertDialog";
 import Bin from "../../Bin";
+import { usePopup } from "../../PopupWindow";
 
 interface IEmail {
   email: string;
@@ -28,6 +29,7 @@ interface IEmail {
 }
 
 export default function WhitelistTable() {
+  const showPopup = usePopup();
   const [emailsData, setEmailsData] = useState<{
     emails: IEmail[];
     options: ITableOptions;
@@ -100,6 +102,7 @@ export default function WhitelistTable() {
       await fetchData();
 
       closeRemDialog();
+      showPopup("Email successfully deleted!", "SUCCESS");
     } catch (e) {
       console.log(e);
     }
@@ -125,6 +128,7 @@ export default function WhitelistTable() {
       await fetchData();
 
       setErrorText("");
+      showPopup("Email successfully added!", "SUCCESS");
       setDialogOpen(false);
     } catch (e) {
       if (e instanceof ValidationError) {

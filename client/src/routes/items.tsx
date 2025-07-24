@@ -17,6 +17,7 @@ import PaginatedTable from "../components/PaginatedTable";
 import AlertDialog from "../components/AlertDialog";
 import Bin from "../components/Bin";
 import Edit from "../components/Edit";
+import { usePopup } from "../components/PopupWindow";
 
 export const Route = createFileRoute("/items")({
   component: RouteComponent,
@@ -47,6 +48,8 @@ function generateItemIcon(itemName: string) {
 }
 
 function RouteComponent() {
+  const showPopup = usePopup();
+
   const [items, setItems] = useState<IItem[]>([]);
   const [options, setOptions] = useState<ITableOptions>({
     pageNumber: 1,
@@ -104,6 +107,7 @@ function RouteComponent() {
       await fetchData();
 
       setDialogOpen(false);
+      showPopup("Item successfully created!", "SUCCESS");
     } catch (e) {
       console.log(e);
     }
@@ -170,6 +174,7 @@ function RouteComponent() {
       await fetchData();
       setRemDialogOpen(false);
       setIdToDelete("");
+      showPopup("Item successfully deleted!", "SUCCESS");
     } catch (e) {
       console.log(e);
     }

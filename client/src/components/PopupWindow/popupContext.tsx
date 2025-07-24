@@ -7,10 +7,12 @@ import {
   useState,
 } from "react";
 
-interface PopupPropsType {
+export type TStatus = "SUCCESS" | "WARNING" | "FAILURE";
+
+export interface PopupPropsType {
   show: boolean;
   text: string;
-  status: "SUCCESS" | "WARNING" | "FAILURE";
+  status: TStatus;
 }
 
 interface PopupProviderContextType {

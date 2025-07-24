@@ -10,6 +10,7 @@ import CredentialsValidator, {
 } from "../services/cred-val-service";
 import { ValidationError } from "yup";
 import { lockComponent } from "../utils";
+import { usePopup } from "../components/PopupWindow";
 
 export const Route = createFileRoute("/authentication/register")({
   component: RouteComponent,
@@ -18,6 +19,7 @@ export const Route = createFileRoute("/authentication/register")({
 function RouteComponent() {
   const navigate = useNavigate({ from: "/authentication/register" });
   const { register, handleSubmit } = useForm<TRegisterInputs>();
+  const showPopup = usePopup();
 
   const form = useRef<HTMLFormElement>(null);
   const errorElem = useRef<HTMLParagraphElement>(null);
@@ -55,6 +57,7 @@ function RouteComponent() {
       );
 
       showError("");
+      showPopup("Registration completed successfully!", "SUCCESS");
 
       lockComponent(form).then(() => {
         navigate({ to: "/authentication/login" });

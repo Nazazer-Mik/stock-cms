@@ -1,5 +1,7 @@
 import { useEffect } from "react";
 import {
+  PopupPropsType,
+  TStatus,
   usePopupWindowContext,
   usePopupWindowSetterContext,
 } from "./popupContext";
@@ -19,7 +21,7 @@ export default function PopupWindow() {
     if (options.show) {
       setTimeout(() => {
         setOptions({ ...options, show: false });
-      }, 4000);
+      }, 3500);
     }
   }, [options]);
 
@@ -31,4 +33,16 @@ export default function PopupWindow() {
       {options.text}
     </div>
   );
+}
+
+export function usePopup() {
+  const setPopup = usePopupWindowSetterContext();
+  const showPopup = (text: string, status: TStatus) =>
+    setPopup({
+      show: true,
+      text,
+      status,
+    });
+
+  return showPopup;
 }
