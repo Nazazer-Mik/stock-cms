@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import "../styles/items.scss";
 import BodySection from "../components/BodySection";
 import Inventory2Icon from "@mui/icons-material/Inventory2";
-import { FormEvent, useEffect, useState } from "react";
+import { FormEvent, useEffect, useRef, useState } from "react";
 import { ITableOptions } from "../utils";
 import { StyledButton } from "../components/StyledButton";
 import AddIcon from "@mui/icons-material/Add";
@@ -14,14 +14,21 @@ import $api from "../http/axios-client";
 import InputAdornment from "@mui/material/InputAdornment";
 import { useDebounce } from "@uidotdev/usehooks";
 import PaginatedTable from "../components/PaginatedTable";
-import { StyledTooltip } from "../components/StyledTooltip";
 import AlertDialog from "../components/AlertDialog";
-import BorderColorIcon from "@mui/icons-material/BorderColor";
 import Bin from "../components/Bin";
+import Edit from "../components/Edit";
 
 export const Route = createFileRoute("/items")({
   component: RouteComponent,
 });
+
+const INPUT_DEFAULTS = {
+  name: "",
+  minimum: 0,
+  price: 0,
+};
+
+interface IItemInputs {}
 
 interface IItem {
   _id: any;
@@ -75,7 +82,31 @@ function RouteComponent() {
   }, [debouncedUserSearch, options.pageNumber]);
 
   // Dialog setup
+  const [editId, setEditId] = useState("");
+  const [inputDefaults, setInputDefaults] = useState(INPUT_DEFAULTS);
   const [dialogOpen, setDialogOpen] = useState(false);
+  const [dialogFunction, setDialogFunction] = useState<
+    undefined | ((e: FormEvent<HTMLFormElement>) => any)
+  >();
+
+  const openDialog = (mode: "create" | "edit", id: any = null) => {
+    const f = mode === "create" ? addItem : editItem;
+    setDialogFunction(f);
+
+    if (mode === "edit") {
+      const item = items.filter((i) => i._id == id)[0];
+
+      setInputDefaults({
+        ...item,
+      });
+      setEditId(item._id);
+    } else {
+      setInputDefaults(INPUT_DEFAULTS);
+      setEditId("");
+    }
+
+    setDialogOpen(true);
+  };
 
   // Alert dialog setup
   const [idToDelete, setIdToDelete] = useState("");
@@ -110,15 +141,13 @@ function RouteComponent() {
         i.minimum,
         i.price,
         <div className="item-actions">
-          <div className="edit">
-            <StyledTooltip title="Edit" placement="top">
-              <BorderColorIcon />
-            </StyledTooltip>
-          </div>
+          <Edit editFunction={() => openDialog("edit", i._id)} />
           <Bin deleteFunction={() => openRemDialog(i._id)} />
         </div>,
       ])
     : null;
+
+  // Add / Edit Methods
 
   const addItem = async (e: FormEvent<HTMLFormElement>) => {
     try {
@@ -145,6 +174,18 @@ function RouteComponent() {
     }
   };
 
+  const editItem = (e: FormEvent<HTMLFormElement>) => {
+    try {
+      e.preventDefault();
+      const formData = new FormData(e.currentTarget);
+
+      console.log(formData);
+      setDialogOpen(false);
+    } catch (e) {
+      console.log(e);
+    }
+  };
+
   return (
     <div className="items-page-container">
       <BodySection
@@ -159,7 +200,7 @@ function RouteComponent() {
           <StyledButton
             variant="contained"
             startIcon={<AddIcon />}
-            onClick={() => setDialogOpen(true)}
+            onClick={() => openDialog("create")}
           >
             Add Item
           </StyledButton>
@@ -184,7 +225,7 @@ function RouteComponent() {
         onClose={() => setDialogOpen(false)}
       >
         <DialogContent sx={{ paddingBottom: 0 }}>
-          <form onSubmit={addItem}>
+          <form onSubmit={dialogFunction}>
             <label htmlFor="item-name" className="dialog-label">
               Item Name
             </label>
@@ -198,6 +239,7 @@ function RouteComponent() {
               variant="outlined"
               placeholder="Example: Foam Cleaner"
               required
+              defaultValue={inputDefaults.name}
             />
             <div className="stock-item-numbers">
               <div>
@@ -210,7 +252,7 @@ function RouteComponent() {
                   name="item-minimum"
                   type="number"
                   variant="outlined"
-                  defaultValue={0}
+                  defaultValue={inputDefaults.minimum}
                   slotProps={{
                     htmlInput: {
                       min: 0,
@@ -228,7 +270,7 @@ function RouteComponent() {
                   name="item-price"
                   type="number"
                   variant="outlined"
-                  defaultValue={0}
+                  defaultValue={inputDefaults.price}
                   slotProps={{
                     input: {
                       startAdornment: (
