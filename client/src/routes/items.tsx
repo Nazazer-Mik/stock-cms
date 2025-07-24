@@ -187,6 +187,7 @@ function RouteComponent() {
           <Edit editFunction={() => openDialog("edit", i._id)} />
           <Bin deleteFunction={() => openRemDialog(i._id)} />
         </div>,
+        i._id,
       ])
     : null;
 
@@ -213,7 +214,7 @@ function RouteComponent() {
           headers={headers}
           data={itemsArray}
           pages={options.pagesTotal}
-          keyIndex={0}
+          keyIndex={4}
           page={options.pageNumber}
           setPage={(v) =>
             setOptions({

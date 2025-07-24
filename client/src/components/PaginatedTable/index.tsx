@@ -63,12 +63,14 @@ export default function PaginatedTable({
             </TableHead>
             <TableBody>
               {data &&
-                data.map((row) => (
+                data.map((row, j) => (
                   <TableRow
                     sx={{ "&:last-child td, &:last-child th": { border: 0 } }}
                     key={row[keyIndex]?.toString()}
                   >
                     {row.map((field, i) => {
+                      if (i + 1 > headers.length) return;
+
                       const align = i === 0 ? "left" : "center";
 
                       return (
