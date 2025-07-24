@@ -11,6 +11,7 @@ const ItemSchema = new Schema({
   minimum: { type: Number, requried: true },
   price: { type: Number, required: true },
   addedOn: { type: Date, default: Date.now },
+  addedBy: { type: String, required: true },
 });
 
 const ItemModel = model("Item", ItemSchema);

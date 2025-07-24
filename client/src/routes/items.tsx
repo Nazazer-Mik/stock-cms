@@ -35,6 +35,7 @@ interface IItem {
   name: string;
   minimum: number;
   price: number;
+  addedBy: string;
 }
 
 function generateItemIcon(itemName: string) {
@@ -194,13 +195,20 @@ function RouteComponent() {
   };
 
   // Table setup
-  const headers = ["Item name", "Minimum stock", "Price", "Actions"];
+  const headers = [
+    "Item name",
+    "Minimum stock",
+    "Price",
+    "Added by",
+    "Actions",
+  ];
 
   const itemsArray = items.length
     ? items.map((i) => [
         generateItemIcon(i.name),
         i.minimum,
         i.price,
+        i.addedBy,
         <div className="item-actions">
           <Edit editFunction={() => openDialog("edit", i._id)} />
           <Bin deleteFunction={() => openRemDialog(i._id)} />
@@ -232,7 +240,7 @@ function RouteComponent() {
           headers={headers}
           data={itemsArray}
           pages={options.pagesTotal}
-          keyIndex={4}
+          keyIndex={5}
           page={options.pageNumber}
           setPage={(v) =>
             setOptions({

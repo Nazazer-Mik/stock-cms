@@ -1,13 +1,15 @@
 import { NextFunction, Request, Response } from "express";
 import ItemModel, { IItem } from "../models/item-model";
-import { IParams } from "../utils";
+import { convertNameToInitials, IParams } from "../utils";
 import ValidationError from "../exceptions/validation-error";
+import { AuthRequest } from "../middlewares/auth-middleware";
 
 const PAGE_SIZE = 20;
 
 export default class ItemsController {
-  static async addOne(req: Request, res: Response, next: NextFunction) {
+  static async addOne(req: AuthRequest, res: Response, next: NextFunction) {
     const itemData = req.body.item as IItem;
+    const user = req.user;
 
     try {
       const existing = await ItemModel.findOne({ name: itemData.name });
@@ -17,7 +19,8 @@ export default class ItemsController {
         );
       }
 
-      await ItemModel.create(itemData);
+      // const creatorInitials = convertNameToInitials(user?.name as string);
+      await ItemModel.create({ ...itemData, addedBy: user?.name as string });
 
       res.send("OK");
     } catch (e) {
@@ -32,7 +35,7 @@ export default class ItemsController {
       const items = await ItemModel.find({
         $or: [{ name: { $regex: params.search, $options: "i" } }],
       })
-        .select("name minimum price")
+        .select("name minimum price addedBy")
         .sort({ name: "asc" })
         .skip((params.page - 1) * PAGE_SIZE)
         .limit(PAGE_SIZE);
