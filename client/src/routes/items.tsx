@@ -28,8 +28,6 @@ const INPUT_DEFAULTS = {
   price: 0,
 };
 
-interface IItemInputs {}
-
 interface IItem {
   _id: any;
   name: string;
@@ -81,17 +79,56 @@ function RouteComponent() {
     fetchData();
   }, [debouncedUserSearch, options.pageNumber]);
 
+  // Add / Edit Methods
+
+  const addItem = async (e: FormEvent<HTMLFormElement>) => {
+    try {
+      e.preventDefault();
+
+      const formData = new FormData(e.currentTarget);
+      const itemData: Record<string, any> = {};
+      formData.forEach((v, k) => {
+        const key = (k as string).replace("item-", "");
+        itemData[key] = v;
+      });
+
+      const item = itemData as IItem;
+      const itemTrimmed = { ...item, name: item.name.trim() };
+
+      await $api.post("items", {
+        item: itemTrimmed,
+      });
+      await fetchData();
+
+      setDialogOpen(false);
+    } catch (e) {
+      console.log(e);
+    }
+  };
+
+  const editItem = (e: FormEvent<HTMLFormElement>) => {
+    try {
+      e.preventDefault();
+      const formData = new FormData(e.currentTarget);
+
+      console.log(formData);
+      setDialogOpen(false);
+    } catch (e) {
+      console.log(e);
+    }
+  };
+
   // Dialog setup
   const [editId, setEditId] = useState("");
   const [inputDefaults, setInputDefaults] = useState(INPUT_DEFAULTS);
   const [dialogOpen, setDialogOpen] = useState(false);
   const [dialogFunction, setDialogFunction] = useState<
-    undefined | ((e: FormEvent<HTMLFormElement>) => any)
-  >();
+    (e: FormEvent<HTMLFormElement>) => any
+  >(() => addItem);
 
   const openDialog = (mode: "create" | "edit", id: any = null) => {
     const f = mode === "create" ? addItem : editItem;
-    setDialogFunction(f);
+    setDialogFunction(() => f);
 
     if (mode === "edit") {
       const item = items.filter((i) => i._id == id)[0];
@@ -146,45 +183,6 @@ function RouteComponent() {
         </div>,
       ])
     : null;
-
-  // Add / Edit Methods
-
-  const addItem = async (e: FormEvent<HTMLFormElement>) => {
-    try {
-      e.preventDefault();
-
-      const formData = new FormData(e.currentTarget);
-      const itemData: Record<string, any> = {};
-      formData.forEach((v, k) => {
-        const key = (k as string).replace("item-", "");
-        itemData[key] = v;
-      });
-
-      const item = itemData as IItem;
-      const itemTrimmed = { ...item, name: item.name.trim() };
-
-      await $api.post("items", {
-        item: itemTrimmed,
-      });
-      await fetchData();
-
-      setDialogOpen(false);
-    } catch (e) {
-      console.log(e);
-    }
-  };
-
-  const editItem = (e: FormEvent<HTMLFormElement>) => {
-    try {
-      e.preventDefault();
-      const formData = new FormData(e.currentTarget);
-
-      console.log(formData);
-      setDialogOpen(false);
-    } catch (e) {
-      console.log(e);
-    }
-  };
 
   return (
     <div className="items-page-container">
