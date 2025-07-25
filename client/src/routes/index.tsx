@@ -63,6 +63,7 @@ function HomeComponent() {
       <div className="quantity-plates-container">
         {qPlates.map((p) => (
           <QuantityPlate
+            key={p.title}
             title={p.title}
             icon={p.icon}
             quantity={5}
@@ -75,6 +76,7 @@ function HomeComponent() {
         <div className="low-items-container">
           {items.map((i) => (
             <LowItem
+              key={i.name}
               name={i.name}
               current={i.current}
               minimum={i.minimum}

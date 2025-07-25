@@ -19,9 +19,13 @@ header {
 
   font-size: 1.05em;
 
-  img {
+  .logo-container {
     padding: 5px 15px;
     pointer-events: none;
+
+    img {
+      height: 100%;
+    }
   }
 
   & > * {

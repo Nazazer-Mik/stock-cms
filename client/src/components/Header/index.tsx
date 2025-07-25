@@ -21,7 +21,9 @@ export default function Header() {
 
   return (
     <header>
-      <img src="/icon.png" />
+      <div className="logo-container">
+        <img src="/icon.png" />
+      </div>
       <Link to="/">
         <SpeedIcon />
         <div>Stock Dashboard</div>
