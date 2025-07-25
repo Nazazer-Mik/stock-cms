@@ -4,6 +4,12 @@ import { useState } from "react";
 import $api from "../http/axios-client";
 import ElementsContainer from "../components/ElementsContainer";
 import LowItem from "../components/IndexComponents/LowItem";
+import QuantityPlate from "../components/IndexComponents/QuantityPlate";
+
+import WarningAmberIcon from "@mui/icons-material/WarningAmber";
+import TaskAltIcon from "@mui/icons-material/TaskAlt";
+import CancelOutlinedIcon from "@mui/icons-material/CancelOutlined";
+import CategoryOutlinedIcon from "@mui/icons-material/CategoryOutlined";
 
 async function fetchRecords() {
   return "";
@@ -20,7 +26,7 @@ const items = [
   { name: "HDMI Cable", current: 0, minimum: 5 },
   { name: "HDMI - Mini DP", current: 3, minimum: 8 },
   { name: "Clickers", current: 3, minimum: 3 },
-  { name: "Surface Chargers", current: 3, minimum: 10 },
+  { name: "Surface Chargers", current: 0, minimum: 10 },
   { name: "AAAA Batteries", current: 3, minimum: 20 },
 ];
 
@@ -44,8 +50,26 @@ function HomeComponent() {
 
   const maxDigits = getMaxDigits(items, "minimum") * 2 + 1; // curr + / + min
 
+  // Quantity plates
+  const qPlates = [
+    { title: "Total Items", icon: <CategoryOutlinedIcon />, color: "#0CBAD5" },
+    { title: "Out of Stock", icon: <CancelOutlinedIcon />, color: "#c64d4b" },
+    { title: "Low Stock", icon: <WarningAmberIcon />, color: "#c86900" },
+    { title: "Well Stocked", icon: <TaskAltIcon />, color: "#7ebf00" },
+  ];
+
   return (
     <div className="homepage-container">
+      <div className="quantity-plates-container">
+        {qPlates.map((p) => (
+          <QuantityPlate
+            title={p.title}
+            icon={p.icon}
+            quantity={5}
+            color={p.color}
+          />
+        ))}
+      </div>
       <ElementsContainer>
         <p>Stock Replenishment List</p>
         <div className="low-items-container">
