@@ -7,10 +7,10 @@ interface IBodySectionParams {
   title: string;
   description: string;
   icon: ReactNode;
-  searchPlaceholder: string;
+  searchPlaceholder?: string;
   children: ReactNode;
-  searchValue: string;
-  setSearchValue: (val: string) => void;
+  searchValue?: string;
+  setSearchValue?: (val: string) => void;
 }
 
 export default function BodySection({
@@ -32,14 +32,16 @@ export default function BodySection({
           </div>
           <div className="sub-title">{description}</div>
         </div>
-        <div className="search">
-          <SearchIcon />
-          <LightSearch
-            placeholder={searchPlaceholder}
-            value={searchValue}
-            setValue={setSearchValue}
-          />
-        </div>
+        {searchPlaceholder && (
+          <div className="search">
+            <SearchIcon />
+            <LightSearch
+              placeholder={searchPlaceholder}
+              value={searchValue as string}
+              setValue={setSearchValue as () => void}
+            />
+          </div>
+        )}
       </div>
       <div className="section-body">{children}</div>
     </div>

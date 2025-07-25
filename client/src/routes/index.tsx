@@ -5,11 +5,14 @@ import $api from "../http/axios-client";
 import ElementsContainer from "../components/ElementsContainer";
 import LowItem from "../components/IndexComponents/LowItem";
 import QuantityPlate from "../components/IndexComponents/QuantityPlate";
+import HistoryOutlinedIcon from "@mui/icons-material/HistoryOutlined";
 
 import WarningAmberIcon from "@mui/icons-material/WarningAmber";
 import TaskAltIcon from "@mui/icons-material/TaskAlt";
 import CancelOutlinedIcon from "@mui/icons-material/CancelOutlined";
 import CategoryOutlinedIcon from "@mui/icons-material/CategoryOutlined";
+import BodySection from "../components/BodySection";
+import PaginatedTable from "../components/PaginatedTable";
 
 async function fetchRecords() {
   return "";
@@ -58,6 +61,9 @@ function HomeComponent() {
     { title: "Well Stocked", icon: <TaskAltIcon />, color: "#7ebf00" },
   ];
 
+  // Table setup
+  const headers = ["Date", "Completed by", "Missing items"];
+
   return (
     <div className="homepage-container">
       <div className="quantity-plates-container">
@@ -85,6 +91,20 @@ function HomeComponent() {
           ))}
         </div>
       </ElementsContainer>
+      <BodySection
+        title="Stock Take History"
+        description="History of completed inventory checks"
+        icon={<HistoryOutlinedIcon />}
+      >
+        <PaginatedTable
+          headers={headers}
+          data={[["19.05.2025", "Anonymous Bobr", "3"]]}
+          keyIndex={0}
+          page={1}
+          pages={1}
+          setPage={() => {}}
+        />
+      </BodySection>
     </div>
   );
 }
