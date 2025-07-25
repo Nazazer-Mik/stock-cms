@@ -18,7 +18,10 @@ export const Route = createRootRoute({
 
 function RootComponent() {
   const location = useLocation().href;
-  const headerExceptions = ["/authentication/login", "authentication/register"];
+  const headerExceptions = [
+    "/authentication/login",
+    "/authentication/register",
+  ];
   const navigate = useNavigate({ from: location });
   const checkAuth = useAuthStore((state) => state.checkAuth);
 
@@ -31,11 +34,7 @@ function RootComponent() {
         authed = await checkAuth();
       }
 
-      if (
-        !authed &&
-        location !== "/authentication/login" &&
-        location !== "/authentication/register"
-      ) {
+      if (!authed && !headerExceptions.includes(location)) {
         await navigate({ to: "/authentication/login" });
       }
     })();
