@@ -1,3 +1,4 @@
+import { StyledTooltip } from "../../StyledTooltip";
 import "./styles.scss";
 import WarningIcon from "@mui/icons-material/Warning";
 
@@ -22,7 +23,11 @@ export default function LowItem({
         <div>{name}</div>
       </div>
       <div className="quantity" style={{ backgroundColor: color }}>
-        {current == 0 && <WarningIcon />}
+        {current == 0 && (
+          <StyledTooltip title="Item is out of stock" placement="top">
+            <WarningIcon />
+          </StyledTooltip>
+        )}
         <div style={{ width: `${12 * maxDigits}px` }}>
           {current}/{minimum}
         </div>
