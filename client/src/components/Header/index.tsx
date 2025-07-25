@@ -5,9 +5,8 @@ import useAuthStore from "../../stores/auth-store";
 import { useState } from "react";
 import ExitToAppIcon from "@mui/icons-material/ExitToApp";
 import SpeedIcon from "@mui/icons-material/Speed";
-import ListIcon from "@mui/icons-material/List";
+import StorageIcon from "@mui/icons-material/Storage";
 import GroupsIcon from "@mui/icons-material/Groups";
-import LiquorIcon from "@mui/icons-material/Liquor";
 
 export default function Header() {
   const user = useAuthStore((state) => state.user);
@@ -28,7 +27,7 @@ export default function Header() {
         <div>Stock Dashboard</div>
       </Link>
       <Link to="/items">
-        <LiquorIcon />
+        <StorageIcon />
         <div>Stock Items</div>
       </Link>
       <Link to="/users">
