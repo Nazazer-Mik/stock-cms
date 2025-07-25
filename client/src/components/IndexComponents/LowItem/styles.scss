@@ -18,30 +18,30 @@
   & > * {
     padding: 15px 20px;
 
-    display: flex;
-    justify-content: center;
-    align-items: center;
+    div {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
   }
 
   .name {
     div {
       font-family: "Inter", sans-serif;
       font-weight: 500;
-      font-size: 1.25rem;
+      font-size: 1.2rem;
     }
   }
 
   .quantity {
     background-color: colors.$contrast-dark-color;
 
-    div {
-      text-align: center;
-      font-family: "Kufam", sans-serif;
-      font-size: 1.25rem;
-      color: colors.$text-color;
-      font-weight: 500;
-      letter-spacing: 1.5px;
-    }
+    text-align: center;
+    font-family: "Kufam", sans-serif;
+    font-size: 1.2rem;
+    color: colors.$text-color;
+    font-weight: 500;
+    letter-spacing: 1.5px;
   }
 
   &:hover {

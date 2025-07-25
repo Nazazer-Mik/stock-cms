@@ -40,6 +40,8 @@ header {
 
     display: flex;
     align-items: center;
+    align-items: center;
+    gap: 7px;
     user-select: none;
     font-size: 1.05em;
 
@@ -49,6 +51,11 @@ header {
 
     &.active {
       border-bottom: 3px solid colors.$contrast-light-color;
+    }
+
+    svg {
+      width: 28px !important;
+      height: 28px !important;
     }
   }
 

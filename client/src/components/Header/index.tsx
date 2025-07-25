@@ -4,6 +4,10 @@ import "./styles.scss";
 import useAuthStore from "../../stores/auth-store";
 import { useState } from "react";
 import ExitToAppIcon from "@mui/icons-material/ExitToApp";
+import SpeedIcon from "@mui/icons-material/Speed";
+import ListIcon from "@mui/icons-material/List";
+import GroupsIcon from "@mui/icons-material/Groups";
+import LiquorIcon from "@mui/icons-material/Liquor";
 
 export default function Header() {
   const user = useAuthStore((state) => state.user);
@@ -19,9 +23,18 @@ export default function Header() {
   return (
     <header>
       <img src="/icon.png" />
-      <Link to="/">Stock History</Link>
-      <Link to="/items">Stock Items</Link>
-      <Link to="/users">Users</Link>
+      <Link to="/">
+        <SpeedIcon />
+        <div>Stock Dashboard</div>
+      </Link>
+      <Link to="/items">
+        <LiquorIcon />
+        <div>Stock Items</div>
+      </Link>
+      <Link to="/users">
+        <GroupsIcon />
+        <div>Users</div>
+      </Link>
       <div
         className="user-info"
         onClick={() => setMenuOpen(true)}
