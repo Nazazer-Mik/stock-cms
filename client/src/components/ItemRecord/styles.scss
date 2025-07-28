@@ -1,0 +1,37 @@
+@use "../../styles/colors" as colors;
+
+.item-record-tile {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: colors.$text-color;
+  //   background-color: colors.$positive-color-light;
+  padding: 10px 20px;
+  border-radius: 15px;
+  box-shadow: 3px 3px 5px rgba(0, 0, 0, 0.15);
+
+  & > p {
+    font-family: "Poppins", sans-serif;
+    color: colors.$text-contrast;
+    font-size: 1.1em;
+  }
+
+  .numbers {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 10px;
+
+    p {
+      font-family: "Inter", sans-serif;
+      color: colors.$menu-color;
+    }
+
+    .MuiOutlinedInput-input {
+      font-family: "Open Sans", sans-serif;
+      font-weight: 500;
+      padding: 10px 15px;
+      width: 75px;
+    }
+  }
+}

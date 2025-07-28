@@ -1,21 +1,30 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, useLoaderData } from "@tanstack/react-router";
 import { getDateTime } from "../../utils";
 import "../../styles/newRecord.scss";
 import { StyledButton } from "../../components/StyledButton";
 import ArrowBackOutlinedIcon from "@mui/icons-material/ArrowBackOutlined";
+import ItemRecord from "../../components/ItemRecord";
+import SaveOutlinedIcon from "@mui/icons-material/SaveOutlined";
+import { useState } from "react";
+import { IItem } from "../../models/IItem";
+import $api from "../../http/axios-client";
+
+async function fetchItems() {
+  const itemsRes = await $api.get("items");
+  return itemsRes.data ?? [];
+}
 
 export const Route = createFileRoute("/records/new")({
+  //   loader: fetchItems,
   component: RouteComponent,
 });
 
-const example = [
-  { name: "AAA Battery", current: 3, minimum: 10 },
-  { name: "Dymo Tape", current: 17, minimum: 15 },
-  { name: "CR2 Pen", current: 10, minimum: 20 },
-  { name: "Surface Charger", current: 20, minimum: 8 },
-];
-
 function RouteComponent() {
+  //   const itemsFetched = Route.useLoaderData();
+  //   console.log(itemsFetched);
+  //   const [items, setItems] = useState<IItem[]>(itemsFetched);
+  const [items, setItems] = useState<IItem[]>([]);
+
   return (
     <div className="new-record-page-container">
       <div className="title">
@@ -27,9 +36,17 @@ function RouteComponent() {
         <p>
           Complete Stock Take for <b>{getDateTime(Date())}</b>
         </p>
-        <StyledButton variant="contained">Submit Record</StyledButton>
+        <StyledButton variant="contained" startIcon={<SaveOutlinedIcon />}>
+          Submit Record
+        </StyledButton>
       </div>
-      <div className="items-container">//</div>
+      <div className="block-container">
+        <div className="items-container">
+          {items.map((i) => (
+            <ItemRecord {...i} />
+          ))}
+        </div>
+      </div>
     </div>
   );
 }

@@ -19,6 +19,7 @@ import Bin from "../components/Bin";
 import Edit from "../components/Edit";
 import { usePopup } from "../components/PopupWindow";
 import { AxiosError } from "axios";
+import { IItem } from "../models/IItem";
 
 export const Route = createFileRoute("/items")({
   component: RouteComponent,
@@ -29,14 +30,6 @@ const INPUT_DEFAULTS = {
   minimum: 0,
   price: 0,
 };
-
-interface IItem {
-  _id: any;
-  name: string;
-  minimum: number;
-  price: number;
-  addedBy: string;
-}
 
 function generateItemIcon(itemName: string) {
   return (
