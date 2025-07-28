@@ -13,6 +13,8 @@ import CancelOutlinedIcon from "@mui/icons-material/CancelOutlined";
 import CategoryOutlinedIcon from "@mui/icons-material/CategoryOutlined";
 import BodySection from "../components/BodySection";
 import PaginatedTable from "../components/PaginatedTable";
+import { StyledButton } from "../components/StyledButton";
+import AddIcon from "@mui/icons-material/Add";
 
 async function fetchRecords() {
   return "";
@@ -66,6 +68,12 @@ function HomeComponent() {
 
   return (
     <div className="homepage-container">
+      <div className="title-container">
+        <h1>Dashboard</h1>
+        <StyledButton variant="contained" startIcon={<AddIcon />}>
+          New Stock Take
+        </StyledButton>
+      </div>
       <div className="quantity-plates-container">
         {qPlates.map((p) => (
           <QuantityPlate

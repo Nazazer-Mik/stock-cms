@@ -26,7 +26,7 @@ export default function Header() {
       </div>
       <Link to="/">
         <SpeedIcon />
-        <div>Stock Dashboard</div>
+        <div>Stock Overview</div>
       </Link>
       <Link to="/items">
         <StorageIcon />

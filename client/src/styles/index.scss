@@ -11,6 +11,33 @@
     color: colors.$text-contrast;
   }
 
+  .title-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-direction: row;
+
+    margin-bottom: 30px;
+
+    h1 {
+      font-family: "Lexend", sans-serif;
+      font-size: 3rem;
+      color: colors.$secondary-color;
+      // color: colors.$menu-dark-color;
+    }
+
+    .MuiButton-contained {
+      background-color: colors.$positive-color !important;
+      font-size: 1.3rem;
+      padding: 10px 20px;
+
+      svg {
+        width: 25px;
+        height: 25px;
+      }
+    }
+  }
+
   .low-items-container {
     margin-top: 35px;
 
