@@ -1,0 +1,42 @@
+@use "../styles/colors" as colors;
+
+.new-record-page-container {
+  padding: 40px 50px;
+
+  .title {
+    background-color: colors.$text-color-bright;
+    border-radius: 10px;
+    padding: 20px 30px;
+
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+
+    .MuiButton-text {
+      font-size: 1.15rem;
+    }
+
+    .MuiButton-contained {
+      background-color: colors.$positive-color;
+      font-size: 1.15rem;
+    }
+
+    p {
+      font-family: "Poppins", sans-serif;
+      font-size: 1.25rem;
+      color: colors.$text-contrast;
+
+      b {
+        background-color: colors.$menu-dark-color;
+        color: colors.$text-color-bright;
+        padding: 5px 10px;
+        border-radius: 5px;
+        font-weight: 500;
+
+        margin-left: 5px;
+      }
+    }
+  }
+}

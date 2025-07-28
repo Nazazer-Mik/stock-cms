@@ -18,6 +18,9 @@
     flex-direction: row;
 
     margin-bottom: 30px;
+    padding-bottom: 30px;
+
+    border-bottom: 2px solid #a6abab;
 
     // border-radius: 10px;
     // background-color: colors.$text-color-bright;
@@ -27,7 +30,7 @@
       display: flex;
       justify-content: flex-start;
       align-items: center;
-      gap: 15px;
+      gap: 20px;
       flex-direction: row;
 
       h1 {
@@ -63,6 +66,10 @@
         height: 25px;
       }
     }
+  }
+
+  .low-items-title {
+    border-bottom: 2px solid #a6abab;
   }
 
   .low-items-container {

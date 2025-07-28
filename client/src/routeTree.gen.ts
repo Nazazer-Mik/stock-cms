@@ -15,6 +15,7 @@ import { Route as UsersImport } from './routes/users'
 import { Route as ItemsImport } from './routes/items'
 import { Route as AuthenticationImport } from './routes/authentication'
 import { Route as IndexImport } from './routes/index'
+import { Route as RecordsNewImport } from './routes/records/new'
 import { Route as AuthenticationRegisterImport } from './routes/authentication.register'
 import { Route as AuthenticationLoginImport } from './routes/authentication.login'
 
@@ -41,6 +42,12 @@ const AuthenticationRoute = AuthenticationImport.update({
 const IndexRoute = IndexImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRoute,
+} as any)
+
+const RecordsNewRoute = RecordsNewImport.update({
+  id: '/records/new',
+  path: '/records/new',
   getParentRoute: () => rootRoute,
 } as any)
 
@@ -102,6 +109,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticationRegisterImport
       parentRoute: typeof AuthenticationImport
     }
+    '/records/new': {
+      id: '/records/new'
+      path: '/records/new'
+      fullPath: '/records/new'
+      preLoaderRoute: typeof RecordsNewImport
+      parentRoute: typeof rootRoute
+    }
   }
 }
 
@@ -128,6 +142,7 @@ export interface FileRoutesByFullPath {
   '/users': typeof UsersRoute
   '/authentication/login': typeof AuthenticationLoginRoute
   '/authentication/register': typeof AuthenticationRegisterRoute
+  '/records/new': typeof RecordsNewRoute
 }
 
 export interface FileRoutesByTo {
@@ -137,6 +152,7 @@ export interface FileRoutesByTo {
   '/users': typeof UsersRoute
   '/authentication/login': typeof AuthenticationLoginRoute
   '/authentication/register': typeof AuthenticationRegisterRoute
+  '/records/new': typeof RecordsNewRoute
 }
 
 export interface FileRoutesById {
@@ -147,6 +163,7 @@ export interface FileRoutesById {
   '/users': typeof UsersRoute
   '/authentication/login': typeof AuthenticationLoginRoute
   '/authentication/register': typeof AuthenticationRegisterRoute
+  '/records/new': typeof RecordsNewRoute
 }
 
 export interface FileRouteTypes {
@@ -158,6 +175,7 @@ export interface FileRouteTypes {
     | '/users'
     | '/authentication/login'
     | '/authentication/register'
+    | '/records/new'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -166,6 +184,7 @@ export interface FileRouteTypes {
     | '/users'
     | '/authentication/login'
     | '/authentication/register'
+    | '/records/new'
   id:
     | '__root__'
     | '/'
@@ -174,6 +193,7 @@ export interface FileRouteTypes {
     | '/users'
     | '/authentication/login'
     | '/authentication/register'
+    | '/records/new'
   fileRoutesById: FileRoutesById
 }
 
@@ -182,6 +202,7 @@ export interface RootRouteChildren {
   AuthenticationRoute: typeof AuthenticationRouteWithChildren
   ItemsRoute: typeof ItemsRoute
   UsersRoute: typeof UsersRoute
+  RecordsNewRoute: typeof RecordsNewRoute
 }
 
 const rootRouteChildren: RootRouteChildren = {
@@ -189,6 +210,7 @@ const rootRouteChildren: RootRouteChildren = {
   AuthenticationRoute: AuthenticationRouteWithChildren,
   ItemsRoute: ItemsRoute,
   UsersRoute: UsersRoute,
+  RecordsNewRoute: RecordsNewRoute,
 }
 
 export const routeTree = rootRoute
@@ -204,7 +226,8 @@ export const routeTree = rootRoute
         "/",
         "/authentication",
         "/items",
-        "/users"
+        "/users",
+        "/records/new"
       ]
     },
     "/": {
@@ -230,6 +253,9 @@ export const routeTree = rootRoute
     "/authentication/register": {
       "filePath": "authentication.register.tsx",
       "parent": "/authentication"
+    },
+    "/records/new": {
+      "filePath": "records/new.tsx"
     }
   }
 }

@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import "../styles/index.scss";
 import { useState } from "react";
 import $api from "../http/axios-client";
@@ -31,7 +31,7 @@ const items = [
   { name: "AAA Batteries", current: 3, minimum: 10 },
   { name: "HDMI Cable", current: 0, minimum: 5 },
   { name: "HDMI - Mini DP", current: 3, minimum: 8 },
-  { name: "Clickers", current: 3, minimum: 3 },
+  { name: "Clickers", current: 2, minimum: 3 },
   { name: "Surface Chargers", current: 0, minimum: 10 },
   { name: "AAAA Batteries", current: 3, minimum: 20 },
 ];
@@ -65,7 +65,7 @@ function HomeComponent() {
   ];
 
   // Table setup
-  const headers = ["Date", "Completed by", "Missing items"];
+  const headers = ["Completed by Agent", "Date", "Missing items"];
 
   return (
     <div className="homepage-container">
@@ -76,9 +76,11 @@ function HomeComponent() {
           </div>
           <h1>Dashboard</h1>
         </div>
-        <StyledButton variant="contained" startIcon={<AddIcon />}>
-          New Stock Take
-        </StyledButton>
+        <Link to="/records/new">
+          <StyledButton variant="contained" startIcon={<AddIcon />}>
+            New Stock Take
+          </StyledButton>
+        </Link>
       </div>
       <div className="quantity-plates-container">
         {qPlates.map((p) => (
@@ -92,7 +94,7 @@ function HomeComponent() {
         ))}
       </div>
       <ElementsContainer>
-        <p>Stock Replenishment List</p>
+        <p className="low-items-title">Stock Replenishment List</p>
         <div className="low-items-container">
           {items.map((i) => (
             <LowItem
@@ -112,7 +114,7 @@ function HomeComponent() {
       >
         <PaginatedTable
           headers={headers}
-          data={[["19.05.2025", "Anonymous Bobr", "3"]]}
+          data={[["Anonymous Bobr", "19.05.2025", "3"]]}
           keyIndex={0}
           page={1}
           pages={1}
