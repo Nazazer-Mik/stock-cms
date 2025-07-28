@@ -1,6 +1,7 @@
 import { model, Schema } from "mongoose";
 
 export interface IItem {
+  _id?: string;
   name: string;
   minimum: number;
   price: number;

@@ -18,18 +18,29 @@ const theme = createTheme({
 });
 
 interface IItemRecordProps {
+  _id: string;
   name: string;
   minimum: number;
 }
 
-export default function ItemRecord({ name, minimum }: IItemRecordProps) {
+export default function ItemRecord({ _id, name, minimum }: IItemRecordProps) {
   return (
     <div className="item-record-tile">
       <p>{name}</p>
       <div className="numbers">
         <p>Expected: {minimum}</p>
         <ThemeProvider theme={theme}>
-          <TextField variant="outlined" placeholder="Count" type="number" />
+          <TextField
+            variant="outlined"
+            placeholder="Count"
+            type="number"
+            name={_id}
+            slotProps={{
+              htmlInput: {
+                min: 0,
+              },
+            }}
+          />
         </ThemeProvider>
       </div>
     </div>
