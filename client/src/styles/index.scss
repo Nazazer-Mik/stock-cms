@@ -19,17 +19,44 @@
 
     margin-bottom: 30px;
 
-    h1 {
-      font-family: "Lexend", sans-serif;
-      font-size: 3rem;
-      color: colors.$secondary-color;
-      // color: colors.$menu-dark-color;
+    // border-radius: 10px;
+    // background-color: colors.$text-color-bright;
+    // padding: 20px 40px;
+
+    .title {
+      display: flex;
+      justify-content: flex-start;
+      align-items: center;
+      gap: 15px;
+      flex-direction: row;
+
+      h1 {
+        font-family: "Lexend", sans-serif;
+        font-size: 3rem;
+        color: colors.$secondary-color;
+        // color: colors.$menu-dark-color;
+      }
+
+      div {
+        background-color: colors.$text-color-bright;
+        // box-shadow: 0 0 5px rgba(0, 0, 0, 0.3);
+        border-radius: 100px;
+        padding: 10px;
+      }
+
+      svg {
+        width: 35px;
+        height: 35px;
+        color: colors.$positive-color;
+        // color: colors.$positive-color;
+        box-sizing: content-box;
+      }
     }
 
     .MuiButton-contained {
       background-color: colors.$positive-color !important;
       font-size: 1.3rem;
-      padding: 10px 20px;
+      padding: 7px 20px;
 
       svg {
         width: 25px;

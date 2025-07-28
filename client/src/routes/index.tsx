@@ -15,6 +15,7 @@ import BodySection from "../components/BodySection";
 import PaginatedTable from "../components/PaginatedTable";
 import { StyledButton } from "../components/StyledButton";
 import AddIcon from "@mui/icons-material/Add";
+import RocketLaunchOutlinedIcon from "@mui/icons-material/RocketLaunchOutlined";
 
 async function fetchRecords() {
   return "";
@@ -69,7 +70,12 @@ function HomeComponent() {
   return (
     <div className="homepage-container">
       <div className="title-container">
-        <h1>Dashboard</h1>
+        <div className="title">
+          <div>
+            <RocketLaunchOutlinedIcon />
+          </div>
+          <h1>Dashboard</h1>
+        </div>
         <StyledButton variant="contained" startIcon={<AddIcon />}>
           New Stock Take
         </StyledButton>
