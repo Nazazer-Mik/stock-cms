@@ -29,11 +29,7 @@ export default function ItemRecord({ name, minimum }: IItemRecordProps) {
       <div className="numbers">
         <p>Expected: {minimum}</p>
         <ThemeProvider theme={theme}>
-          <TextField
-            variant="outlined"
-            placeholder="Item quantity"
-            type="number"
-          />
+          <TextField variant="outlined" placeholder="Count" type="number" />
         </ThemeProvider>
       </div>
     </div>

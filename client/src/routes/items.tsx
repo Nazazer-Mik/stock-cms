@@ -62,6 +62,7 @@ function RouteComponent() {
             params: {
               search: options.search,
               page: options.pageNumber,
+              pageSize: 20,
             },
           })
         ).data;

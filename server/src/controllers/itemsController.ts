@@ -29,19 +29,33 @@ export default class ItemsController {
   }
 
   static async getAll(req: Request, res: Response, next: NextFunction) {
-    const params = req.query as unknown as IParams;
+    const params = req.query as unknown as IParams & {
+      pageSize: number | string;
+    };
 
     try {
-      const items = await ItemModel.find({
+      const resObj = {} as any;
+
+      const itemsQuery = ItemModel.find({
         $or: [{ name: { $regex: params.search, $options: "i" } }],
       })
         .select("name minimum price addedBy")
-        .sort({ name: "asc" })
-        .skip((params.page - 1) * PAGE_SIZE)
-        .limit(PAGE_SIZE);
-      const pagesTotal = Math.ceil((await ItemModel.find()).length / PAGE_SIZE);
+        .sort({ name: "asc" });
 
-      return res.status(200).json({ items, options: { pagesTotal } });
+      if (params.pageSize != "max") {
+        const size = params.pageSize as number;
+        itemsQuery.skip((params.page - 1) * size).limit(size);
+        const items = await itemsQuery.exec();
+        const pagesTotal = Math.ceil((await ItemModel.find()).length / size);
+
+        resObj.items = items;
+        resObj.options = { pagesTotal };
+      } else {
+        const items = await itemsQuery.exec();
+        resObj.items = items;
+      }
+
+      return res.status(200).json(resObj);
     } catch (e) {
       next(e);
     }

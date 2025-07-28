@@ -10,20 +10,25 @@ import { IItem } from "../../models/IItem";
 import $api from "../../http/axios-client";
 
 async function fetchItems() {
-  const itemsRes = await $api.get("items");
-  return itemsRes.data ?? [];
+  const itemsRes = await $api.get("items", {
+    params: {
+      search: "",
+      pageSize: "max",
+    },
+  });
+  return itemsRes.data.items ?? [];
 }
 
 export const Route = createFileRoute("/records/new")({
-  //   loader: fetchItems,
+  loader: fetchItems,
   component: RouteComponent,
 });
 
 function RouteComponent() {
-  //   const itemsFetched = Route.useLoaderData();
-  //   console.log(itemsFetched);
-  //   const [items, setItems] = useState<IItem[]>(itemsFetched);
-  const [items, setItems] = useState<IItem[]>([]);
+  const itemsFetched = Route.useLoaderData();
+  console.log(itemsFetched);
+  const [items, setItems] = useState<IItem[]>(itemsFetched);
+  //   const [items, setItems] = useState<IItem[]>([]);
 
   return (
     <div className="new-record-page-container">
