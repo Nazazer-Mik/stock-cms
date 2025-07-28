@@ -10,6 +10,7 @@ body {
   // background-color: colors.$text-color !important;
   // background-color: colors.$light-color !important;
   overflow-x: hidden;
+  min-height: 100vh;
 }
 
 h2 {
@@ -30,5 +31,4 @@ p.error {
 
 .page-container {
   width: 100%;
-  min-height: calc(94vh);
 }

@@ -8,6 +8,13 @@ export const Route = createFileRoute("/records/new")({
   component: RouteComponent,
 });
 
+const example = [
+  { name: "AAA Battery", current: 3, minimum: 10 },
+  { name: "Dymo Tape", current: 17, minimum: 15 },
+  { name: "CR2 Pen", current: 10, minimum: 20 },
+  { name: "Surface Charger", current: 20, minimum: 8 },
+];
+
 function RouteComponent() {
   return (
     <div className="new-record-page-container">
@@ -22,6 +29,7 @@ function RouteComponent() {
         </p>
         <StyledButton variant="contained">Submit Record</StyledButton>
       </div>
+      <div className="items-container">//</div>
     </div>
   );
 }

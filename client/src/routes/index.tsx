@@ -16,6 +16,7 @@ import PaginatedTable from "../components/PaginatedTable";
 import { StyledButton } from "../components/StyledButton";
 import AddIcon from "@mui/icons-material/Add";
 import RocketLaunchOutlinedIcon from "@mui/icons-material/RocketLaunchOutlined";
+import AccountCircleIcon from "@mui/icons-material/AccountCircle";
 
 async function fetchRecords() {
   return "";
@@ -114,7 +115,18 @@ function HomeComponent() {
       >
         <PaginatedTable
           headers={headers}
-          data={[["Anonymous Bobr", "19.05.2025", "3"]]}
+          data={[
+            [
+              <div style={{ display: "flex", alignItems: "center" }}>
+                <AccountCircleIcon
+                  style={{ width: "35px", height: "35px", marginRight: "15px" }}
+                />
+                <div>Anonymous Bobr</div>
+              </div>,
+              "19.05.2025",
+              "3",
+            ],
+          ]}
           keyIndex={0}
           page={1}
           pages={1}
