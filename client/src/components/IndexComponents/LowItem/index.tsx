@@ -20,7 +20,7 @@ export default function LowItem({
   return (
     <div className="low-item-component">
       <div className="name">
-        <div>{name}</div>
+        <div title={name}>{name}</div>
       </div>
       <div className="quantity" style={{ backgroundColor: color }}>
         {current == 0 && (
