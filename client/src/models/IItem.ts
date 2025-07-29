@@ -4,4 +4,5 @@ export interface IItem {
   minimum: number;
   price: number;
   addedBy: string;
+  current?: number;
 }

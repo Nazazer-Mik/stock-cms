@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import "../styles/index.scss";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import $api from "../http/axios-client";
 import ElementsContainer from "../components/ElementsContainer";
 import LowItem from "../components/IndexComponents/LowItem";
@@ -17,30 +17,33 @@ import { StyledButton } from "../components/StyledButton";
 import AddIcon from "@mui/icons-material/Add";
 import RocketLaunchOutlinedIcon from "@mui/icons-material/RocketLaunchOutlined";
 import AccountCircleIcon from "@mui/icons-material/AccountCircle";
-
-async function fetchRecords() {
-  const allRecords = (await $api.get("records")).data.records;
-  const lastRecord = (await $api.get(`records/${allRecords[0]._id}`)).data;
-
-  console.log(lastRecord);
-
-  return "";
-}
+import { IRecord } from "../models/IRecord";
+import { getDateTime, ITableOptions } from "../utils";
 
 export const Route = createFileRoute("/")({
-  loader: fetchRecords,
   gcTime: 0,
   component: HomeComponent,
 });
 
-const items = [
-  { name: "AAA Batteries", current: 3, minimum: 10 },
-  { name: "HDMI Cable", current: 0, minimum: 5 },
-  { name: "HDMI - Mini DP", current: 3, minimum: 8 },
-  { name: "Clickers", current: 2, minimum: 3 },
-  { name: "Surface Chargers", current: 0, minimum: 10 },
-  { name: "AAAA Batteries", current: 3, minimum: 20 },
-];
+function getQuantities(rec: IRecord | undefined) {
+  const total = rec?.items?.length || 0;
+
+  let out = 0,
+    low = 0,
+    good = 0;
+
+  rec?.items?.filter((i) => {
+    if (i.current == 0) {
+      out += 1;
+    } else if (i.current! < i.minimum) {
+      low += 1;
+    } else {
+      good += 1;
+    }
+  });
+
+  return { total, out, low, good };
+}
 
 function getMaxDigits(arr: any[], key: string) {
   let max = 0;
@@ -55,23 +58,88 @@ function getMaxDigits(arr: any[], key: string) {
 }
 
 function HomeComponent() {
-  // const [allRecords, lastFullRecord] = Route.useLoaderData() as [
-  //   StockMinRecord[],
-  //   StockMinRecord,
-  // ];
+  const [allRecords, setAllRecords] = useState<IRecord[]>([]);
+  const [options, setOptions] = useState<ITableOptions>({
+    pageNumber: 1,
+    pagesTotal: 1,
+    search: "",
+  });
 
-  const maxDigits = getMaxDigits(items, "minimum") * 2 + 1; // curr + / + min
+  const [lastRecord, setLastRecord] = useState<IRecord>();
+
+  const fetchRecords = async () => {
+    const allRecordsData = (
+      await $api.get("records", {
+        params: {
+          page: options.pageNumber,
+        },
+      })
+    ).data as {
+      records: IRecord[];
+      pagesTotal: number;
+    };
+
+    setAllRecords(allRecordsData.records);
+    setOptions({ ...options, pagesTotal: allRecordsData.pagesTotal });
+
+    const lastRecord = (
+      await $api.get(`records/${allRecordsData.records[0]._id}`)
+    ).data;
+
+    setLastRecord(lastRecord);
+  };
+
+  useEffect(() => {
+    fetchRecords();
+  }, [options.pageNumber]);
 
   // Quantity plates
+  const q = getQuantities(lastRecord);
+
   const qPlates = [
-    { title: "Total Items", icon: <CategoryOutlinedIcon />, color: "#0CBAD5" },
-    { title: "Out of Stock", icon: <CancelOutlinedIcon />, color: "#c64d4b" },
-    { title: "Low Stock", icon: <WarningAmberIcon />, color: "#c86900" },
-    { title: "Well Stocked", icon: <TaskAltIcon />, color: "#7ebf00" },
+    {
+      title: "Total Items",
+      icon: <CategoryOutlinedIcon />,
+      color: "#0CBAD5",
+      quantity: q.total,
+    },
+    {
+      title: "Out of Stock",
+      icon: <CancelOutlinedIcon />,
+      color: "#c64d4b",
+      quantity: q.out,
+    },
+    {
+      title: "Low Stock",
+      icon: <WarningAmberIcon />,
+      color: "#c86900",
+      quantity: q.low,
+    },
+    {
+      title: "Well Stocked",
+      icon: <TaskAltIcon />,
+      color: "#7ebf00",
+      quantity: q.good,
+    },
   ];
+
+  // Low plates
+  const lowItems =
+    lastRecord?.items?.filter((i) => i.current! < i.minimum) || [];
+  const maxDigits = getMaxDigits(lowItems, "minimum") * 2 + 1; // curr + / + min
 
   // Table setup
   const headers = ["Completed by Agent", "Date", "Missing items"];
+  const tableData = allRecords.map((r) => [
+    <div style={{ display: "flex", alignItems: "center" }}>
+      <AccountCircleIcon
+        style={{ width: "35px", height: "35px", marginRight: "15px" }}
+      />
+      <div>{r.agent}</div>
+    </div>,
+    getDateTime(r.completed),
+    r.missing,
+  ]);
 
   return (
     <div className="homepage-container">
@@ -90,23 +158,17 @@ function HomeComponent() {
       </div>
       <div className="quantity-plates-container">
         {qPlates.map((p) => (
-          <QuantityPlate
-            key={p.title}
-            title={p.title}
-            icon={p.icon}
-            quantity={5}
-            color={p.color}
-          />
+          <QuantityPlate key={p.title} {...p} />
         ))}
       </div>
       <ElementsContainer>
         <p className="low-items-title">Stock Replenishment List</p>
         <div className="low-items-container">
-          {items.map((i) => (
+          {lowItems.map((i) => (
             <LowItem
               key={i.name}
               name={i.name}
-              current={i.current}
+              current={i.current!}
               minimum={i.minimum}
               maxDigits={maxDigits}
             />
@@ -120,22 +182,11 @@ function HomeComponent() {
       >
         <PaginatedTable
           headers={headers}
-          data={[
-            [
-              <div style={{ display: "flex", alignItems: "center" }}>
-                <AccountCircleIcon
-                  style={{ width: "35px", height: "35px", marginRight: "15px" }}
-                />
-                <div>Anonymous Bobr</div>
-              </div>,
-              "19.05.2025",
-              "3",
-            ],
-          ]}
+          data={tableData}
           keyIndex={0}
-          page={1}
-          pages={1}
-          setPage={() => {}}
+          page={options.pageNumber}
+          pages={options.pagesTotal}
+          setPage={(page) => setOptions({ ...options, pageNumber: page })}
         />
       </BodySection>
     </div>
