@@ -19,6 +19,11 @@ import RocketLaunchOutlinedIcon from "@mui/icons-material/RocketLaunchOutlined";
 import AccountCircleIcon from "@mui/icons-material/AccountCircle";
 
 async function fetchRecords() {
+  const allRecords = (await $api.get("records")).data.records;
+  const lastRecord = (await $api.get(`records/${allRecords[0]._id}`)).data;
+
+  console.log(lastRecord);
+
   return "";
 }
 

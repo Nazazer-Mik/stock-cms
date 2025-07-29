@@ -4,6 +4,30 @@ import { IItem } from "../models/item-model";
 import RecordModel from "../models/record-model";
 
 export default class RecordsController {
+  static async getAll(req: Request, res: Response, next: NextFunction) {
+    try {
+      const records = await RecordModel.find()
+        .select("agent completed missing")
+        .sort({ completed: "desc" });
+
+      res.status(200).json({ records });
+    } catch (e) {
+      next(e);
+    }
+  }
+
+  static async getOne(req: Request, res: Response, next: NextFunction) {
+    const _id = req.params._id;
+
+    try {
+      const record = (await RecordModel.find({ _id }))[0];
+
+      res.status(200).json({ ...record });
+    } catch (e) {
+      next(e);
+    }
+  }
+
   static async createOne(req: AuthRequest, res: Response, next: NextFunction) {
     const userName = req.user?.name;
     const items = req.body.items as (IItem & { current: number })[];
