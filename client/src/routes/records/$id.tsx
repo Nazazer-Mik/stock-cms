@@ -40,6 +40,9 @@ function RouteComponent() {
     })();
   }, []);
 
+  // Table setup
+  const tableData = record?.items?.map((i) => [i.name, i.current!, i.minimum]);
+
   console.log(record);
 
   return (
@@ -64,7 +67,7 @@ function RouteComponent() {
             description=""
             icon={<HistoryOutlinedIcon style={{ color: "#435058" }} />}
           >
-            <RecordsTable />
+            {tableData ? <RecordsTable data={tableData} /> : "Loading..."}
           </BodySection>
         </div>
         <div className="right">
