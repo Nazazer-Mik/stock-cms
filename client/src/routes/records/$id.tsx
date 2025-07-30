@@ -6,25 +6,41 @@ import HistoryOutlinedIcon from "@mui/icons-material/HistoryOutlined";
 import ArrowBackOutlinedIcon from "@mui/icons-material/ArrowBackOutlined";
 import BodySection from "../../components/BodySection";
 
+import DetailsBlock from "../../components/RecordsComponents/DetailsBlock";
 import AccountCircleIcon from "@mui/icons-material/AccountCircle";
 import CalendarMonthIcon from "@mui/icons-material/CalendarMonth";
 import NotInterestedIcon from "@mui/icons-material/NotInterested";
+import RecordsTable from "../../components/RecordsComponents/RecordsTable";
+import $api from "../../http/axios-client";
+import { IRecord } from "../../models/IRecord";
+import { useEffect, useState } from "react";
+import { getDateTime } from "../../utils";
 
 export const Route = createFileRoute("/records/$id")({
   component: RouteComponent,
 });
 
-function DetailsBlock({ title, value }: { title: string; value: any }) {
-  return (
-    <div className="details-block">
-      <div>{title}</div>
-      <div>{value}</div>
-    </div>
-  );
+function checkFetched(item: any, value: any) {
+  return item ? value : "Loading...";
+}
+
+async function fetchData(id: string): Promise<IRecord> {
+  const record = await $api.get(`records/${id}`);
+  return record.data;
 }
 
 function RouteComponent() {
   const recordId = Route.useParams().id;
+  const [record, setRecord] = useState<IRecord>();
+
+  useEffect(() => {
+    (async () => {
+      const r = await fetchData(recordId);
+      setRecord(r);
+    })();
+  }, []);
+
+  console.log(record);
 
   return (
     <div className="existing-record-page-container">
@@ -36,7 +52,8 @@ function RouteComponent() {
         </Link>
         <div>
           <div>
-            Stock take record for <b>21.01.2025</b>
+            Stock take record for{" "}
+            <b>{record ? getDateTime(record?.completed) : "Loading..."}</b>
           </div>
         </div>
       </div>
@@ -47,7 +64,7 @@ function RouteComponent() {
             description=""
             icon={<HistoryOutlinedIcon style={{ color: "#435058" }} />}
           >
-            .
+            <RecordsTable />
           </BodySection>
         </div>
         <div className="right">
@@ -60,12 +77,21 @@ function RouteComponent() {
           <div className="record-details">
             <h3>Stock record details</h3>
             <div className="details-container">
-              <DetailsBlock title="Completed on:" value={"21.05.2025"} />
+              <DetailsBlock
+                title="Completed on:"
+                value={record ? getDateTime(record?.completed) : "Loading..."}
+                icon={<CalendarMonthIcon />}
+              />
               <DetailsBlock
                 title="Agent responsible for:"
-                value="Nazar Mikhailychenko"
+                value={checkFetched(record, record?.agent)}
+                icon={<AccountCircleIcon />}
               />
-              <DetailsBlock title="Total items missing:" value={"3"} />
+              <DetailsBlock
+                title="Total items missing:"
+                value={checkFetched(record, record?.missing)}
+                icon={<NotInterestedIcon />}
+              />
             </div>
           </div>
         </div>

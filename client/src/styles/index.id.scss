@@ -91,24 +91,6 @@
           justify-content: flex-start;
           align-items: flex-start;
           gap: 25px;
-
-          .details-block {
-            div {
-              font-size: 1.05rem;
-              font-weight: 500;
-            }
-
-            div:first-child {
-              font-family: "Open Sans", sans-serif;
-              color: colors.$menu-dark-color;
-              margin-bottom: 3px;
-            }
-
-            div:last-child {
-              color: colors.$text-contrast;
-              font-family: "Inter", sans-serif;
-            }
-          }
         }
       }
     }

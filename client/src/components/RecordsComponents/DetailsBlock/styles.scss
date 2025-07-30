@@ -1,0 +1,33 @@
+@use "../../../styles/colors" as colors;
+
+.records-details-block {
+  div {
+    font-size: 1.05rem;
+    font-weight: 500;
+  }
+
+  div:first-child {
+    font-family: "Open Sans", sans-serif;
+    color: colors.$menu-dark-color;
+    margin-bottom: 3px;
+  }
+
+  div:last-child {
+    color: colors.$text-contrast;
+    font-family: "Inter", sans-serif;
+
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    div {
+      display: block;
+    }
+
+    svg {
+      color: colors.$menu-dark-color;
+      width: 25px;
+      height: 25px;
+    }
+  }
+}
