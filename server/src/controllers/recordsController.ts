@@ -57,4 +57,16 @@ export default class RecordsController {
       next(e);
     }
   }
+
+  static async deleteOne(req: Request, res: Response, next: NextFunction) {
+    const _id = req.params._id;
+
+    try {
+      await RecordModel.deleteOne({ _id });
+
+      res.send("OK");
+    } catch (e) {
+      next(e);
+    }
+  }
 }
