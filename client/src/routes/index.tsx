@@ -139,6 +139,7 @@ function HomeComponent() {
     </div>,
     getDateTime(r.completed),
     r.missing,
+    `/records/${r._id}`,
   ]);
 
   return (
@@ -183,7 +184,8 @@ function HomeComponent() {
         <PaginatedTable
           headers={headers}
           data={tableData}
-          keyIndex={0}
+          keyIndex={3}
+          linkIndex={3}
           page={options.pageNumber}
           pages={options.pagesTotal}
           setPage={(page) => setOptions({ ...options, pageNumber: page })}

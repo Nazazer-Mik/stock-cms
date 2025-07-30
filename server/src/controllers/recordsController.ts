@@ -3,7 +3,7 @@ import { AuthRequest } from "../middlewares/auth-middleware";
 import { IItem } from "../models/item-model";
 import RecordModel from "../models/record-model";
 
-const PAGE_SIZE = 20;
+const PAGE_SIZE = 10;
 
 export default class RecordsController {
   static async getAll(req: Request, res: Response, next: NextFunction) {

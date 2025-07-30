@@ -9,6 +9,7 @@ import TableBody from "@mui/material/TableBody";
 import Paper from "@mui/material/Paper";
 import "./styles.scss";
 import { ReactNode } from "react";
+import { useLocation, useNavigate } from "@tanstack/react-router";
 
 const theme = createTheme({
   palette: {
@@ -32,6 +33,7 @@ interface IPaginatedTableProps {
   data: (string | ReactNode)[][] | null;
   pages: number;
   keyIndex: number;
+  linkIndex?: number;
   page: number;
   setPage: (page: number) => void;
 }
@@ -41,9 +43,13 @@ export default function PaginatedTable({
   data,
   pages,
   keyIndex,
+  linkIndex,
   page,
   setPage,
 }: IPaginatedTableProps) {
+  const location = useLocation().href;
+  const navigate = useNavigate({ from: location });
+
   return (
     <div className="paginated-table-container">
       <ThemeProvider theme={theme}>
@@ -67,6 +73,11 @@ export default function PaginatedTable({
                   <TableRow
                     sx={{ "&:last-child td, &:last-child th": { border: 0 } }}
                     key={row[keyIndex]?.toString()}
+                    onClick={() => {
+                      if (linkIndex) {
+                        navigate({ to: row[linkIndex] as string });
+                      }
+                    }}
                   >
                     {row.map((field, i) => {
                       if (i + 1 > headers.length) return;
