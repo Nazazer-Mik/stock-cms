@@ -26,7 +26,7 @@ $api.interceptors.response.use(
 
       try {
         const response = await axios.get(
-          `${import.meta.env.VITE_ENDPOINT_ADDRESS}/authentication/refresh`,
+          `${import.meta.env.VITE_ENDPOINT_ADDRESS}authentication/refresh`,
           { withCredentials: true }
         );
 

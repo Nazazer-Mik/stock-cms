@@ -35,8 +35,8 @@ export default class AuthenticationController {
 
       res.cookie("refreshToken", tokens.refreshToken, {
         httpOnly: true,
-        maxAge: 30 * 24 * 60 * 60 * 1000,
-      }); // 30 days
+        maxAge: 7 * 24 * 60 * 60 * 1000,
+      }); // 7 days
 
       res.status(200).json({ user: userDTO, accessToken: tokens.accessToken });
     } catch (e) {
@@ -62,8 +62,8 @@ export default class AuthenticationController {
 
       const userData = await UserService.login(email, password);
       res.cookie("refreshToken", userData.refreshToken, {
-        maxAge: 30 * 24 * 60 * 60 * 1000,
-        httpOnly: true, // 30 days
+        maxAge: 7 * 24 * 60 * 60 * 1000,
+        httpOnly: true, // 7 days
       });
 
       return res.status(200).json({ ...userData, refreshToken: undefined });

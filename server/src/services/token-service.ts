@@ -39,7 +39,7 @@ class TokenService {
       { ...payload },
       process.env.JWT_ACCESS_KEY as string,
       {
-        expiresIn: "30m",
+        expiresIn: "60m",
       }
     );
   }

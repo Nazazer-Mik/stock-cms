@@ -26,6 +26,7 @@ export default async function AuthMiddleware(
     const userData = (await TokenService.validateAccessToken(
       accessToken
     )) as UserDTO;
+
     if (!userData) {
       return next(ApiError.UnauthorizedError());
     }
