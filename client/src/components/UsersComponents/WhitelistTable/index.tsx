@@ -22,20 +22,19 @@ import AlertDialog from "../../AlertDialog";
 import Bin from "../../Bin";
 import { usePopup } from "../../PopupWindow";
 import { AxiosError } from "axios";
-
-interface IEmail {
-  email: string;
-  addedBy: string;
-  dateAdded: string;
-}
+import { IEmail } from "../../../models/IEmail";
+import { useUsersStore } from "../../../store/users-store";
 
 export default function WhitelistTable() {
+  const {
+    emails,
+    emailsOptions,
+    setEmailPage,
+    setEmailSearch,
+    fetchEmailData,
+  } = useUsersStore();
+
   const showPopup = usePopup();
-  const [emailsData, setEmailsData] = useState<{
-    emails: IEmail[];
-    options: ITableOptions;
-  }>({ emails: [], options: { ...DEFAULT_TABLE_OPTIONS } });
-  const debouncedEmailSearch = useDebounce(emailsData.options.search, 300);
 
   const emailsTableHeader = [
     "Email address",
@@ -43,41 +42,14 @@ export default function WhitelistTable() {
     "Date added",
     "Actions",
   ];
-  const emailsArray = emailsData.emails.length
-    ? emailsData.emails.map((e) => [
+  const emailsArray = emails.length
+    ? emails.map((e) => [
         e.email,
         e.addedBy,
         getDateTime(e.dateAdded),
         <Bin deleteFunction={() => openRemDialog(e.email)} />,
       ])
     : null;
-
-  const fetchData = async () => {
-    try {
-      const emailsDataRes = (
-        await $api.get("users/whitelist", {
-          params: {
-            search: emailsData.options.search,
-            page: emailsData.options.pageNumber,
-          },
-        })
-      ).data;
-
-      setEmailsData({
-        emails: emailsDataRes.emails,
-        options: {
-          ...emailsData.options,
-          pagesTotal: emailsDataRes.options.pagesTotal,
-        },
-      });
-    } catch (e) {
-      console.log(e);
-    }
-  };
-
-  useEffect(() => {
-    fetchData();
-  }, [debouncedEmailSearch, emailsData.options.pageNumber]);
 
   // Remove Email dialog setup
   const [remDialogOpen, setRemDialogOpen] = useState(false);
@@ -100,7 +72,7 @@ export default function WhitelistTable() {
           email: emailToDelete,
         },
       });
-      await fetchData();
+      await fetchEmailData();
 
       closeRemDialog();
       showPopup("Email successfully deleted!", "SUCCESS");
@@ -126,7 +98,7 @@ export default function WhitelistTable() {
       await $api.post("users/whitelist", {
         email,
       });
-      await fetchData();
+      await fetchEmailData();
 
       onDialogClose();
       showPopup("Email successfully added!", "SUCCESS");
@@ -155,13 +127,8 @@ export default function WhitelistTable() {
         description="Manage email addresses allowed for registration"
         icon={<EmailIcon />}
         searchPlaceholder="Search emails..."
-        searchValue={emailsData.options.search}
-        setSearchValue={(val: string) =>
-          setEmailsData({
-            ...emailsData,
-            options: { ...emailsData.options, search: val },
-          })
-        }
+        searchValue={emailsOptions.search}
+        setSearchValue={setEmailSearch}
       >
         <div className="button-panel">
           <StyledButton
@@ -175,15 +142,10 @@ export default function WhitelistTable() {
         <PaginatedTable
           headers={emailsTableHeader}
           data={emailsArray}
-          pages={emailsData.options.pagesTotal}
+          pages={emailsOptions.pagesTotal}
           keyIndex={0}
-          page={emailsData.options.pageNumber}
-          setPage={(v) =>
-            setEmailsData({
-              ...emailsData,
-              options: { ...emailsData.options, pageNumber: v },
-            })
-          }
+          page={emailsOptions.pageNumber}
+          setPage={setEmailPage}
         />
       </BodySection>
       <StyledDialog
