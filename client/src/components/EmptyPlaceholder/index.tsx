@@ -13,7 +13,7 @@ export default function EmptyPlaceholder({
 }: EmptyPlaceholderProps) {
   return (
     <div className="empty-placeholder">
-      <p>{message}</p> {icon}
+      <p className="placeholder-text">{message}</p> {icon}
     </div>
   );
 }

@@ -186,6 +186,7 @@ function HomeComponent() {
         title="Stock Take History"
         description="History of completed inventory checks"
         icon={<HistoryOutlinedIcon />}
+        hideIndent={tableData.length === 0}
       >
         {tableData.length ? (
           <PaginatedTable

@@ -1,24 +1,41 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import {
-  PopupPropsType,
   TStatus,
   usePopupWindowContext,
   usePopupWindowSetterContext,
 } from "./popupContext";
 import "./styles.scss";
 
+import { FaCheckSquare } from "react-icons/fa";
+import { FaExclamationTriangle } from "react-icons/fa";
+import { FaTimesCircle } from "react-icons/fa";
+
+const CUSTOMIZATION = {
+  SUCCESS: {
+    color: "#7ebf00",
+    progressColor: "#a8e050",
+    icon: <FaCheckSquare />,
+  },
+  WARNING: {
+    color: "#df7100",
+    progressColor: "#ffb366",
+    icon: <FaExclamationTriangle />,
+  },
+  FAILURE: {
+    color: "#c20000",
+    progressColor: "#ff6666",
+    icon: <FaTimesCircle />,
+  },
+};
+
 export default function PopupWindow() {
   const options = usePopupWindowContext();
   const setOptions = usePopupWindowSetterContext();
-
-  const colorSet = {
-    SUCCESS: "#7ebf00",
-    WARNING: "#df7100",
-    FAILURE: "#c20000",
-  };
+  const [animationRunId, setAnimationRunId] = useState(0);
 
   useEffect(() => {
     if (options.show) {
+      setAnimationRunId((prev) => prev + 1);
       setTimeout(() => {
         setTimeout(() => {
           setOptions({ ...options, show: false });
@@ -30,9 +47,15 @@ export default function PopupWindow() {
   return (
     <div
       className={`popup-window ${options.show ? "" : "hidden-window"}`}
-      style={{ backgroundColor: colorSet[options.status] }}
+      style={{ backgroundColor: CUSTOMIZATION[options.status].color }}
     >
+      {CUSTOMIZATION[options.status].icon}
       {options.text}
+      <div
+        key={animationRunId}
+        className={`progress-bar ${options.show ? "active" : ""}`}
+        style={{ backgroundColor: CUSTOMIZATION[options.status].progressColor }}
+      />
     </div>
   );
 }

@@ -9,18 +9,58 @@
 
   padding: 20px 30px;
   pointer-events: none;
-  border-radius: 10px;
+  border-radius: 8px;
 
   color: white;
   font-family: "Inter", serif;
   font-size: 1.3rem;
   font-weight: 500;
   text-shadow: 0 0 5px rgba(0, 0, 0, 0.5);
-  box-shadow: 3px 3px 5px rgba(0, 0, 0, 0.3);
+  box-shadow:
+    0px 0px 10px rgba(0, 0, 0, 0.1),
+    0px 0px 15px rgba(0, 0, 0, 0.15),
+    0px 0px 20px rgba(0, 0, 0, 0.1);
 
   transition: all 150ms ease-out;
+  overflow: hidden;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+
+  svg {
+    width: 25px;
+    height: 25px;
+  }
+
+  .progress-bar {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    height: 5px;
+    width: 100%;
+    animation: progressBarAnimation 3.65s linear;
+    animation-delay: 0.3s;
+    animation-fill-mode: backwards;
+    animation-iteration-count: infinite;
+    animation-play-state: paused;
+
+    &.active {
+      animation-play-state: running;
+    }
+  }
 
   &.hidden-window {
     transform: translateX(-50%) translateY(250%);
+  }
+}
+
+@keyframes progressBarAnimation {
+  from {
+    width: 100%;
+  }
+  to {
+    width: 0%;
   }
 }

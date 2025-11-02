@@ -11,6 +11,7 @@ interface IBodySectionParams {
   children: ReactNode;
   searchValue?: string;
   setSearchValue?: (val: string) => void;
+  hideIndent?: boolean;
 }
 
 export default function BodySection({
@@ -21,6 +22,7 @@ export default function BodySection({
   children,
   searchValue,
   setSearchValue,
+  hideIndent = false,
 }: IBodySectionParams) {
   return (
     <div className="users-section-container">
@@ -43,7 +45,12 @@ export default function BodySection({
           </div>
         )}
       </div>
-      <div className="section-body">{children}</div>
+      <div
+        className="section-body"
+        style={{ marginTop: hideIndent ? "0" : "5vh" }}
+      >
+        {children}
+      </div>
     </div>
   );
 }
