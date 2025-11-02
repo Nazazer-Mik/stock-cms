@@ -20,6 +20,8 @@ import Edit from "../components/Edit";
 import { usePopup } from "../components/PopupWindow";
 import { AxiosError } from "axios";
 import { IItem } from "../models/IItem";
+import EmptyPlaceholder from "../components/EmptyPlaceholder";
+import { FcAddDatabase } from "react-icons/fc";
 
 export const Route = createFileRoute("/items")({
   component: RouteComponent,
@@ -230,19 +232,31 @@ function RouteComponent() {
             Add Item
           </StyledButton>
         </div>
-        <PaginatedTable
-          headers={headers}
-          data={itemsArray}
-          pages={options.pagesTotal}
-          keyIndex={5}
-          page={options.pageNumber}
-          setPage={(v) =>
-            setOptions({
-              ...options,
-              pageNumber: v,
-            })
-          }
-        />
+        {itemsArray && itemsArray.length ? (
+          <PaginatedTable
+            headers={headers}
+            data={itemsArray}
+            pages={options.pagesTotal}
+            keyIndex={5}
+            page={options.pageNumber}
+            setPage={(v) =>
+              setOptions({
+                ...options,
+                pageNumber: v,
+              })
+            }
+          />
+        ) : (
+          <EmptyPlaceholder
+            message={
+              <>
+                No items here yet! Get started with{" "}
+                <u onClick={() => openDialog("create")}> creating one </u>
+              </>
+            }
+            icon={<FcAddDatabase />}
+          />
+        )}
       </BodySection>
       <StyledDialog
         title="Add new item to the list"

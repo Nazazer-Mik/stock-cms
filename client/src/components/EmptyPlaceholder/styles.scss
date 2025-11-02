@@ -1,0 +1,28 @@
+@use "../../styles/_colors.scss" as colors;
+
+.empty-placeholder {
+  width: 100%;
+  padding: 2rem 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+
+  p {
+    color: colors.$menu-color;
+    font-size: 1.2rem;
+    font-style: italic;
+    font-family: "Montserrat", sans-serif;
+    font-weight: 600;
+
+    u {
+      cursor: pointer;
+      text-decoration: underline 2px;
+    }
+  }
+
+  svg {
+    width: 30px;
+    height: 30px;
+  }
+}

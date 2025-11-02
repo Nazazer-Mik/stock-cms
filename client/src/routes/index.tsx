@@ -19,6 +19,8 @@ import RocketLaunchOutlinedIcon from "@mui/icons-material/RocketLaunchOutlined";
 import AccountCircleIcon from "@mui/icons-material/AccountCircle";
 import { IRecord } from "../models/IRecord";
 import { getDateTime, ITableOptions } from "../utils";
+import EmptyPlaceholder from "../components/EmptyPlaceholder";
+import { FcTodoList } from "react-icons/fc";
 
 export const Route = createFileRoute("/")({
   gcTime: 0,
@@ -164,32 +166,43 @@ function HomeComponent() {
       </div>
       <ElementsContainer>
         <p className="low-items-title">Stock Replenishment List</p>
-        <div className="low-items-container">
-          {lowItems.map((i) => (
-            <LowItem
-              key={i.name}
-              name={i.name}
-              current={i.current!}
-              minimum={i.minimum}
-              maxDigits={maxDigits}
-            />
-          ))}
-        </div>
+        {lowItems.length ? (
+          <div className="low-items-container">
+            {lowItems.map((i) => (
+              <LowItem
+                key={i.name}
+                name={i.name}
+                current={i.current!}
+                minimum={i.minimum}
+                maxDigits={maxDigits}
+              />
+            ))}
+          </div>
+        ) : (
+          <EmptyPlaceholder message="All caught up! No items to restock or order." />
+        )}
       </ElementsContainer>
       <BodySection
         title="Stock Take History"
         description="History of completed inventory checks"
         icon={<HistoryOutlinedIcon />}
       >
-        <PaginatedTable
-          headers={headers}
-          data={tableData}
-          keyIndex={3}
-          linkIndex={3}
-          page={options.pageNumber}
-          pages={options.pagesTotal}
-          setPage={(page) => setOptions({ ...options, pageNumber: page })}
-        />
+        {tableData.length ? (
+          <PaginatedTable
+            headers={headers}
+            data={tableData}
+            keyIndex={3}
+            linkIndex={3}
+            page={options.pageNumber}
+            pages={options.pagesTotal}
+            setPage={(page) => setOptions({ ...options, pageNumber: page })}
+          />
+        ) : (
+          <EmptyPlaceholder
+            message="No stock take records found..."
+            icon={<FcTodoList />}
+          />
+        )}
       </BodySection>
     </div>
   );
