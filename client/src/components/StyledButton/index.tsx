@@ -1,6 +1,4 @@
-import Button, { ButtonTypeMap } from "@mui/material/Button";
-import { PopperPlacementType } from "@mui/material/Popper";
-import Tooltip from "@mui/material/Tooltip";
+import Button from "@mui/material/Button";
 import { createTheme, ThemeProvider } from "@mui/material/styles";
 import { ReactNode } from "react";
 
@@ -10,6 +8,7 @@ interface IStyledButtonProps {
   children: any;
   onClick?: () => void;
   type?: "button" | "submit" | "reset" | undefined;
+  disabled?: boolean;
 }
 
 const theme = createTheme({
@@ -25,6 +24,11 @@ const theme = createTheme({
           fontFamily: "Inter, sans-serif",
           fontWeight: "400",
           fontSize: "1rem",
+
+          "&.Mui-disabled": {
+            color: "#e9f2f2 !important",
+            backgroundColor: "#818487 !important",
+          },
         },
       },
     },
@@ -37,6 +41,7 @@ export function StyledButton({
   children,
   onClick,
   type = "button",
+  disabled = false,
 }: IStyledButtonProps) {
   return (
     <ThemeProvider theme={theme}>
@@ -46,6 +51,7 @@ export function StyledButton({
         sx={{ textTransform: "none" }}
         onClick={onClick}
         type={type}
+        disabled={disabled}
       >
         {children}
       </Button>

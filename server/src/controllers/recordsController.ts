@@ -1,6 +1,6 @@
 import { NextFunction, Request, Response } from "express";
 import { AuthRequest } from "../middlewares/auth-middleware";
-import { IItem } from "../models/item-model";
+import ItemModel, { IItem } from "../models/item-model";
 import RecordModel from "../models/record-model";
 
 const PAGE_SIZE = 10;
@@ -20,7 +20,9 @@ export default class RecordsController {
         (await RecordModel.find()).length / PAGE_SIZE
       );
 
-      res.status(200).json({ records, pagesTotal });
+      const itemsTotal = await ItemModel.countDocuments({});
+
+      res.status(200).json({ records, pagesTotal, itemsTotal });
     } catch (e) {
       next(e);
     }

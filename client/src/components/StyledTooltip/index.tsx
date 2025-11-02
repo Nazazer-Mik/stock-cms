@@ -6,6 +6,7 @@ interface IStyledTooltipProps {
   title: string;
   placement: PopperPlacementType;
   children: any;
+  disabled?: boolean;
 }
 
 const theme = createTheme({
@@ -31,6 +32,7 @@ export function StyledTooltip({
   title,
   placement,
   children,
+  disabled = false,
 }: IStyledTooltipProps) {
   return (
     <ThemeProvider theme={theme}>
@@ -39,6 +41,10 @@ export function StyledTooltip({
         title={title}
         placement={placement}
         arrow
+        disableHoverListener={disabled}
+        disableFocusListener={disabled}
+        disableTouchListener={disabled}
+        disableInteractive={disabled}
       >
         {children}
       </Tooltip>

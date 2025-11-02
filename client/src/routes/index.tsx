@@ -1,4 +1,4 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import "../styles/index.scss";
 import { useEffect, useState } from "react";
 import $api from "../http/axios-client";
@@ -21,6 +21,7 @@ import { IRecord } from "../models/IRecord";
 import { getDateTime, ITableOptions } from "../utils";
 import EmptyPlaceholder from "../components/EmptyPlaceholder";
 import { FcTodoList } from "react-icons/fc";
+import { StyledTooltip } from "../components/StyledTooltip";
 
 export const Route = createFileRoute("/")({
   gcTime: 0,
@@ -60,12 +61,14 @@ function getMaxDigits(arr: any[], key: string) {
 }
 
 function HomeComponent() {
+  const navigate = useNavigate({ from: "/" });
   const [allRecords, setAllRecords] = useState<IRecord[]>([]);
   const [options, setOptions] = useState<ITableOptions>({
     pageNumber: 1,
     pagesTotal: 1,
     search: "",
   });
+  const [itemsTotal, setItemsTotal] = useState<number>(0);
 
   const [lastRecord, setLastRecord] = useState<IRecord>();
 
@@ -79,16 +82,20 @@ function HomeComponent() {
     ).data as {
       records: IRecord[];
       pagesTotal: number;
+      itemsTotal: number;
     };
 
     setAllRecords(allRecordsData.records);
     setOptions({ ...options, pagesTotal: allRecordsData.pagesTotal });
+    setItemsTotal(allRecordsData.itemsTotal);
 
-    const lastRecord = (
-      await $api.get(`records/${allRecordsData.records[0]._id}`)
-    ).data;
+    if (allRecordsData.records.length > 0) {
+      const lastRecord = (
+        await $api.get(`records/${allRecordsData.records[0]._id}`)
+      ).data;
 
-    setLastRecord(lastRecord);
+      setLastRecord(lastRecord);
+    }
   };
 
   useEffect(() => {
@@ -153,12 +160,25 @@ function HomeComponent() {
           </div>
           <h1>Dashboard</h1>
         </div>
-        <Link to="/records/new">
-          <StyledButton variant="contained" startIcon={<AddIcon />}>
-            New Stock Take
-          </StyledButton>
-        </Link>
+
+        <StyledTooltip
+          title="Add items before counting them!"
+          placement="bottom"
+          disabled={itemsTotal !== 0}
+        >
+          <div>
+            <StyledButton
+              variant="contained"
+              startIcon={<AddIcon />}
+              onClick={() => navigate({ to: "/records/new" })}
+              disabled={itemsTotal === 0}
+            >
+              New Stock Take
+            </StyledButton>
+          </div>
+        </StyledTooltip>
       </div>
+
       <div className="quantity-plates-container">
         {qPlates.map((p) => (
           <QuantityPlate key={p.title} {...p} />
