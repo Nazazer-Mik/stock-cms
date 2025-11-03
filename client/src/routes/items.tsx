@@ -22,6 +22,7 @@ import { AxiosError } from "axios";
 import { IItem } from "../models/IItem";
 import EmptyPlaceholder from "../components/EmptyPlaceholder";
 import { FcAddDatabase } from "react-icons/fc";
+import InvisibleCopy from "../components/InvisibleCopy";
 
 export const Route = createFileRoute("/items")({
   component: RouteComponent,
@@ -208,7 +209,7 @@ function RouteComponent() {
         generateItemIcon(i.name),
         i.minimum,
         i.price,
-        i.sku,
+        <InvisibleCopy>{i.sku}</InvisibleCopy>,
         i.link,
         i.addedBy,
         <div className="item-actions">
@@ -313,7 +314,7 @@ function RouteComponent() {
                   margin="none"
                   id="item-price"
                   name="item-price"
-                  type="number"
+                  type="float"
                   variant="outlined"
                   defaultValue={inputDefaults.price}
                   slotProps={{

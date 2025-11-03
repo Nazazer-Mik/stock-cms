@@ -110,7 +110,7 @@ function HomeComponent() {
       title: "Total Items",
       icon: <CategoryOutlinedIcon />,
       color: "#0CBAD5",
-      quantity: q.total,
+      quantity: itemsTotal,
     },
     {
       title: "Out of Stock",
