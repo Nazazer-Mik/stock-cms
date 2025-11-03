@@ -20,8 +20,8 @@ import AccountCircleIcon from "@mui/icons-material/AccountCircle";
 import { IRecord } from "../models/IRecord";
 import { getDateTime, ITableOptions } from "../utils";
 import EmptyPlaceholder from "../components/EmptyPlaceholder";
-import { FcTodoList } from "react-icons/fc";
 import { StyledTooltip } from "../components/StyledTooltip";
+import { FcDeleteDatabase } from "react-icons/fc";
 
 export const Route = createFileRoute("/")({
   gcTime: 0,
@@ -221,7 +221,7 @@ function HomeComponent() {
         ) : (
           <EmptyPlaceholder
             message="No stock take records found..."
-            icon={<FcTodoList />}
+            icon={<FcDeleteDatabase />}
           />
         )}
       </BodySection>

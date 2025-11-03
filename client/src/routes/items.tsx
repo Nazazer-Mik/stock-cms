@@ -31,6 +31,8 @@ const INPUT_DEFAULTS = {
   name: "",
   minimum: 0,
   price: 0,
+  sku: "",
+  link: "",
 };
 
 function generateItemIcon(itemName: string) {
@@ -195,6 +197,8 @@ function RouteComponent() {
     "Item name",
     "Minimum stock",
     "Price",
+    "SKU",
+    "Product URL",
     "Added by",
     "Actions",
   ];
@@ -204,6 +208,8 @@ function RouteComponent() {
         generateItemIcon(i.name),
         i.minimum,
         i.price,
+        i.sku,
+        i.link,
         i.addedBy,
         <div className="item-actions">
           <Edit editFunction={() => openDialog("edit", i._id)} />
@@ -323,6 +329,38 @@ function RouteComponent() {
                 />
               </div>
             </div>
+            <label htmlFor="item-sku" className="dialog-label">
+              Product Code
+            </label>
+            <TextField
+              autoFocus
+              margin="none"
+              id="item-sku"
+              name="item-sku"
+              type="text"
+              fullWidth
+              variant="outlined"
+              placeholder="SKU/Barcode/Model number"
+              defaultValue={inputDefaults.sku}
+            />
+
+            <div style={{ height: "15px" }} />
+
+            <label htmlFor="item-link" className="dialog-label">
+              Purchase Link
+            </label>
+            <TextField
+              autoFocus
+              margin="none"
+              id="item-link"
+              name="item-link"
+              type="text"
+              fullWidth
+              variant="outlined"
+              placeholder="https://example.com/product"
+              defaultValue={inputDefaults.link}
+            />
+
             <p className="error" style={{ textAlign: "center" }}>
               {errorText}
             </p>

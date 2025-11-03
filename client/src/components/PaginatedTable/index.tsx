@@ -85,7 +85,16 @@ export default function PaginatedTable({
                       const align = i === 0 ? "left" : "center";
 
                       return (
-                        <TableCell align={align} key={i.toString()}>
+                        <TableCell
+                          align={align}
+                          key={i.toString()}
+                          style={{
+                            maxWidth: "15vw",
+                            whiteSpace: "nowrap",
+                            overflow: "hidden",
+                            textOverflow: "ellipsis",
+                          }}
+                        >
                           {field}
                         </TableCell>
                       );

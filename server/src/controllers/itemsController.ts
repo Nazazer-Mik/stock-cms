@@ -39,7 +39,7 @@ export default class ItemsController {
       const itemsQuery = ItemModel.find({
         $or: [{ name: { $regex: params.search, $options: "i" } }],
       })
-        .select("name minimum price addedBy")
+        .select("name minimum price sku link addedBy")
         .sort({ name: "asc" });
 
       if (params.pageSize != "max") {

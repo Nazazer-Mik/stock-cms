@@ -3,6 +3,8 @@ export interface IItem {
   name: string;
   minimum: number;
   price: number;
+  sku: string;
+  link: string;
   addedBy: string;
   current?: number;
 }
