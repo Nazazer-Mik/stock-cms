@@ -1,11 +1,12 @@
 import React, { useEffect } from "react";
 import "./styles.scss";
-import { LuCopy } from "react-icons/lu";
-import { set } from "react-hook-form";
+import { FcBiotech } from "react-icons/fc";
 
 interface InvisibleCopyProps {
   children?: React.ReactNode;
 }
+
+const FLYING_THINGS_QUANTITY = 10;
 
 function copyToClipboard(text: string) {
   navigator.clipboard.writeText(text).catch((err) => {
@@ -16,14 +17,22 @@ function copyToClipboard(text: string) {
 class RandomPos {
   x: number;
   y: number;
+  finalX: number;
+  finalY: number;
+  midY: number;
   containerWidth: number;
   containerHeight: number;
+  randomizer = Math.random() * 5;
 
   constructor(containerWidth: number, containerHeight: number) {
     this.containerWidth = containerWidth;
     this.containerHeight = containerHeight;
     this.x = Math.random() * containerWidth;
     this.y = Math.random() * containerHeight;
+    this.finalX =
+      this.x + (15 + Math.random() * 20) * (Math.random() < 0.5 ? -1 : 1);
+    this.midY = this.y - 25 - this.randomizer;
+    this.finalY = this.y - 15 - this.randomizer;
   }
 
   getX() {
@@ -33,15 +42,30 @@ class RandomPos {
   getY() {
     return this.y;
   }
+
+  getFinalX() {
+    return this.finalX;
+  }
+
+  getFinalY() {
+    return this.finalY;
+  }
+
+  getMidY() {
+    return this.midY;
+  }
 }
 
 function JumpingThing({ pos }: { pos: RandomPos }) {
-  return (
-    <LuCopy
-      className="copy-icon"
-      style={{ left: pos.getX(), top: pos.getY() }}
-    />
-  );
+  const style = {
+    "--x": pos.getX() + "px",
+    "--y": pos.getY() + "px",
+    "--final-x": pos.getFinalX() + "px",
+    "--final-y": pos.getFinalY() + "px",
+    "--mid-y": pos.getMidY() + "px",
+  } as React.CSSProperties;
+
+  return <FcBiotech className="copy-icon" style={style} />;
 }
 
 function createJumpingThings(
@@ -51,7 +75,7 @@ function createJumpingThings(
   const things: JSX.Element[] = [];
 
   for (let i = 0; i < count; i++) {
-    const pos = new RandomPos(container.width, container.height);
+    const pos = new RandomPos(container.width, container.height / 2);
     things.push(<JumpingThing key={i} pos={pos} />);
   }
 
@@ -75,7 +99,7 @@ export default function InvisibleCopy({ children }: InvisibleCopyProps) {
     const areaWidth = container.offsetWidth;
     const areaHeight = container.offsetHeight;
 
-    const things = createJumpingThings(1, {
+    const things = createJumpingThings(FLYING_THINGS_QUANTITY, {
       width: areaWidth,
       height: areaHeight,
     });
