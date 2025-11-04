@@ -212,7 +212,9 @@ function RouteComponent() {
         <center>
           <InvisibleCopy>{i.sku}</InvisibleCopy>
         </center>,
-        i.link,
+        <a href={i.link} target="_blank">
+          {i.link}
+        </a>,
         i.addedBy,
         <div className="item-actions">
           <Edit editFunction={() => openDialog("edit", i._id)} />

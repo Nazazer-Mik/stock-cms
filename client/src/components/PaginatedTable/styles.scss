@@ -46,6 +46,15 @@
           background-color: rgba(0, 0, 0, 0.075);
         }
       }
+
+      a {
+        text-decoration: underline colors.$border-color 2px;
+        transition: 0.15s ease;
+
+        &:hover {
+          text-decoration-color: colors.$menu-dark-color;
+        }
+      }
     }
   }
 
