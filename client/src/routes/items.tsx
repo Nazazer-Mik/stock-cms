@@ -209,7 +209,9 @@ function RouteComponent() {
         generateItemIcon(i.name),
         i.minimum,
         i.price,
-        <InvisibleCopy>{i.sku}</InvisibleCopy>,
+        <center>
+          <InvisibleCopy>{i.sku}</InvisibleCopy>
+        </center>,
         i.link,
         i.addedBy,
         <div className="item-actions">
