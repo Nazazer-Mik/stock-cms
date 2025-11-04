@@ -89,12 +89,13 @@ export default function InvisibleCopy({ children }: InvisibleCopyProps) {
   // Jumping icons config
   const containerRef = React.useRef<HTMLDivElement>(null);
   const generateRandom = () => Math.round(Math.random() * 10);
-  const [counter, setCounter] = React.useState(generateRandom());
+  const counterInitial = generateRandom();
+  const [counter, setCounter] = React.useState(counterInitial);
   const [jumpingThings, setJumpingThings] = React.useState<JSX.Element[]>([]);
 
   useEffect(() => {
     const container = containerRef.current;
-    if (!container) return;
+    if (!container || counterInitial === counter) return;
 
     const areaWidth = container.offsetWidth;
     const areaHeight = container.offsetHeight;
