@@ -23,6 +23,7 @@ import { IItem } from "../models/IItem";
 import EmptyPlaceholder from "../components/EmptyPlaceholder";
 import { FcAddDatabase } from "react-icons/fc";
 import InvisibleCopy from "../components/InvisibleCopy";
+import ExternalLink from "../components/ExternalLink";
 
 export const Route = createFileRoute("/items")({
   component: RouteComponent,
@@ -39,10 +40,10 @@ const INPUT_DEFAULTS = {
 function generateItemIcon(itemName: string) {
   return (
     <div className="item-icon">
-      <div>
+      <div className="icon">
         <Inventory2Icon />
       </div>
-      {itemName}
+      <InvisibleCopy>{itemName}</InvisibleCopy>
     </div>
   );
 }
@@ -212,9 +213,7 @@ function RouteComponent() {
         <center>
           <InvisibleCopy>{i.sku}</InvisibleCopy>
         </center>,
-        <a href={i.link} target="_blank">
-          {i.link}
-        </a>,
+        <ExternalLink href={i.link} />,
         i.addedBy,
         <div className="item-actions">
           <Edit editFunction={() => openDialog("edit", i._id)} />

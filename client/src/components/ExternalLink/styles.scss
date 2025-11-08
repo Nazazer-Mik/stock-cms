@@ -1,0 +1,32 @@
+@use "../../styles/colors";
+
+.external-link {
+  text-decoration: underline colors.$border-color 2px;
+  transition: 0.15s ease;
+  //   position: relative;
+
+  span {
+    color: colors.$text-color;
+    background-color: colors.$menu-dark-color;
+    border-radius: 3px;
+    aspect-ratio: 1/1;
+
+    width: 25px;
+    position: absolute;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    transition: opacity 0.15s ease;
+
+    svg {
+      width: 20px;
+      height: 20px;
+    }
+  }
+
+  &:hover {
+    text-decoration-color: colors.$menu-dark-color;
+  }
+}

@@ -1,12 +1,12 @@
 import React, { useEffect } from "react";
 import "./styles.scss";
-import { FcBiotech } from "react-icons/fc";
+import { IoCopy } from "react-icons/io5";
 
 interface InvisibleCopyProps {
   children?: React.ReactNode;
 }
 
-const FLYING_THINGS_QUANTITY = 10;
+const FLYING_THINGS_QUANTITY = 5;
 
 function copyToClipboard(text: string) {
   navigator.clipboard.writeText(text).catch((err) => {
@@ -65,7 +65,12 @@ function JumpingThing({ pos }: { pos: RandomPos }) {
     "--mid-y": pos.getMidY() + "px",
   } as React.CSSProperties;
 
-  return <FcBiotech className="copy-icon" style={style} />;
+  // return (
+  //   <div className="copy-icon" style={style}>
+  //     copy
+  //   </div>
+  // );
+  return <IoCopy className="copy-icon" style={style} />;
 }
 
 function createJumpingThings(
