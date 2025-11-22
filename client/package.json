@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "typecheck": "tsc --noEmit",
-    "dev": "vite --host 0.0.0.0 --port=4000",
+    "dev": "vite --host 0.0.0.0 --port=3000",
     "build": "vite build",
     "serve": "vite preview",
     "start": "vite"

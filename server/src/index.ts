@@ -10,6 +10,7 @@ import mongoose from "mongoose";
 import "dotenv/config";
 import WhiteListModel from "./models/whitelist-model";
 import AuthMiddleware from "./middlewares/auth-middleware";
+import { Router } from "express";
 
 mongoose
   .connect("mongodb://mongo/", {
@@ -37,10 +38,14 @@ app.use(
 app.use(cookieParser());
 app.use(express.json());
 
-app.use("/authentication", authRoutes);
-app.use("/users", AuthMiddleware, usersRoutes);
-app.use("/items", AuthMiddleware, itemsRoutes);
-app.use("/records", AuthMiddleware, recordsRoutes);
+const api = Router();
+
+app.use("/api", api);
+
+api.use("/authentication", authRoutes);
+api.use("/users", AuthMiddleware, usersRoutes);
+api.use("/items", AuthMiddleware, itemsRoutes);
+api.use("/records", AuthMiddleware, recordsRoutes);
 
 app.use(ErrorMiddleware);
 

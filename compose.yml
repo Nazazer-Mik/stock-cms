@@ -7,7 +7,7 @@ services:
       PORT: 5000
       NODE_ENV: development
       DATABASE_URL: mongodb://root:example@mongo:27017/
-      CLIENT_ADDRESS: http://localhost:4000
+      CLIENT_ADDRESS: http://localhost:3000
     ports:
       - "5000:5000"
     develop:
