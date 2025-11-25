@@ -5,46 +5,12 @@ pipeline {
             }
       }
     stages {
-        stage('Install Dependencies') {
+        stage('Build backend') {
             steps {
-                echo "Installing dependencies..."
-                nodejs(nodeJSInstallationName: 'Default-NodeJS', configId: '312ea7dd-228d-409e-bb73-96a484c7256d') {
-                    sh '''
-                    cd ./client
-                    npm install
-                    '''
-                }
-            }
-        }
-        stage('Build') {
-            steps {
-                echo "Building..."
-                nodejs(nodeJSInstallationName: 'Default-NodeJS', configId: '312ea7dd-228d-409e-bb73-96a484c7256d') {
-                    sh '''
-                    cd ./client
-                    npm run build
-                    '''
-                }
-            }
-        }
-        stage('Test') {
-            steps {
-                echo "Testing... (No tests yet)"
-            }
-        }
-        stage('Deliver Client') {
-            steps {
-                echo "Moving static client files to the local folder..."
-                sh "rm -rf /static-output/stock-cms-client/*"
-                sh "cp -r client/dist/* /static-output/stock-cms-client/"
-            }
-        }
-        stage('Deliver Server & DB') {
-            steps {
-                echo 'Docker Composing server, db and pgadmin...'
-                sh "docker compose -f compose.prod.yml down"
-                sh "docker image rm stock-erp-pipeline-backend || true"
-                sh "docker compose -f compose.prod.yml up -d --build"
+                echo "Building and publishing Docker image..."
+                sh "cd server"
+                sh "docker build -f Dockerfile.prod -t nazazer/stock-erp-backend ."
+                sh "docker push nazazer/stock-erp-backend"
             }
         }
     }

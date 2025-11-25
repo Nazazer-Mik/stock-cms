@@ -123,7 +123,7 @@ export default function InvisibleCopy({ children }: InvisibleCopyProps) {
     el.classList.remove("clicked");
     void el.offsetWidth; // Can be replaced with zero timeout
     el.classList.add("clicked");
-    setCounter(generateRandom());
+    // setCounter(generateRandom()); // EFFECT DISABLED
 
     // Copy the actual text
     copyToClipboard(el.innerText);

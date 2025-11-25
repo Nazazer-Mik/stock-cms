@@ -11,6 +11,7 @@ import "dotenv/config";
 import WhiteListModel from "./models/whitelist-model";
 import AuthMiddleware from "./middlewares/auth-middleware";
 import { Router } from "express";
+import path from "path";
 
 mongoose
   .connect("mongodb://mongo/", {
@@ -39,7 +40,6 @@ app.use(cookieParser());
 app.use(express.json());
 
 const api = Router();
-
 app.use("/api", api);
 
 api.use("/authentication", authRoutes);

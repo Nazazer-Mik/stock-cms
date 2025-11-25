@@ -2,7 +2,7 @@
 FROM node:24-alpine AS base
 WORKDIR /app
 
-# Frontend
+# Backend
 FROM base AS server-dev
 COPY . .
 RUN npm install
