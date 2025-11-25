@@ -1,7 +1,7 @@
 pipeline {
     agent { 
         node {
-            label 'docker-agent-takeavote'
+            label 'docker-agent-node'
             }
       }
     stages {
