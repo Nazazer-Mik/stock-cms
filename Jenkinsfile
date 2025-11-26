@@ -1,4 +1,9 @@
 pipeline {
+    agent { 
+        node {
+            label 'docker-agent'
+            }
+      }
     stages {
         stage('Build backend') {
             steps {
