@@ -1,0 +1,11 @@
+FROM node:24-alpine AS builder
+
+WORKDIR /client
+COPY /client/ .
+RUN npm ci
+RUN npm run build
+
+FROM caddy:alpine AS production
+
+WORKDIR /html
+COPY --from=builder /client/dist /usr/share/caddy
