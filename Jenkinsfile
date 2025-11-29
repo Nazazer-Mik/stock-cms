@@ -21,7 +21,7 @@ pipeline {
                 sh 'echo $DOCKERHUB_CREDENTIALS_PSW | docker login -u $DOCKERHUB_CREDENTIALS_USR --password-stdin'
             }
         }
-        stage("Push to Dockerhub") {
+        stage("Push frontend to Dockerhub") {
             steps {
                 sh "docker push nazazer/stock-erp-frontend"
                 echo "Pushed successfully"
@@ -34,7 +34,7 @@ pipeline {
                 sh "docker build -f server/Dockerfile.prod -t nazazer/stock-erp-backend ."
             }
         }
-        stage("Push to Dockerhub") {
+        stage("Push backend to Dockerhub") {
             steps {
                 sh "docker push nazazer/stock-erp-backend"
                 echo "Pushed successfully"
