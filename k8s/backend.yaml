@@ -1,0 +1,54 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: stock-erp-backend-deployment
+  labels:
+    app: stock-erp-backend
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: stock-erp-backend
+  template:
+    metadata:
+      labels:
+        app: stock-erp-backend
+    spec:
+      containers:
+        - name: stock-erp-backend
+          image: nazazer/stock-erp-backend:latest
+          ports:
+            - containerPort: 5000
+          env:
+            - name: PORT
+              valueFrom:
+              ConfigMapKeyRef:
+                - name: stock-erp-backend-config
+                - key: PORT
+            - name: NODE_ENV
+              valueFrom:
+              ConfigMapKeyRef:
+                - name: stock-erp-backend-config
+                - key: NODE_ENV
+            - name: DATABASE_URL
+              valueFrom:
+              ConfigMapKeyRef:
+                - name: stock-erp-backend-config
+                - key: DATABASE_URL
+            - name: CLIENT_ADDRESS
+              valueFrom:
+              ConfigMapKeyRef:
+                - name: stock-erp-backend-config
+                - key: CLIENT_ADDRESS
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: stock-erp-backend-service
+spec:
+  selector:
+    app.kubernetes.io/name: stock-erp-backend
+  ports:
+    - protocol: TCP
+      port: 5000
+      targetPort: 5000

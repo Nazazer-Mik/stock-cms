@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: stock-erp-frontend-deployment
+  labels:
+    app: stock-erp-frontend
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: stock-erp-frontend
+  template:
+    metadata:
+      labels:
+        app: stock-erp-frontend
+    spec:
+      containers:
+        - name: stock-erp-frontend
+          image: nazazer/stock-erp-frontend:latest
+          ports:
+            - containerPort: 80
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: stock-erp-frontend-service
+spec:
+  selector:
+    app.kubernetes.io/name: stock-erp-frontend
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 80
